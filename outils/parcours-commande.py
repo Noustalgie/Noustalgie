@@ -186,6 +186,18 @@ async def jouer(nav, port, api, i, c):
         if c['format'] == 'print':
             if not (m.get('pa_cover') and m.get('pa_inner')):
                 pb.append('fichiers Print API absents (le livre partirait chez Prodigi)')
+            # 300 dpi : pages intérieures fabriquées en morceaux puis assemblées sur Vercel Blob (nombre et taille des pages relus) ;
+            # livre complet aussi quand Prodigi l'imprime (Suisse, Luxembourg, Monaco sans option)
+            a4 = c['livre'] == 'a4'
+            attendus = [('pa_inner', max(24, pret['pages'] - 2), '216.0x303.0' if a4 else '216.0x216.0')]
+            if c['pays'] in ('CH', 'LU', 'MC') and not c['options']:
+                attendus.append(('pdf_url', pret['pages'], '210.0x297.0' if a4 else '210.0x210.0'))
+            for cle, nb, taille in attendus:
+                b = d['blobs'].get(m.get(cle, ''))
+                if not b:
+                    pb.append(f'{cle} : fichier à 300 dpi non assemblé ({m.get(cle, "")[:70]!r})')
+                elif b['pages'] != nb or b['tailles'] != [taille]:
+                    pb.append(f"{cle} : {b['pages']} pages de {b['tailles']} au lieu de {nb} pages de {taille} mm")
             for o in ('affiche', 'cadre', 'aimant'):
                 if o in c['options'] and not m.get(f'{o}_url'):
                     pb.append(f'fichier de l’option {o} absent')
