@@ -128,7 +128,10 @@ const OPT_NAMES = { coffret: 'Coffret cadeau', express: 'Fabrication express', a
 function printApiPayload({ m, name, phone, email, first, names, orderNumber, pages }) {
   const opts = String(m.options || '').split(',').filter(k => OPT_NAMES[k]);
   const items = [{ id: 'album', productId: PA.BOOKS[PA.bookOf(m.book)], pageCount: PA.innerCount(parseInt(pages, 10) || 36), quantity: 1,
-    files: { content: m.pa_inner, cover: m.pa_cover }, options: opts.includes('coffret') ? [{ id: 'storage_box', value: 'yes' }] : [] }];
+    files: { content: m.pa_inner, cover: m.pa_cover },
+    // Papier intérieur « Premium Glans » (couché brillant) : le papier par défaut, « Premium Ongestreken » (non couché), boit l'encre,
+    // ternit les couleurs et raye les zones sombres (livre test de Gabin, 1er décembre). Surcoût 1,54 € + 0,07 € par page au-delà de 24, HT.
+    options: [{ id: 'content_finish', value: 'standard' }].concat(opts.includes('coffret') ? [{ id: 'storage_box', value: 'yes' }] : []) }];
   if (opts.includes('affiche') && m.affiche_url) items.push({ id: 'affiche', productId: PA.EXTRAS.affiche, quantity: 1, files: { content: m.affiche_url } });
   if (opts.includes('cadre') && m.cadre_url) items.push({ id: 'cadre', productId: PA.EXTRAS.cadre, quantity: 1, files: { content: m.cadre_url } });
   if (opts.includes('aimant') && m.aimant_url) items.push({ id: 'aimant', productId: PA.EXTRAS.aimant, quantity: 1, files: { content: m.aimant_url } });
