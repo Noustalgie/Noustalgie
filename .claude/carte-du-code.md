@@ -1,6 +1,6 @@
 # Carte de public/index.html
 
-Générée automatiquement (10931 lignes). Ouvrir une zone : Read avec offset = numéro de ligne.
+Générée automatiquement (10936 lignes). Ouvrir une zone : Read avec offset = numéro de ligne.
 
 ## Blocs
 
@@ -12,9 +12,9 @@ Générée automatiquement (10931 lignes). Ouvrir une zone : Read avec offset = 
 - lignes 1770-1843 : <script type="application/ld+json"> (2 Ko)
 - lignes 1844-1955 : <script type="application/ld+json"> (7 Ko)
 - lignes 2568-4744 : <script> (196 Ko)
-- lignes 4745-7411 : <script> (278 Ko)
-- lignes 7412-10890 : <script> (313 Ko)
-- lignes 10891-10928 : <script> (3 Ko)
+- lignes 4745-7416 : <script> (278 Ko)
+- lignes 7417-10895 : <script> (314 Ko)
+- lignes 10896-10933 : <script> (3 Ko)
 
 ## Couches CSS et sections de script (commentaires « ═══ »)
 
@@ -56,23 +56,23 @@ Générée automatiquement (10931 lignes). Ouvrir une zone : Read avec offset = 
  1311  v6 · Direction artistique « Taste Skill » (refonte en mode préservation)
  1489  galerie d'accueil : lien vers l'album d'exemple complet
  1583  Fond du site (choix de Gabin) : le couple dans la montagne, flouté dans le fichier même et voilé, fixe derrièr
- 5138  Style Magazine : le livre comme un magazine de couple
- 5646  Magazine v2 : pages pleine page, photos posées sur des photos, fonds de couleur
- 6012  Pages « objets » : nœud de satin, enveloppe, cachet de cire, carte postale
- 6185  Magazine v3 : pages pleines d'après les magazines de couple envoyés par Gabin (20 novembre)
- 6336  Magazine v4 : les pages des magazines envoyés par Gabin, au plus près (20 novembre, « exactement pareil »)
- 7607  1. Import des photos : une version écran + une version impression
- 7916  2. Génération : histoire + légendes à partir des photos
- 8238  3. Éditeur
- 8674  4. Sauvegarde locale (IndexedDB : photos comprises)
- 8748  5. Impression : photos en pleine résolution + PDF hébergé
- 9178  6. Paiement
-10350  1. Livre 3D réutilisable
-10477  2. Aperçu en direct pendant la création (ordinateur)
-10511  3. Photos : date de prise de vue, couverture, glisser-déposer
-10613  4. Génération vivante : leurs photos se posent dans un livre
-10639  5. Récapitulatif de commande avec LEUR couverture
-10742  6. Finitions : apparition au défilement, page tournée
+ 5143  Style Magazine : le livre comme un magazine de couple
+ 5651  Magazine v2 : pages pleine page, photos posées sur des photos, fonds de couleur
+ 6017  Pages « objets » : nœud de satin, enveloppe, cachet de cire, carte postale
+ 6190  Magazine v3 : pages pleines d'après les magazines de couple envoyés par Gabin (20 novembre)
+ 6341  Magazine v4 : les pages des magazines envoyés par Gabin, au plus près (20 novembre, « exactement pareil »)
+ 7612  1. Import des photos : une version écran + une version impression
+ 7921  2. Génération : histoire + légendes à partir des photos
+ 8243  3. Éditeur
+ 8679  4. Sauvegarde locale (IndexedDB : photos comprises)
+ 8753  5. Impression : photos en pleine résolution + PDF hébergé
+ 9183  6. Paiement
+10355  1. Livre 3D réutilisable
+10482  2. Aperçu en direct pendant la création (ordinateur)
+10516  3. Photos : date de prise de vue, couverture, glisser-déposer
+10618  4. Génération vivante : leurs photos se posent dans un livre
+10644  5. Récapitulatif de commande avec LEUR couverture
+10747  6. Finitions : apparition au défilement, page tournée
 
 ## HTML : sections et zones clés
 
@@ -214,343 +214,343 @@ Générée automatiquement (10931 lignes). Ouvrir une zone : Read avec offset = 
  4860  L
  4883  cropCost
  4898  slot
- 4931  joli
- 4952  coeur
- 4955  tx
- 4962  fit
- 4969  haut
- 4975  orientOf
- 5142  MT
- 5144  mix
- 5155  MONTHS
- 5159  svgHeart
- 5160  svgHeartLine
- 5161  svgCurl
- 5162  tape
- 5164  polaroid
- 5171  barcode
- 5180  heartMap
- 5192  wordGrid
- 5194  rnd
- 5220  folio
- 5226  edToc
- 5227  edNames
- 5238  col
- 5245  col3
- 5354  ic
- 5419  mark
- 5652  mixc
- 5653  rgba
- 5658  VEIL
- 5660  ratioOf
- 5661  boxFor
- 5663  polaDims
- 5664  pola
- 5673  booth
- 5682  motif
- 5689  MOS3
- 5691  MOS4
- 5694  sticker
- 5701  txh
- 5708  cadreOr
- 5716  plaque
- 5725  rond
- 5867  row
- 5885  cell
- 5913  stat
- 5953  laurel
- 5969  sun
- 5970  cloud
- 5971  heart
- 6019  noeud
- 6038  cachetCoeur
- 6040  heart
- 6056  objImg
- 6058  cachet
- 6074  envDos
- 6082  envFace
- 6091  timbre
- 6101  tampon
- 6114  haut
- 6206  star4
- 6207  heartHand
- 6210  fillPh
- 6237  petit
- 6272  btn
- 6317  item
- 6320  card
- 6375  dixItem
- 6382  flat
- 6384  fenetre
- 6385  sparkle
- 6468  ico
- 6549  Y
- 6599  row
- 6626  fmtCoord
- 6630  k3Line
- 6637  yearPhotos
- 6647  parseMeet
- 6658  kmBetween
- 6663  villesT
- 6670  planMagazine
- 6737  st
- 6751  singles
- 6800  again
- 6801  freshOr
- 6802  pick
- 6807  mk
- 6818  meetTxt
- 6827  L
- 6999  renderPage
- 7028  tierOf
- 7029  photoPageCount
- 7030  minPhotos
- 7033  distribute
- 7049  pickLayout
- 7069  magA
- 7076  pickMag
- 7079  VA
- 7089  chooseLayout
- 7102  mkPage
- 7106  plan
- 7142  tag
- 7145  takePhoto
- 7216  pairOf
- 7218  magAlbum
- 7219  relayout
- 7225  makeSpread
- 7243  unmakeSpread
- 7259  syncSpread
- 7267  fixSpreads
- 7307  loadDetector
- 7312  go
- 7322  loadImg
- 7326  saliency
- 7353  subjectFromFaces
- 7362  analyze
- 7388  analyzeAll
- 7580  t
- 7601  lang
- 7602  nPagesSel
- 7603  promo
- 7608  loadImage
- 7610  toJpeg
- 7632  was
- 7649  pickerBack
- 7665  showPickHelp
- 7674  close
- 7696  within
- 7697  decodeFile
- 7727  hdBlob
- 7737  importFile
- 7758  toast
- 7771  geom
- 7776  prepThumb
- 7782  prepFull
- 7788  dropPhoto
- 7794  tile
- 7803  pump
- 7831  pump2
- 7851  addPhotos
- 7884  renderPhotos
- 7897  drawUp36
- 7922  browserTag
- 7923  callAI
- 7951  thumb
- 7953  coupleInfo
- 7969  mqParts
- 7974  magAnswers
- 7993  fetchCarte
- 8003  fetchVilles
- 8015  storyPrompt
- 8056  magFacts
- 8066  magazinePrompt
- 8088  cleanMag
- 8089  s
- 8101  captionPhotos
- 8123  defaultStory
- 8160  runGeneration
- 8228  showIssue
- 8241  isWide
- 8242  snap
- 8244  H
- 8245  commit
- 8246  restore
- 8247  undo
- 8248  redo
- 8249  updUndo
- 8255  twoUp
- 8256  visible
- 8264  mountPage
- 8269  scaleHost
- 8278  drawStage
- 8292  drawThumb
- 8296  drawStrip
- 8303  markStrip
- 8309  drawThemes
- 8314  revealStage
- 8320  drawAll
- 8321  refreshPage
- 8323  afterSlotEdit
- 8330  go
- 8331  step
- 8336  highlightSel
- 8346  BG_SWATCHES
- 8347  hsl
- 8355  drawTools
- 8411  rewrite
- 8428  swapPhoto
- 8437  movePage
- 8447  bindEditor
- 8624  openReader
- 8628  duo
- 8629  last
- 8631  draw
- 8639  close
- 8640  next
- 8641  prev
- 8658  renderBookPreview
- 8676  idb
- 8677  idbSet
- 8678  idbGet
- 8679  idbDel
- 8680  saveLocal
- 8686  offerResume
- 8723  proposerMagazine
- 8753  lisible
- 8761  hdCopie
- 8766  photoAEnvoyer
- 8786  dataUrlToBlob
- 8790  relais
- 8796  uploadPhotos
- 8799  todo
- 8806  worker
- 8838  nstBake
- 8997  docHtml
- 9007  A4
- 9009  paFmt
- 9011  printHtml
- 9012  innerHtml
- 9014  spineStyle
- 9018  spineText
- 9019  defaultSpine
- 9020  coverHtml
- 9036  paInnerHtml
- 9046  paSheet
- 9054  paCoverHtml
- 9064  optSlot
- 9070  afficheHtml
- 9078  cadreHtml
- 9082  aimantHtml
- 9083  generateAlbumPDF
- 9096  gen
- 9104  doc
- 9105  tries
- 9119  go
- 9125  morceaux
- 9132  un
- 9190  processPayment
- 9196  vers
- 9249  goTab
- 9276  lang
- 9286  img
- 9311  stop
- 9342  upd
- 9370  apply
- 9389  T
- 9390  nm
- 9391  renderQuiz
- 9397  mark
- 9403  save
- 9450  mail
- 9617  backLbl
- 9622  toc
- 9629  show
- 9636  openLegal
- 9644  hideLegal
- 9645  closeLegal
- 9673  cur
- 9682  paint
- 9707  lang
- 9712  applyUI
- 9719  setLang
- 9743  syncStory
- 9779  ensureStoryFor
- 9795  recompose
- 9809  addInput
- 9838  removePhoto
- 9855  selectPricing
- 9907  fixTexts
- 9940  saveLink
- 9941  q
- 9979  fermer
- 9999  openFromLink
-10009  set
-10027  trHide
-10029  trackOverlay
-10037  close
-10076  ouvrir
-10106  ekLabel
-10119  drawEbar
-10144  coach
-10150  done
-10156  goTab
-10165  draw
-10196  payLabel
-10243  optTotal
-10245  drawOpts
-10273  fillOptImgs
-10286  pickOptPhoto
-10309  selectFormat
-10318  highlightPal
-10323  setLang
-10338  lang
-10351  spineColors
-10378  sampleCover
-10397  auto
-10398  build
-10405  name
-10421  words
-10428  apply
-10445  prixLivres
-10461  build
-10470  nst70
-10490  names
-10491  renderLive
-10504  flowMode
-10513  exifDate
-10523  readAscii
-10524  scan
-10541  addPhotos
-10550  remap
-10551  applyOrder
-10564  movePhoto
-10567  sortByDate
-10576  renderPhotosPlus
-10615  startGenAnim
-10627  tick
-10635  stopGenAnim
-10637  runGeneration
-10642  noel
-10645  noelApres
-10650  fill
-10653  renderSummary
-10666  syncPrice
-10691  drawFmt
-10699  palPrix
-10704  fmtUI
-10729  cadeauLien
-10738  goTab
-10760  setLang
-10777  lang
-10808  applyText
-10817  fromFrance
-10825  fromOSM
-10844  close
-10845  render
-10853  pick
-10861  search
-10906  etape
+ 4936  joli
+ 4957  coeur
+ 4960  tx
+ 4967  fit
+ 4974  haut
+ 4980  orientOf
+ 5147  MT
+ 5149  mix
+ 5160  MONTHS
+ 5164  svgHeart
+ 5165  svgHeartLine
+ 5166  svgCurl
+ 5167  tape
+ 5169  polaroid
+ 5176  barcode
+ 5185  heartMap
+ 5197  wordGrid
+ 5199  rnd
+ 5225  folio
+ 5231  edToc
+ 5232  edNames
+ 5243  col
+ 5250  col3
+ 5359  ic
+ 5424  mark
+ 5657  mixc
+ 5658  rgba
+ 5663  VEIL
+ 5665  ratioOf
+ 5666  boxFor
+ 5668  polaDims
+ 5669  pola
+ 5678  booth
+ 5687  motif
+ 5694  MOS3
+ 5696  MOS4
+ 5699  sticker
+ 5706  txh
+ 5713  cadreOr
+ 5721  plaque
+ 5730  rond
+ 5872  row
+ 5890  cell
+ 5918  stat
+ 5958  laurel
+ 5974  sun
+ 5975  cloud
+ 5976  heart
+ 6024  noeud
+ 6043  cachetCoeur
+ 6045  heart
+ 6061  objImg
+ 6063  cachet
+ 6079  envDos
+ 6087  envFace
+ 6096  timbre
+ 6106  tampon
+ 6119  haut
+ 6211  star4
+ 6212  heartHand
+ 6215  fillPh
+ 6242  petit
+ 6277  btn
+ 6322  item
+ 6325  card
+ 6380  dixItem
+ 6387  flat
+ 6389  fenetre
+ 6390  sparkle
+ 6473  ico
+ 6554  Y
+ 6604  row
+ 6631  fmtCoord
+ 6635  k3Line
+ 6642  yearPhotos
+ 6652  parseMeet
+ 6663  kmBetween
+ 6668  villesT
+ 6675  planMagazine
+ 6742  st
+ 6756  singles
+ 6805  again
+ 6806  freshOr
+ 6807  pick
+ 6812  mk
+ 6823  meetTxt
+ 6832  L
+ 7004  renderPage
+ 7033  tierOf
+ 7034  photoPageCount
+ 7035  minPhotos
+ 7038  distribute
+ 7054  pickLayout
+ 7074  magA
+ 7081  pickMag
+ 7084  VA
+ 7094  chooseLayout
+ 7107  mkPage
+ 7111  plan
+ 7147  tag
+ 7150  takePhoto
+ 7221  pairOf
+ 7223  magAlbum
+ 7224  relayout
+ 7230  makeSpread
+ 7248  unmakeSpread
+ 7264  syncSpread
+ 7272  fixSpreads
+ 7312  loadDetector
+ 7317  go
+ 7327  loadImg
+ 7331  saliency
+ 7358  subjectFromFaces
+ 7367  analyze
+ 7393  analyzeAll
+ 7585  t
+ 7606  lang
+ 7607  nPagesSel
+ 7608  promo
+ 7613  loadImage
+ 7615  toJpeg
+ 7637  was
+ 7654  pickerBack
+ 7670  showPickHelp
+ 7679  close
+ 7701  within
+ 7702  decodeFile
+ 7732  hdBlob
+ 7742  importFile
+ 7763  toast
+ 7776  geom
+ 7781  prepThumb
+ 7787  prepFull
+ 7793  dropPhoto
+ 7799  tile
+ 7808  pump
+ 7836  pump2
+ 7856  addPhotos
+ 7889  renderPhotos
+ 7902  drawUp36
+ 7927  browserTag
+ 7928  callAI
+ 7956  thumb
+ 7958  coupleInfo
+ 7974  mqParts
+ 7979  magAnswers
+ 7998  fetchCarte
+ 8008  fetchVilles
+ 8020  storyPrompt
+ 8061  magFacts
+ 8071  magazinePrompt
+ 8093  cleanMag
+ 8094  s
+ 8106  captionPhotos
+ 8128  defaultStory
+ 8165  runGeneration
+ 8233  showIssue
+ 8246  isWide
+ 8247  snap
+ 8249  H
+ 8250  commit
+ 8251  restore
+ 8252  undo
+ 8253  redo
+ 8254  updUndo
+ 8260  twoUp
+ 8261  visible
+ 8269  mountPage
+ 8274  scaleHost
+ 8283  drawStage
+ 8297  drawThumb
+ 8301  drawStrip
+ 8308  markStrip
+ 8314  drawThemes
+ 8319  revealStage
+ 8325  drawAll
+ 8326  refreshPage
+ 8328  afterSlotEdit
+ 8335  go
+ 8336  step
+ 8341  highlightSel
+ 8351  BG_SWATCHES
+ 8352  hsl
+ 8360  drawTools
+ 8416  rewrite
+ 8433  swapPhoto
+ 8442  movePage
+ 8452  bindEditor
+ 8629  openReader
+ 8633  duo
+ 8634  last
+ 8636  draw
+ 8644  close
+ 8645  next
+ 8646  prev
+ 8663  renderBookPreview
+ 8681  idb
+ 8682  idbSet
+ 8683  idbGet
+ 8684  idbDel
+ 8685  saveLocal
+ 8691  offerResume
+ 8728  proposerMagazine
+ 8758  lisible
+ 8766  hdCopie
+ 8771  photoAEnvoyer
+ 8791  dataUrlToBlob
+ 8795  relais
+ 8801  uploadPhotos
+ 8804  todo
+ 8811  worker
+ 8843  nstBake
+ 9002  docHtml
+ 9012  A4
+ 9014  paFmt
+ 9016  printHtml
+ 9017  innerHtml
+ 9019  spineStyle
+ 9023  spineText
+ 9024  defaultSpine
+ 9025  coverHtml
+ 9041  paInnerHtml
+ 9051  paSheet
+ 9059  paCoverHtml
+ 9069  optSlot
+ 9075  afficheHtml
+ 9083  cadreHtml
+ 9087  aimantHtml
+ 9088  generateAlbumPDF
+ 9101  gen
+ 9109  doc
+ 9110  tries
+ 9124  go
+ 9130  morceaux
+ 9137  un
+ 9195  processPayment
+ 9201  vers
+ 9254  goTab
+ 9281  lang
+ 9291  img
+ 9316  stop
+ 9347  upd
+ 9375  apply
+ 9394  T
+ 9395  nm
+ 9396  renderQuiz
+ 9402  mark
+ 9408  save
+ 9455  mail
+ 9622  backLbl
+ 9627  toc
+ 9634  show
+ 9641  openLegal
+ 9649  hideLegal
+ 9650  closeLegal
+ 9678  cur
+ 9687  paint
+ 9712  lang
+ 9717  applyUI
+ 9724  setLang
+ 9748  syncStory
+ 9784  ensureStoryFor
+ 9800  recompose
+ 9814  addInput
+ 9843  removePhoto
+ 9860  selectPricing
+ 9912  fixTexts
+ 9945  saveLink
+ 9946  q
+ 9984  fermer
+10004  openFromLink
+10014  set
+10032  trHide
+10034  trackOverlay
+10042  close
+10081  ouvrir
+10111  ekLabel
+10124  drawEbar
+10149  coach
+10155  done
+10161  goTab
+10170  draw
+10201  payLabel
+10248  optTotal
+10250  drawOpts
+10278  fillOptImgs
+10291  pickOptPhoto
+10314  selectFormat
+10323  highlightPal
+10328  setLang
+10343  lang
+10356  spineColors
+10383  sampleCover
+10402  auto
+10403  build
+10410  name
+10426  words
+10433  apply
+10450  prixLivres
+10466  build
+10475  nst70
+10495  names
+10496  renderLive
+10509  flowMode
+10518  exifDate
+10528  readAscii
+10529  scan
+10546  addPhotos
+10555  remap
+10556  applyOrder
+10569  movePhoto
+10572  sortByDate
+10581  renderPhotosPlus
+10620  startGenAnim
+10632  tick
+10640  stopGenAnim
+10642  runGeneration
+10647  noel
+10650  noelApres
+10655  fill
+10658  renderSummary
+10671  syncPrice
+10696  drawFmt
+10704  palPrix
+10709  fmtUI
+10734  cadeauLien
+10743  goTab
+10765  setLang
+10782  lang
+10813  applyText
+10822  fromFrance
+10830  fromOSM
+10849  close
+10850  render
+10858  pick
+10866  search
+10911  etape
 
 ## api/
 

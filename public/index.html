@@ -4834,9 +4834,9 @@ const photos = () => CTX.photos || (typeof S !== 'undefined' && S.photos) || [];
 const PRINT = { scale: 1, area: 0 };
 function printSrc(p, cssW, maxW) {
   if (p.pid && p.cloud) {
-    // 300 dpi (limité à la résolution de la photo ; double page : jusqu'à 4960 px). Échelle au-dessus de 1 : page imprimée plus grande
-    // que 210 mm (fond perdu de Print API, couverture, affiche), le plafond suit pour garder 300 dpi
-    const w = clamp(Math.ceil(cssW / PX * 2480 * PRINT.scale), 600, Math.round((maxW || 2480) * Math.max(1, PRINT.scale)));
+    // 300 dpi (limité à la résolution de la photo ; plafond : deux largeurs de page, trois pour une double page). Échelle au-dessus de 1 :
+    // page imprimée plus grande que 210 mm (fond perdu de Print API, couverture, affiche), le plafond suit pour garder 300 dpi
+    const w = clamp(Math.ceil(cssW / PX * 2480 * PRINT.scale), 600, Math.round((maxW || 4960) * Math.max(1, PRINT.scale)));
     return `https://res.cloudinary.com/${p.cloud}/image/upload/c_limit,w_${w},q_86,f_jpg/${p.pid}`;
   }
   return p.full || p.data;   // (les photos sont envoyées en HD avant l'impression ; ceci n'est qu'un secours)
@@ -4903,11 +4903,16 @@ function slot(pg, i, x, y, w, h, o = {}) {
     const ap = (s.x == null || s.y == null) ? autoPos(p, w - 2 * b, h - 2 * b) : null;
     const z = s.z || 1, fx = s.x != null ? s.x : ap.x, fy = s.y != null ? s.y : ap.y;
     const filt = [T.filter, FILTERS[s.f] || ''].filter(Boolean).join(' ');
-    const src = CTX.print ? printSrc(p, w * z, o.hd ? 4960 : 2480) : (CTX.thumb && p.thumb ? p.thumb : p.data);
+    // Largeur de la photo telle qu'elle est posée (object-fit: cover, puis zoom) : plus large que son cadre, elle est agrandie pour le
+    // remplir et il lui faut plus de pixels pour garder 300 dpi (une photo paysage dans une page carrée tombait à 220 dpi)
+    const r = p.ratio || (p.w && p.h ? p.w / p.h : 1), sw = w - 2 * b, sh = h - 2 * b, dw = Math.max(sw, sh * r) * z;
+    const src = CTX.print ? printSrc(p, dw, o.hd ? 7440 : 4960) : (CTX.thumb && p.thumb ? p.thumb : p.data);
     // Impression : un filtre CSS ou le grain obligent Chrome à réenregistrer la photo sans compression (PDF de 40 à 70 Mo) ;
     // data-fx la fait redessiner une fois dans un JPEG, mêmes filtre et grain, avant le PDF (nstBake)
     const cuire = CTX.print && (filt || T.grain);
-    if (CTX.print) PRINT.area += (w - 2 * b) * (h - 2 * b) * (cuire ? 1.1 : 1) * (o.hd ? 0.5 : 1);   // double page : une photo pour deux pages
+    // Poids dans le PDF : la photo entière, parties rognées comprises ; une photo redessinée (nstBake) ne garde que son cadre.
+    // Double page : une photo pour deux pages
+    if (CTX.print) PRINT.area += (cuire ? sw * sh * 1.1 : dw * dw / r) * (o.hd ? 0.5 : 1);
     inner = `<img src="${src}" alt="" draggable="false"${cuire ? ` data-fx="${filt}" data-g="${T.grain ? 1 : 0}" data-x="${fx}" data-y="${fy}" data-z="${z}"` : ''} style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:${fx}% ${fy}%;transform:scale(${z});transform-origin:${fx}% ${fy}%;${filt ? `filter:${filt};` : ''}"/>`;
   } else {
     inner = `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:${T.muted};font:14px ${T.ui};">+</div>`;
