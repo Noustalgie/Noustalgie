@@ -50,7 +50,7 @@ const essai = async (q) => {
     return [200, { hote: PA.host(), commandes: out }];
   }
   const album = parseInt(q.pages, 10), book = PA.bookOf(q.livre);
-  const url = u => /^https:\/\/(res\.cloudinary\.com|pdfshift\.s3\.amazonaws\.com)\/[^\s"<>]+\.pdf$/.test(String(u || ''));
+  const url = u => /^https:\/\/(res\.cloudinary\.com|pdfshift\.s3\.amazonaws\.com|[a-z0-9]+\.public\.blob\.vercel-storage\.com)\/[^\s"<>]+\.pdf$/.test(String(u || ''));
   if (![24, 36, 50].includes(album) || !url(q.contenu) || !url(q.couverture)) return [400, { erreur: 'Paramètres : livre, pages (24, 36 ou 50), contenu et couverture (PDF).' }];
   const { printApiPayload } = require('../webhook');
   const stamp = Date.now().toString(36).toUpperCase(), out = [];

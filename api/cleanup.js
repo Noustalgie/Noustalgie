@@ -1,6 +1,7 @@
 // api/cleanup.js — Nettoyage RGPD quotidien (cron Vercel, cf. vercel.json)
-// Supprime les PDF (raw) et les photos (image) de plus de 30 jours sur Cloudinary.
+// Supprime les PDF (raw) et les photos (image) de plus de 30 jours sur Cloudinary, et les PDF d'impression de Vercel Blob.
 const https = require('https');
+const Blob = require('./_lib/blob');
 
 function admin(method, path) {
   const CLOUD = process.env.CLOUDINARY_CLOUD_NAME;
@@ -33,6 +34,22 @@ async function purge(resourceType, prefix, cutoff, stats) {
   } while (cursor);
 }
 
+// PDF d'impression assemblés à 300 dpi, trop lourds pour Cloudinary (api/generate-pdf.js) : dossier pdf/ du store Vercel Blob
+async function purgeBlob(cutoff, stats) {
+  if (!Blob.configured()) return;
+  let cursor = null;
+  do {
+    const page = await Blob.list('pdf/', cursor);
+    if (!page) { stats.errors++; console.error('Liste Vercel Blob'); break; }
+    const old = page.blobs.filter(b => { stats.checked++; return new Date(b.uploadedAt) < cutoff; }).map(b => b.url);
+    for (let i = 0; i < old.length; i += 100) {
+      const lot = old.slice(i, i + 100);
+      if (await Blob.del(lot)) stats.deleted += lot.length; else { stats.errors++; console.error('Suppression Vercel Blob'); }
+    }
+    cursor = page.hasMore ? page.cursor : null;
+  } while (cursor);
+}
+
 module.exports = async (req, res) => {
   const CRON_SECRET = process.env.CRON_SECRET;
   const auth = req.headers['authorization'] || '';
@@ -44,6 +61,7 @@ module.exports = async (req, res) => {
   try {
     await purge('raw', '', cutoff, stats);                     // PDF d'albums
     await purge('image', 'noustalgie/', cutoff, stats);        // photos clients
+    await purgeBlob(cutoff, stats);                            // PDF d'impression à 300 dpi
     console.log('Cleanup', stats);
     return res.status(200).json(stats);
   } catch (e) {

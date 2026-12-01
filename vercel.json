@@ -10,7 +10,7 @@
       "maxDuration": 30
     },
     "api/generate-pdf.js": {
-      "maxDuration": 60
+      "maxDuration": 120
     },
     "api/webhook.js": {
       "maxDuration": 60

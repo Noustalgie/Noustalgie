@@ -11,7 +11,8 @@ const PA = require('../_lib/printapi');
 const { printApiPayload, createPrintApiOrder } = require('../webhook');
 
 const same = (a, b) => { const x = Buffer.from(String(a)), y = Buffer.from(String(b)); return x.length === y.length && crypto.timingSafeEqual(x, y); };
-const FICHIER = /^https:\/\/res\.cloudinary\.com\/daxkn7pyb\/raw\/upload\/[\w\/.-]+\.pdf$/;
+// Fichiers de noustalgie : Cloudinary, ou Vercel Blob pour les pages intérieures à 300 dpi (plus de 10 Mo, api/generate-pdf.js)
+const FICHIER = /^https:\/\/(res\.cloudinary\.com\/daxkn7pyb\/raw\/upload|[a-z0-9]+\.public\.blob\.vercel-storage\.com\/pdf)\/[\w\/.-]+\.pdf$/;
 
 function getSession(id) {
   return new Promise(resolve => {
@@ -41,7 +42,7 @@ module.exports = async (req, res) => {
   if (m.format !== 'print') return res.status(409).json({ erreur: 'Commande sans livre imprimé' });
   for (const [k, champ] of [['contenu', 'pa_inner'], ['couverture', 'pa_cover']]) {
     if (!q[k]) continue;
-    if (!FICHIER.test(String(q[k]))) return res.status(400).json({ erreur: `Adresse refusée pour ${k} (fichier PDF de noustalgie sur Cloudinary attendu)` });
+    if (!FICHIER.test(String(q[k]))) return res.status(400).json({ erreur: `Adresse refusée pour ${k} (fichier PDF de noustalgie sur Cloudinary ou Vercel Blob attendu)` });
     m[champ] = String(q[k]);
   }
   if (!m.pa_cover || !m.pa_inner || !m.addr_line1) return res.status(409).json({ erreur: 'Fichiers ou adresse Print API absents de la session' });
