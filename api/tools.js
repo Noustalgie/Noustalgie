@@ -17,6 +17,7 @@ const H = {
   recommande: require('./_fn/recommande'),
   cadeau: require('./_fn/cadeau'),
   photo: require('./_fn/photo'),
+  essaiton: require('./_fn/essaiton'),   // branche d'essai seulement
 };
 const ALIAS = { 'order-status': 'track' };
 
