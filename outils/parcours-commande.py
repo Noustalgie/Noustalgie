@@ -52,11 +52,13 @@ CAS = [
     dict(pages=36, promo='CADEAU-DEJA-0001', message='déjà été utilisée'),
     # Livre A4 portrait (21 × 29,7 cm) : fichiers A4, prix du livre + 10 €, même parcours
     dict(pages=36, livre='a4'), dict(pages=24, livre='a4', options=['coffret', 'affiche']), dict(pages=50, livre='a4', format='pdf'),
+    # finition photo brillante (UV Hoogglans chez Print API) : carré et A4, seule ou avec d'autres options, et en Suisse (passe par Print API)
+    dict(pages=24, options=['brillant']), dict(pages=50, livre='a4', options=['brillant', 'coffret', 'express']), dict(pages=36, pays='CH', options=['brillant']),
     dict(pages=36, livre='a4', promo='CADEAU-TEST-0001'), dict(pages=24, livre='a4', mobile=True, apres=36),
 ]
 PRIX = {24: 39.99, 36: 49.99, 50: 69.99}
 PRIX_A4 = 10
-OPTS = {'coffret': 9.99, 'express': 4.99, 'affiche': 14.99, 'cadre': 19.99, 'aimant': 12.99}
+OPTS = {'coffret': 9.99, 'brillant': 8, 'express': 4.99, 'affiche': 14.99, 'cadre': 19.99, 'aimant': 12.99}
 
 
 def demarrer_serveur():

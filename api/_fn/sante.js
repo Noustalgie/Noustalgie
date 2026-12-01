@@ -35,8 +35,42 @@ const fiches = async (q) => {
   return out;
 };
 
+// &essai=papiers : deux commandes d'essai sur le compte de TEST de Print API (rien n'est imprimé ni facturé), l'une sur papier Premium
+// Glans, l'autre avec la finition photo brillante (UV Hoogglans), construites par le même code que les vraies commandes (webhook.js),
+// avec les fichiers donnés (&livre=carre|a4&pages=24|36|50&contenu=URL&couverture=URL). Réponse de Print API telle quelle :
+// options acceptées, prix, puis état des fichiers (&relire=ID1,ID2). Jamais sur le compte live. Sur un aperçu Vercel (protégé par
+// l'authentification Vercel), sans jeton.
+const essai = async (q) => {
+  if (PA.host() === 'live.printapi.nl') return [403, { erreur: 'Essai réservé au compte de test de Print API (aperçus Vercel).' }];
+  if (!PA.configured()) return [503, { erreur: 'Print API non configuré sur cet environnement.' }];
+  const t = await PA.token();
+  if (q.relire) {
+    const ids = String(q.relire).split(',').filter(x => /^ESSAI-[A-Z0-9-]{4,40}$/.test(x)).slice(0, 4), out = {};
+    for (const id of ids) { const r = await PA.call('GET', `/v2/orders/${id}`, null, t); out[id] = r.body || { http: r.status, detail: String(r.raw).slice(0, 300) }; }
+    return [200, { hote: PA.host(), commandes: out }];
+  }
+  const album = parseInt(q.pages, 10), book = PA.bookOf(q.livre);
+  const url = u => /^https:\/\/(res\.cloudinary\.com|pdfshift\.s3\.amazonaws\.com)\/[^\s"<>]+\.pdf$/.test(String(u || ''));
+  if (![24, 36, 50].includes(album) || !url(q.contenu) || !url(q.couverture)) return [400, { erreur: 'Paramètres : livre, pages (24, 36 ou 50), contenu et couverture (PDF).' }];
+  const { printApiPayload } = require('../webhook');
+  const stamp = Date.now().toString(36).toUpperCase(), out = [];
+  for (const [nom, opt, code] of [['Premium Glans (papier de tous les livres)', '', 'GL'], ['Finition photo brillante (UV Hoogglans)', 'brillant', 'UV']]) {
+    const m = { book, options: opt, pa_inner: String(q.contenu), pa_cover: String(q.couverture),
+      addr_line1: '1 rue de l’Essai', addr_postal: '59800', addr_city: 'Lille', addr_country: 'FR' };
+    const { payload } = printApiPayload({ m, name: 'Essai Noustalgie', phone: '0300000000', email: '', first: 'Essai', names: 'Essai',
+      orderNumber: `ESSAI-${stamp}-${book.toUpperCase()}${album}-${code}`, pages: album });
+    const r = await PA.call('POST', '/v2/orders', payload, t);
+    out.push({ essai: nom, envoye: { produit: payload.items[0].productId, pages: payload.items[0].pageCount, options: payload.items[0].options },
+      http: r.status, reponse: r.body || String(r.raw).slice(0, 800) });
+  }
+  return [200, { hote: PA.host(), commandes: out }];
+};
+
 module.exports = async (req, res) => {
   const J = process.env.SANTE_JETON, q = req.query || {};
+  if (q.essai === 'papiers' && (process.env.VERCEL_ENV === 'preview' || (J && same(q.jeton || '', J)))) {
+    try { const [code, body] = await essai(q); return res.status(code).json(body); } catch (e) { return res.status(502).json({ erreur: e.message }); }
+  }
   if (!J || !same(q.jeton || '', J)) return res.status(401).json({ error: 'Unauthorized' });
   if (q.produits || q.prodigi) {
     try { return res.status(200).json(Object.assign({ hote: PA.host() }, await fiches(q))); } catch (e) { return res.status(502).json({ erreur: e.message }); }

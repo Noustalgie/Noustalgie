@@ -1,6 +1,6 @@
 # Carte de public/index.html
 
-Générée automatiquement (10874 lignes). Ouvrir une zone : Read avec offset = numéro de ligne.
+Générée automatiquement (10883 lignes). Ouvrir une zone : Read avec offset = numéro de ligne.
 
 ## Blocs
 
@@ -11,10 +11,10 @@ Générée automatiquement (10874 lignes). Ouvrir une zone : Read avec offset = 
 - lignes 54-1769 : <style> (148 Ko)
 - lignes 1770-1843 : <script type="application/ld+json"> (2 Ko)
 - lignes 1844-1955 : <script type="application/ld+json"> (7 Ko)
-- lignes 2568-4744 : <script> (195 Ko)
+- lignes 2568-4744 : <script> (196 Ko)
 - lignes 4745-7409 : <script> (278 Ko)
-- lignes 7410-10833 : <script> (308 Ko)
-- lignes 10834-10871 : <script> (3 Ko)
+- lignes 7410-10842 : <script> (310 Ko)
+- lignes 10843-10880 : <script> (3 Ko)
 
 ## Couches CSS et sections de script (commentaires « ═══ »)
 
@@ -67,12 +67,12 @@ Générée automatiquement (10874 lignes). Ouvrir une zone : Read avec offset = 
  8672  4. Sauvegarde locale (IndexedDB : photos comprises)
  8746  5. Impression : photos en pleine résolution + PDF hébergé
  9130  6. Paiement
-10293  1. Livre 3D réutilisable
-10420  2. Aperçu en direct pendant la création (ordinateur)
-10454  3. Photos : date de prise de vue, couverture, glisser-déposer
-10556  4. Génération vivante : leurs photos se posent dans un livre
-10582  5. Récapitulatif de commande avec LEUR couverture
-10685  6. Finitions : apparition au défilement, page tournée
+10302  1. Livre 3D réutilisable
+10429  2. Aperçu en direct pendant la création (ordinateur)
+10463  3. Photos : date de prise de vue, couverture, glisser-déposer
+10565  4. Génération vivante : leurs photos se posent dans un livre
+10591  5. Récapitulatif de commande avec LEUR couverture
+10694  6. Finitions : apparition au défilement, page tournée
 
 ## HTML : sections et zones clés
 
@@ -460,94 +460,94 @@ Générée automatiquement (10874 lignes). Ouvrir une zone : Read avec offset = 
  9349  mark
  9355  save
  9402  mail
- 9568  backLbl
- 9573  toc
- 9580  show
- 9587  openLegal
- 9595  hideLegal
- 9596  closeLegal
- 9624  cur
- 9633  paint
- 9658  lang
- 9663  applyUI
- 9670  setLang
- 9694  syncStory
- 9730  ensureStoryFor
- 9746  recompose
- 9760  addInput
- 9789  removePhoto
- 9806  selectPricing
- 9858  fixTexts
- 9891  saveLink
- 9892  q
- 9930  fermer
- 9950  openFromLink
- 9960  set
- 9978  trHide
- 9980  trackOverlay
- 9988  close
-10027  ouvrir
-10057  ekLabel
-10070  drawEbar
-10095  coach
-10101  done
-10107  goTab
-10116  draw
-10147  payLabel
-10189  optTotal
-10191  drawOpts
-10216  fillOptImgs
-10229  pickOptPhoto
-10252  selectFormat
-10261  highlightPal
-10266  setLang
-10281  lang
-10294  spineColors
-10321  sampleCover
-10340  auto
-10341  build
-10348  name
-10364  words
-10371  apply
-10388  prixLivres
-10404  build
-10413  nst70
-10433  names
-10434  renderLive
-10447  flowMode
-10456  exifDate
-10466  readAscii
-10467  scan
-10484  addPhotos
-10493  remap
-10494  applyOrder
-10507  movePhoto
-10510  sortByDate
-10519  renderPhotosPlus
-10558  startGenAnim
-10570  tick
-10578  stopGenAnim
-10580  runGeneration
-10585  noel
-10588  noelApres
-10593  fill
-10596  renderSummary
-10609  syncPrice
-10634  drawFmt
-10642  palPrix
-10647  fmtUI
-10672  cadeauLien
-10681  goTab
-10703  setLang
-10720  lang
-10751  applyText
-10760  fromFrance
-10768  fromOSM
-10787  close
-10788  render
-10796  pick
-10804  search
-10849  etape
+ 9569  backLbl
+ 9574  toc
+ 9581  show
+ 9588  openLegal
+ 9596  hideLegal
+ 9597  closeLegal
+ 9625  cur
+ 9634  paint
+ 9659  lang
+ 9664  applyUI
+ 9671  setLang
+ 9695  syncStory
+ 9731  ensureStoryFor
+ 9747  recompose
+ 9761  addInput
+ 9790  removePhoto
+ 9807  selectPricing
+ 9859  fixTexts
+ 9892  saveLink
+ 9893  q
+ 9931  fermer
+ 9951  openFromLink
+ 9961  set
+ 9979  trHide
+ 9981  trackOverlay
+ 9989  close
+10028  ouvrir
+10058  ekLabel
+10071  drawEbar
+10096  coach
+10102  done
+10108  goTab
+10117  draw
+10148  payLabel
+10195  optTotal
+10197  drawOpts
+10225  fillOptImgs
+10238  pickOptPhoto
+10261  selectFormat
+10270  highlightPal
+10275  setLang
+10290  lang
+10303  spineColors
+10330  sampleCover
+10349  auto
+10350  build
+10357  name
+10373  words
+10380  apply
+10397  prixLivres
+10413  build
+10422  nst70
+10442  names
+10443  renderLive
+10456  flowMode
+10465  exifDate
+10475  readAscii
+10476  scan
+10493  addPhotos
+10502  remap
+10503  applyOrder
+10516  movePhoto
+10519  sortByDate
+10528  renderPhotosPlus
+10567  startGenAnim
+10579  tick
+10587  stopGenAnim
+10589  runGeneration
+10594  noel
+10597  noelApres
+10602  fill
+10605  renderSummary
+10618  syncPrice
+10643  drawFmt
+10651  palPrix
+10656  fmtUI
+10681  cadeauLien
+10690  goTab
+10712  setLang
+10729  lang
+10760  applyText
+10769  fromFrance
+10777  fromOSM
+10796  close
+10797  render
+10805  pick
+10813  search
+10858  etape
 
 ## api/
 
@@ -562,7 +562,7 @@ Générée automatiquement (10874 lignes). Ouvrir une zone : Read avec offset = 
 - api/_fn/printapi-hook.js (78 lignes) api/printapi-hook.js — Print API prévient d'un changement de statut (corps : orderId=…).
 - api/_fn/promo.js (19 lignes) api/promo.js — vérifie un code promo (codes dans la variable Vercel PROMO_CODES)
 - api/_fn/recommande.js (65 lignes) /api/tools?fn=recommande&jeton=…&session=cs_live_…&contenu=URL[&couverture=URL][&essai=1]
-- api/_fn/sante.js (72 lignes) /api/sante?jeton=…&pays=FR,BE : contrôle de l'imprimeur sans rien commander (clés Print API, prix d'achat, liv
+- api/_fn/sante.js (106 lignes) /api/sante?jeton=…&pays=FR,BE : contrôle de l'imprimeur sans rien commander (clés Print API, prix d'achat, liv
 - api/_fn/sign-upload.js (22 lignes) api/sign-upload.js — autorise le navigateur à envoyer UNE photo en pleine résolution
 - api/_fn/spine.js (38 lignes) api/spine.js — largeur de tranche du livre, fournie par Prodigi (dépend du nombre de pages et de l'atelier)
 - api/_fn/track.js (60 lignes) api/track.js — « Suivre ma commande » : numéro NOUST-… + email de la commande
@@ -573,8 +573,8 @@ Générée automatiquement (10874 lignes). Ouvrir une zone : Read avec offset = 
 - api/_lib/security.js (59 lignes) api/_lib/security.js — utilitaires partagés (pas une route : préfixe _)
 - api/chat.js (84 lignes) api/chat.js — proxy OpenAI VERROUILLÉ
 - api/cleanup.js (54 lignes) api/cleanup.js — Nettoyage RGPD quotidien (cron Vercel, cf. vercel.json)
-- api/create-checkout.js (191 lignes) api/create-checkout.js — création de la session Stripe
+- api/create-checkout.js (192 lignes) api/create-checkout.js — création de la session Stripe
 - api/generate-pdf.js (105 lignes) api/generate-pdf.js — HTML de l'album → PDF 21×21 cm (ou A4 portrait 21×29,7 cm) via PDFShift
 - api/prodigi-webhook.js (88 lignes) api/prodigi-webhook.js — callbacks Prodigi (expédition → email de suivi au client)
 - api/tools.js (31 lignes) api/tools.js — petites routes regroupées en une seule fonction
-- api/webhook.js (352 lignes) api/webhook.js — Webhook Stripe : déclenché à chaque paiement réussi,
+- api/webhook.js (356 lignes) api/webhook.js — Webhook Stripe : déclenché à chaque paiement réussi,

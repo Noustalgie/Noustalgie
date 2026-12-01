@@ -7,7 +7,7 @@ const host = () => (process.env.PRINTAPI_ENV === 'live' ? 'live.printapi.nl' : '
 const configured = () => !!(process.env.PRINTAPI_CLIENT_ID && process.env.PRINTAPI_SECRET)
   && (process.env.VERCEL_ENV !== 'production' || process.env.PRINTAPI_ENV === 'live');
 
-// Livres à couverture rigide brillante, papier intérieur « Premium » non couché (finitions par défaut du produit) :
+// Livres à couverture rigide brillante, papier intérieur « Premium Glans » couché brillant (option content_finish = standard, posée par webhook.js) :
 // 21 × 21 cm (carré) et A4 portrait 21 × 29,7 cm (fiche produit lue le 22 novembre 2026 : /api/tools?fn=sante&produits=boek_hc_a4_sta)
 const BOOKS = { carre: 'boek_hc_21x21', a4: 'boek_hc_a4_sta' };
 const BOOK = BOOKS.carre;
