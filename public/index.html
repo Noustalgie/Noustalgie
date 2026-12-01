@@ -1766,6 +1766,10 @@ html.fmt-a4 .ed-fmt-new{background:#fff;color:var(--v6-ink);}
   .ed-fmt-b b{font-size:13.5px;flex-wrap:wrap;gap:4px 6px;}
   .ed-fmt-b small{font-size:11.5px;}
 }
+/* Éditeur : photo trop petite pour sa taille d'impression (badge sur la page, jamais imprimé) */
+.nst-flou{position:absolute;left:16px;top:16px;z-index:3;background:#1c1a18;color:#fff;font:600 27px/1 'Hanken Grotesk',sans-serif;padding:11px 20px;border-radius:999px;pointer-events:none;box-shadow:0 2px 10px rgba(0,0,0,.28);white-space:nowrap}
+.nst-flou-note{color:#1c1a18!important;background:#f4efe8;border-radius:12px;padding:10px 12px;margin:0}
+.dz-tip{margin-top:.35rem}
 </style>
 <script type="application/ld+json">
 {
@@ -2225,6 +2229,7 @@ html.fmt-a4 .ed-fmt-new{background:#fff;color:var(--v6-ink);}
           <div class="dz-ico">📷</div>
           <div class="dz-l" data-i18n="dz_label">Glissez vos photos ici ou cliquez pour parcourir</div>
           <div class="dz-s" data-i18n="dz_sub">JPG, PNG, WEBP ou HEIC. Minimum selon le palier choisi.</div>
+          <div class="dz-s dz-tip" data-i18n="dz_tip">Pour un livre net, choisissez vos photos d’origine plutôt que des captures d’écran ou des photos reçues par messagerie.</div>
         </div>
         <div class="photo-grid" id="photoGrid"></div>
         <div id="photoCount"></div>
@@ -2634,7 +2639,7 @@ const LANGS = {
     since_lbl:'Ensemble depuis', since_ph:'ex : juin 2021', occasion_lbl:'Occasion du livre',
     
     ded_lbl:'Dédicace (première page)', ded_ph:'À toi, mon amour...', next_photos:'Suivant : nos photos →',
-    p1_hd:'Vos photos ensemble', dz_label:'Glissez vos photos ici ou cliquez pour parcourir', dz_sub:'JPG, PNG, WEBP ou HEIC. Minimum selon le palier choisi.',
+    p1_hd:'Vos photos ensemble', dz_label:'Glissez vos photos ici ou cliquez pour parcourir', dz_sub:'JPG, PNG, WEBP ou HEIC. Minimum selon le palier choisi.', dz_tip:'Pour un livre net, choisissez vos photos d’origine plutôt que des captures d’écran ou des photos reçues par messagerie.',
     pgc_title:'Nombre de pages', pgc_sub:'Ajustez selon votre histoire. De 10 à 100 pages.',
     margin_lbl:'Livraison', photos_notice:"📸 La première photo devient la couverture, les autres gardent votre ordre : ajoutez-les de la plus ancienne à la plus récente. Touchez 💬 sur une photo pour lui écrire une légende.",
     back:'← Retour', next_style:'Suivant : le style →',
@@ -2722,7 +2727,7 @@ const LANGS = {
     since_lbl:'Together since', since_ph:'e.g. June 2021', occasion_lbl:'Book occasion',
     
     ded_lbl:'Dedication (first page)', ded_ph:'To you, my love...', next_photos:'Next: our photos →',
-    p1_hd:'Your photos together', dz_label:'Drag photos here or click to browse', dz_sub:'JPG, PNG, WEBP or HEIC. The minimum depends on the size you choose.',
+    p1_hd:'Your photos together', dz_label:'Drag photos here or click to browse', dz_sub:'JPG, PNG, WEBP or HEIC. The minimum depends on the size you choose.', dz_tip:'For a sharp book, choose your original photos rather than screenshots or photos received through messaging apps.',
     pgc_title:'Number of pages', pgc_sub:'Adjust to match your story. From 10 to 100 pages.',
     margin_lbl:'Delivery', photos_notice:"📸 The first photo becomes the cover and the others keep your order, so add them from oldest to newest. Tap 💬 on a photo to write a caption.",
     back:'← Back', next_style:'Next: style →',
@@ -2810,7 +2815,7 @@ const LANGS = {
     since_lbl:'Zusammen seit', since_ph:'z.B. Juni 2021', occasion_lbl:'Anlass des Buches',
     
     ded_lbl:'Widmung (erste Seite)', ded_ph:'Für dich, meine Liebe...', next_photos:'Weiter: unsere Fotos →',
-    p1_hd:'Eure Fotos zusammen', dz_label:'Fotos hierher ziehen oder klicken', dz_sub:'JPG, PNG, WEBP oder HEIC. Minimum je nach Paket.',
+    p1_hd:'Eure Fotos zusammen', dz_label:'Fotos hierher ziehen oder klicken', dz_sub:'JPG, PNG, WEBP oder HEIC. Minimum je nach Paket.', dz_tip:'Für ein scharfes Buch wählt eure Originalfotos statt Screenshots oder per Messenger erhaltener Fotos.',
     pgc_title:'Seitenanzahl', pgc_sub:'Anpassen an eure Geschichte. Von 10 bis 100 Seiten.',
     margin_lbl:'Versand', photos_notice:"📸 Das erste Foto wird zum Cover, die anderen behalten eure Reihenfolge, am besten vom ältesten zum neuesten. Tippt auf 💬, um eine Bildunterschrift zu schreiben.",
     back:'← Zurück', next_style:'Weiter: Stil →',
@@ -2898,7 +2903,7 @@ const LANGS = {
     since_lbl:'Juntos desde', since_ph:'ej: junio 2021', occasion_lbl:'Ocasión del libro',
     
     ded_lbl:'Dedicatoria (primera página)', ded_ph:'Para ti, mi amor...', next_photos:'Siguiente: nuestras fotos →',
-    p1_hd:'Vuestras fotos juntos', dz_label:'Arrastrad fotos aquí o haced clic', dz_sub:'JPG, PNG, WEBP o HEIC. Mínimo según el nivel elegido.',
+    p1_hd:'Vuestras fotos juntos', dz_label:'Arrastrad fotos aquí o haced clic', dz_sub:'JPG, PNG, WEBP o HEIC. Mínimo según el nivel elegido.', dz_tip:'Para un libro nítido, elegid vuestras fotos originales en lugar de capturas de pantalla o fotos recibidas por mensajería.',
     pgc_title:'Número de páginas', pgc_sub:'Ajustadlo a vuestra historia. De 10 a 100 páginas.',
     margin_lbl:'Envío', photos_notice:"📸 La primera foto será la portada y las demás siguen vuestro orden: añadidlas de la más antigua a la más reciente. Tocad 💬 en una foto para escribirle un pie.",
     back:'← Volver', next_style:'Siguiente: estilo →',
@@ -2986,7 +2991,7 @@ const LANGS = {
     since_lbl:'Juntos desde', since_ph:'ex: junho 2021', occasion_lbl:'Ocasião do livro',
     
     ded_lbl:'Dedicatória (primeira página)', ded_ph:'Para ti, meu amor...', next_photos:'Seguinte: as nossas fotos →',
-    p1_hd:'As vossas fotos juntos', dz_label:'Arrastem fotos aqui ou cliquem', dz_sub:'JPG, PNG, WEBP ou HEIC. Mínimo conforme o nível escolhido.',
+    p1_hd:'As vossas fotos juntos', dz_label:'Arrastem fotos aqui ou cliquem', dz_sub:'JPG, PNG, WEBP ou HEIC. Mínimo conforme o nível escolhido.', dz_tip:'Para um livro nítido, escolham as vossas fotos originais em vez de capturas de ecrã ou fotos recebidas por mensagem.',
     pgc_title:'Número de páginas', pgc_sub:'Ajustem à vossa história. De 10 a 100 páginas.',
     margin_lbl:'Envio', photos_notice:"📸 A primeira foto será a capa e as outras seguem a vossa ordem: adicionem-nas da mais antiga à mais recente. Toquem em 💬 numa foto para lhe escrever uma legenda.",
     back:'← Voltar', next_style:'Seguinte: estilo →',
@@ -4832,6 +4837,17 @@ const photos = () => CTX.photos || (typeof S !== 'undefined' && S.photos) || [];
 // Impression : PDFShift refuse un PDF de plus de 15 Mo. PRINT.area cumule la surface des photos imprimées pour choisir
 // avant l'envoi PRINT.scale, qui allège la définition des photos des gros albums (cf. generateAlbumPDF).
 const PRINT = { scale: 1, area: 0 };
+// Copie haute définition envoyée pour l'impression (côté le plus long) : 300 ppp sur une page entière en ordinateur, environ 265 sur
+// téléphone (envoi plus léger sur réseau mobile) ; Cloudinary garde au plus 3400 px (api/_fn/sign-upload.js)
+const HD_MAX = window.matchMedia && matchMedia('(pointer: coarse)').matches ? 3000 : 3400;
+// Définition imprimée d'une photo (points par pouce) dans un cadre de sw × sh px de page (794 px = 210 mm) : la photo couvre le cadre
+// (object-fit: cover), zoom compris ; ses pixels sont ceux de la copie haute définition. Sous FLOU, elle paraît floue une fois imprimée.
+const FLOU = 150;
+function ppiDe(p, sw, sh, z) {
+  if (!p || !p.w || !p.h) return 999;                                // dimensions inconnues : rien à signaler
+  const r = p.ratio || p.w / p.h, dw = Math.max(sw, sh * r) * (z || 1), ew = p.w * Math.min(1, HD_MAX / Math.max(p.w, p.h));
+  return dw > 0 ? ew * PX * 25.4 / (dw * 210) : 999;
+}
 function printSrc(p, cssW, maxW) {
   if (p.pid && p.cloud) {
     // 300 dpi (limité à la résolution de la photo ; plafond : deux largeurs de page, trois pour une double page). Échelle au-dessus de 1 :
@@ -4898,7 +4914,7 @@ const PAPER = 'radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 60%,rgba(96,74,4
 function slot(pg, i, x, y, w, h, o = {}) {
   const T = theme(), s = pg.slots[i], p0 = s && photos()[s.p], p = p0 && p0.data ? p0 : null; // photo encore en préparation : emplacement neutre
   const b = o.border != null ? o.border : T.border;
-  let inner;
+  let inner, ppi = 0;
   if (p) {
     const ap = (s.x == null || s.y == null) ? autoPos(p, w - 2 * b, h - 2 * b) : null;
     const z = s.z || 1, fx = s.x != null ? s.x : ap.x, fy = s.y != null ? s.y : ap.y;
@@ -4913,6 +4929,9 @@ function slot(pg, i, x, y, w, h, o = {}) {
     // Poids dans le PDF : la photo entière, parties rognées comprises ; une photo redessinée (nstBake) ne garde que son cadre.
     // Double page : une photo pour deux pages
     if (CTX.print) PRINT.area += (cuire ? sw * sh * 1.1 : dw * dw / r) * (o.hd ? 0.5 : 1);
+    // Éditeur : photo trop petite pour la taille où elle est posée (jamais dans les vignettes ni à l'impression)
+    ppi = CTX.editing && !CTX.print && !CTX.thumb ? Math.round(ppiDe(p, sw, sh, z)) : 0;
+    if (ppi && ppi < FLOU && CTX.flous) CTX.flous.push(i);
     inner = `<img src="${src}" alt="" draggable="false"${cuire ? ` data-fx="${filt}" data-g="${T.grain ? 1 : 0}" data-x="${fx}" data-y="${fy}" data-z="${z}"` : ''} style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:${fx}% ${fy}%;transform:scale(${z});transform-origin:${fx}% ${fy}%;${filt ? `filter:${filt};` : ''}"/>`;
   } else {
     inner = `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:${T.muted};font:14px ${T.ui};">+</div>`;
@@ -4920,8 +4939,9 @@ function slot(pg, i, x, y, w, h, o = {}) {
   const frame = b ? `background:${T.card || '#fff'};padding:${b}px;box-sizing:border-box;${T.round ? `border-radius:${T.round}px;` : ''}` : `background:${T.rule};`;
   const grain = T.grain && p && !CTX.thumb ? `<div class="nst-grain" style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 56%,rgba(18,12,6,.30) 100%);"></div>`
     + `<div class="nst-grain nst-grain-n" style="position:absolute;inset:0;pointer-events:none;background:${GRAIN} 0 0/170px 170px;mix-blend-mode:overlay;opacity:.85;"></div>` : '';
-  return `<div class="nst-slot" data-slot="${i}" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;${frame}">`
-       + `<div style="position:relative;width:100%;height:100%;overflow:hidden;">${inner}${grain}</div></div>`;
+  const flou = ppi && ppi < FLOU ? `<span class="nst-flou">${esc(NA.t ? NA.t('flou_badge') : '')}</span>` : '';
+  return `<div class="nst-slot" data-slot="${i}"${ppi ? ` data-ppi="${ppi}"` : ''} style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;${frame}">`
+       + `<div style="position:relative;width:100%;height:100%;overflow:hidden;">${inner}${grain}${flou}</div></div>`;
 }
 
 /* Mise en beauté des textes tapés au téléphone, au rendu seulement (le texte enregistré ne change pas) :
@@ -6688,7 +6708,7 @@ function planMagazine(nPages, story, info) {
   const order = ph.map((_, i) => i).slice(1);
   const annee = order.length >= 24 ? yearPhotos(order) : null;
   // double page paysage : la photo en largeur qui se recadre le mieux sur deux pages (2:1), hors de l'année en photos
-  const panoC = order.filter(i => ph[i] && ph[i].orient === 'paysage' && !(annee && annee.includes(i)));
+  const panoC = order.filter(i => ph[i] && ph[i].orient === 'paysage' && ppiDe(ph[i], 2 * PX, FORMATS[fmtOf()].h) >= FLOU && !(annee && annee.includes(i)));
   const pano = panoC.length ? panoC.reduce((b, i) => (cropCost(ph[i], 2) < cropCost(ph[b], 2) ? i : b), panoC[0]) : null;
 
   // 1) rubriques : [pages, double page, photos propres, priorité (la plus basse part en premier si la place manque)]
@@ -7079,8 +7099,10 @@ const magA = () => ({   // rapports largeur/hauteur des cadres, par variante (nu
 });
 const perms = a => (a.length <= 1 ? [a] : a.flatMap((x, i) => perms(a.filter((_, j) => j !== i)).map(r => [x, ...r])));
 function pickMag(idxs, counter) {
-  const ph = photos(), list = MAG_ROT[idxs.length] || MAG_ROT[4];
-  const layout = idxs.length === 1 && (ph[idxs[0]] || {}).orient === 'portrait' ? 'ppola' : list[counter % list.length];
+  const ph = photos(), list = MAG_ROT[idxs.length] || MAG_ROT[4], p0 = ph[idxs[0]] || {};
+  // photo seule en hauteur, ou trop petite pour une page entière (capture d'écran, photo reçue par messagerie) : photo instantanée,
+  // imprimée plus petite et donc plus nette
+  const layout = idxs.length === 1 && (p0.orient === 'portrait' || ppiDe(p0, PX, FORMATS[fmtOf()].h) < FLOU) ? 'ppola' : list[counter % list.length];
   const VA = (() => { const p = PH; setFmt(); try { return magA(); } finally { PH = p; XH = PH - PX; } })()[layout], want = Math.floor(counter / list.length) % VA.length;
   let best = { layout, idxs, v: 0, score: Infinity };
   VA.forEach((A, v) => perms(idxs).forEach(o => {
@@ -7289,7 +7311,7 @@ function fixSpreads(pages) {
 /* ── Export ────────────────────────────────────────────────────── */
 window.NA = window.NA || {};
 Object.assign(window.NA, {
-  PX, FORMATS, pageH: f => FORMATS[fmtOf(f)].h, THEMES, LAYOUTS, FILTERS, PHOTO_LAYOUTS, theme: window.NA.theme || 'magazine', format: window.NA.format || 'carre', pages: window.NA.pages || [], cur: 0,
+  PX, FORMATS, HD_MAX, FLOU, pageH: f => FORMATS[fmtOf(f)].h, THEMES, LAYOUTS, FILTERS, PHOTO_LAYOUTS, theme: window.NA.theme || 'magazine', format: window.NA.format || 'carre', pages: window.NA.pages || [], cur: 0,
   renderPage, plan: planMagazine, planClassic: plan, magLabel: lm, minPhotos, photoPageCount, esc, lab, autoPos, cropCost, pickLayout,
   spreadOf, pairOf, makeSpread, unmakeSpread, syncSpread, fixSpreads,
   print: PRINT, paperTile: PAPER.slice(PAPER.indexOf(',url(') + 5, -1),
@@ -7439,7 +7461,7 @@ fr: {
   issue_txt: 'L’écriture automatique n’a pas répondu\u00a0: votre album utilise des textes par défaut. Touchez un texte pour l’écrire, ou relancez l’écriture.', issue_retry: 'Relancer l’écriture',
   gen_min: 'Il faut au moins {0} photos pour un album de {1} pages (vous en avez {2}).', g_analyze: 'Analyse de vos photos… {0}/{1}', g_read: 'Lecture de vos photos… {0}/{1}', g_write: 'Écriture de votre histoire…', g_fail: 'La composition n’a pas abouti ({0}).', g_retry: 'Relancer',
   p_need: 'Merci de renseigner votre prénom et votre email.', p_email: 'Votre email semble invalide.', p_addr: 'Merci de renseigner votre adresse complète (rue, code postal, ville) pour la livraison.', p_empty: 'Votre album n’est pas encore composé.',
-  p_prep: 'Préparation de votre livre…', p_upload: 'Envoi de vos photos en haute définition… {0}/{1}', p_layout: 'Mise en page de votre livre…', p_hd: 'Fichier d’impression en haute définition… {0}/{1}', p_redirect: 'Redirection vers le paiement…',
+  p_prep: 'Préparation de votre livre…', p_upload: 'Envoi de vos photos en haute définition… {0}/{1}', p_layout: 'Mise en page de votre livre…', p_hd: 'Fichier d’impression en haute définition… {0}/{1}', flou_badge: 'Risque de flou', flou_note: 'Cette photo a trop peu de pixels pour la taille où elle est posée (environ {0} points par pouce, 150 au minimum)\u00a0: elle risque d’être floue une fois imprimée. Choisissez sa version d’origine, une autre photo, moins de zoom ou une mise en page où elle sera plus petite.', flou_one: 'Une photo risque d’être floue une fois imprimée ({0})\u00a0: elle est signalée sur la page.', flou_many: '{0} photos risquent d’être floues une fois imprimées ({1})\u00a0: elles sont signalées sur les pages.', p_redirect: 'Redirection vers le paiement…',
   p_fail: 'La préparation de votre livre a échoué ({0}). Vous n’avez pas été débité. Réessayez dans un instant, ou écrivez à contact@noustalgie.fr.',
   p_upload_fail: 'La connexion a coupé pendant l’envoi de vos photos en haute définition. Vous n’avez pas été débité. Réessayez dans un instant, si possible en Wi-Fi\u00a0: les photos déjà envoyées ne repartent pas.',
   fix_lbl: 'Vos textes', fix_btn: 'Corriger l’orthographe', fix_note: 'Corrige les fautes et la ponctuation de vos textes, sans les réécrire. Relisez-les ensuite\u00a0; «\u00a0Annuler\u00a0» revient en arrière.', fix_busy: 'Correction en cours…', fix_done: '{0} textes corrigés\u00a0: relisez-les avant de commander.', fix_none: 'Aucune faute trouvée.', fix_fail: 'La correction n’a pas abouti, réessayez dans un instant.',
@@ -7471,7 +7493,7 @@ en: {
   issue_txt: 'Automatic writing did not respond: your album uses default texts. Tap a text to write it, or try the writing again.', issue_retry: 'Retry writing',
   gen_min: 'You need at least {0} photos for a {1}-page album (you have {2}).', g_analyze: 'Analysing your photos… {0}/{1}', g_read: 'Reading your photos… {0}/{1}', g_write: 'Writing your story…', g_fail: 'The album could not be composed ({0}).', g_retry: 'Try again',
   p_need: 'Please enter your first name and email.', p_email: 'Your email looks invalid.', p_addr: 'Please enter your full address (street, postcode, city) for delivery.', p_empty: 'Your album is not composed yet.',
-  p_prep: 'Preparing your book…', p_upload: 'Uploading your photos in high definition… {0}/{1}', p_layout: 'Laying out your book…', p_hd: 'Preparing your high-definition print file… {0}/{1}', p_redirect: 'Redirecting to payment…',
+  p_prep: 'Preparing your book…', p_upload: 'Uploading your photos in high definition… {0}/{1}', p_layout: 'Laying out your book…', p_hd: 'Preparing your high-definition print file… {0}/{1}', flou_badge: 'May print blurry', flou_note: 'This photo has too few pixels for the size it is shown at (about {0} dots per inch, 150 minimum): it may look blurry once printed. Use its original version, another photo, less zoom or a layout where it is smaller.', flou_one: 'One photo may look blurry once printed ({0}): it is flagged on the page.', flou_many: '{0} photos may look blurry once printed ({1}): they are flagged on the pages.', p_redirect: 'Redirecting to payment…',
   p_fail: 'Preparing your book failed ({0}). You have not been charged. Try again in a moment, or email contact@noustalgie.fr.',
   p_upload_fail: 'The connection dropped while sending your photos in high definition. You have not been charged. Try again in a moment, ideally on Wi-Fi: photos already sent are not sent again.',
   fix_lbl: 'Your texts', fix_btn: 'Fix spelling', fix_note: 'Fixes typos and punctuation in your texts without rewriting them. Read them over afterwards; “Undo” takes you back.', fix_busy: 'Checking your texts…', fix_done: '{0} texts corrected: read them over before ordering.', fix_none: 'No mistakes found.', fix_fail: 'The correction didn’t go through, please try again in a moment.',
@@ -7503,7 +7525,7 @@ de: {
   issue_txt: 'Das automatische Schreiben hat nicht geantwortet: euer Album nutzt Standardtexte. Tippt auf einen Text, um ihn zu schreiben, oder versucht es erneut.', issue_retry: 'Erneut schreiben',
   gen_min: 'Für ein Album mit {1} Seiten braucht ihr mindestens {0} Fotos (ihr habt {2}).', g_analyze: 'Fotos werden analysiert… {0}/{1}', g_read: 'Fotos werden gelesen… {0}/{1}', g_write: 'Eure Geschichte wird geschrieben…', g_fail: 'Das Album konnte nicht erstellt werden ({0}).', g_retry: 'Erneut versuchen',
   p_need: 'Bitte Vornamen und E-Mail angeben.', p_email: 'Die E-Mail scheint ungültig.', p_addr: 'Bitte vollständige Adresse (Straße, PLZ, Ort) angeben.', p_empty: 'Euer Album ist noch nicht erstellt.',
-  p_prep: 'Euer Buch wird vorbereitet…', p_upload: 'Fotos werden in hoher Auflösung hochgeladen… {0}/{1}', p_layout: 'Euer Buch wird gesetzt…', p_hd: 'Druckdatei in hoher Auflösung wird erstellt… {0}/{1}', p_redirect: 'Weiterleitung zur Zahlung…',
+  p_prep: 'Euer Buch wird vorbereitet…', p_upload: 'Fotos werden in hoher Auflösung hochgeladen… {0}/{1}', p_layout: 'Euer Buch wird gesetzt…', p_hd: 'Druckdatei in hoher Auflösung wird erstellt… {0}/{1}', flou_badge: 'Könnte unscharf werden', flou_note: 'Dieses Foto hat zu wenige Pixel für seine Größe (etwa {0} Punkte pro Zoll, mindestens 150): Gedruckt könnte es unscharf wirken. Nehmt die Originalversion, ein anderes Foto, weniger Zoom oder ein Layout, in dem es kleiner ist.', flou_one: 'Ein Foto könnte gedruckt unscharf wirken ({0}): Es ist auf der Seite markiert.', flou_many: '{0} Fotos könnten gedruckt unscharf wirken ({1}): Sie sind auf den Seiten markiert.', p_redirect: 'Weiterleitung zur Zahlung…',
   p_fail: 'Die Vorbereitung ist fehlgeschlagen ({0}). Es wurde nichts abgebucht. Versucht es gleich noch einmal oder schreibt an contact@noustalgie.fr.',
   p_upload_fail: 'Die Verbindung ist beim Hochladen eurer Fotos in hoher Auflösung abgebrochen. Es wurde nichts abgebucht. Versucht es gleich noch einmal, am besten im WLAN: Bereits hochgeladene Fotos werden nicht erneut gesendet.',
   fix_lbl: 'Eure Texte', fix_btn: 'Rechtschreibung korrigieren', fix_note: 'Korrigiert Tipp- und Satzzeichenfehler in euren Texten, ohne sie umzuschreiben. Lest sie danach noch einmal; „Rückgängig“ macht alles zurück.', fix_busy: 'Korrektur läuft…', fix_done: '{0} Texte korrigiert: lest sie vor der Bestellung noch einmal.', fix_none: 'Keine Fehler gefunden.', fix_fail: 'Die Korrektur hat nicht geklappt, versucht es gleich noch einmal.',
@@ -7535,7 +7557,7 @@ es: {
   issue_txt: 'La escritura automática no respondió: tu álbum usa textos por defecto. Toca un texto para escribirlo o vuelve a intentarlo.', issue_retry: 'Volver a escribir',
   gen_min: 'Necesitas al menos {0} fotos para un álbum de {1} páginas (tienes {2}).', g_analyze: 'Analizando tus fotos… {0}/{1}', g_read: 'Leyendo tus fotos… {0}/{1}', g_write: 'Escribiendo vuestra historia…', g_fail: 'No se pudo componer el álbum ({0}).', g_retry: 'Reintentar',
   p_need: 'Indica tu nombre y tu email.', p_email: 'Tu email no parece válido.', p_addr: 'Indica tu dirección completa (calle, código postal, ciudad).', p_empty: 'Tu álbum aún no está compuesto.',
-  p_prep: 'Preparando tu libro…', p_upload: 'Subiendo tus fotos en alta definición… {0}/{1}', p_layout: 'Maquetando tu libro…', p_hd: 'Preparando el archivo de impresión en alta definición… {0}/{1}', p_redirect: 'Redirigiendo al pago…',
+  p_prep: 'Preparando tu libro…', p_upload: 'Subiendo tus fotos en alta definición… {0}/{1}', p_layout: 'Maquetando tu libro…', p_hd: 'Preparando el archivo de impresión en alta definición… {0}/{1}', flou_badge: 'Podría salir borrosa', flou_note: 'Esta foto tiene muy pocos píxeles para el tamaño en que aparece (unos {0} puntos por pulgada, 150 como mínimo): podría verse borrosa una vez impresa. Usad su versión original, otra foto, menos zoom o un diseño en el que salga más pequeña.', flou_one: 'Una foto podría verse borrosa una vez impresa ({0}): está señalada en la página.', flou_many: '{0} fotos podrían verse borrosas una vez impresas ({1}): están señaladas en las páginas.', p_redirect: 'Redirigiendo al pago…',
   p_fail: 'La preparación de tu libro falló ({0}). No se ha realizado ningún cargo. Inténtalo de nuevo o escribe a contact@noustalgie.fr.',
   p_upload_fail: 'La conexión se cortó al subir tus fotos en alta definición. No se ha realizado ningún cargo. Inténtalo de nuevo en un momento, mejor con wifi: las fotos ya enviadas no se vuelven a subir.',
   fix_lbl: 'Tus textos', fix_btn: 'Corregir la ortografía', fix_note: 'Corrige las faltas y la puntuación de tus textos sin reescribirlos. Reléelos después; «Deshacer» lo devuelve todo como estaba.', fix_busy: 'Corrigiendo…', fix_done: '{0} textos corregidos: reléelos antes de pedir.', fix_none: 'No se ha encontrado ninguna falta.', fix_fail: 'La corrección no ha funcionado, vuelve a intentarlo en un momento.',
@@ -7567,7 +7589,7 @@ pt: {
   issue_txt: 'A escrita automática não respondeu: o teu álbum usa textos por defeito. Toca num texto para o escrever, ou tenta de novo.', issue_retry: 'Escrever de novo',
   gen_min: 'Precisas de pelo menos {0} fotos para um álbum de {1} páginas (tens {2}).', g_analyze: 'A analisar as tuas fotos… {0}/{1}', g_read: 'A ler as tuas fotos… {0}/{1}', g_write: 'A escrever a vossa história…', g_fail: 'Não foi possível compor o álbum ({0}).', g_retry: 'Tentar de novo',
   p_need: 'Indica o teu nome e o teu email.', p_email: 'O teu email parece inválido.', p_addr: 'Indica a morada completa (rua, código postal, cidade).', p_empty: 'O teu álbum ainda não está composto.',
-  p_prep: 'A preparar o teu livro…', p_upload: 'A enviar as tuas fotos em alta definição… {0}/{1}', p_layout: 'A paginar o teu livro…', p_hd: 'A preparar o ficheiro de impressão em alta definição… {0}/{1}', p_redirect: 'A redirecionar para o pagamento…',
+  p_prep: 'A preparar o teu livro…', p_upload: 'A enviar as tuas fotos em alta definição… {0}/{1}', p_layout: 'A paginar o teu livro…', p_hd: 'A preparar o ficheiro de impressão em alta definição… {0}/{1}', flou_badge: 'Pode ficar desfocada', flou_note: 'Esta foto tem poucos píxeis para o tamanho em que aparece (cerca de {0} pontos por polegada, 150 no mínimo): pode ficar desfocada depois de impressa. Usem a versão original, outra foto, menos zoom ou um layout em que fique mais pequena.', flou_one: 'Uma foto pode ficar desfocada depois de impressa ({0}): está assinalada na página.', flou_many: '{0} fotos podem ficar desfocadas depois de impressas ({1}): estão assinaladas nas páginas.', p_redirect: 'A redirecionar para o pagamento…',
   p_fail: 'A preparação do teu livro falhou ({0}). Não foste cobrado. Tenta de novo ou escreve para contact@noustalgie.fr.',
   p_upload_fail: 'A ligação caiu ao enviar as tuas fotos em alta definição. Não foste cobrado. Tenta de novo daqui a pouco, de preferência em Wi-Fi: as fotos já enviadas não voltam a ser enviadas.',
   fix_lbl: 'Os teus textos', fix_btn: 'Corrigir a ortografia', fix_note: 'Corrige os erros e a pontuação dos teus textos, sem os reescrever. Relê-os depois; «Anular» volta atrás.', fix_busy: 'A corrigir…', fix_done: '{0} textos corrigidos: relê-os antes de encomendar.', fix_none: 'Não foi encontrado nenhum erro.', fix_fail: 'A correção não funcionou, tenta novamente daqui a pouco.',
@@ -7727,15 +7749,16 @@ async function decodeFile(file) {
   nlog('illisible : ' + file.name + ' · ' + (file.type || 'sans type') + ' · ' + Math.round((file.size || 0) / 1024) + ' Ko');
   return null;
 }
-// Version haute définition compacte (JPEG 2200-2400 px), fabriquée une seule fois
+// Version haute définition (JPEG de HD_MAX px au plus : 3400 en ordinateur, 3000 en téléphone), fabriquée une seule fois.
+// 2200 px avant le 1er décembre 2026 : une photo en pleine page plafonnait à 195 ppp quel que soit le PDF.
 const HD_CV = document.createElement('canvas');
 function hdBlob(img) {
-  const W = img.naturalWidth || img.width, Hh = img.naturalHeight || img.height, max = TOUCH ? 2200 : 2400;
+  const W = img.naturalWidth || img.width, Hh = img.naturalHeight || img.height, max = NA.HD_MAX;
   const r = Math.min(max / W, max / Hh, 1), c = HD_CV;
   c.width = Math.round(W * r); c.height = Math.round(Hh * r);
   const x = c.getContext('2d'); if (!x) return Promise.resolve(null);
   x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.imageSmoothingQuality = 'high'; x.drawImage(img, 0, 0, c.width, c.height);
-  return within(new Promise(res => c.toBlob(res, 'image/jpeg', 0.9)), 20000, 'haute définition')
+  return within(new Promise(res => c.toBlob(res, 'image/jpeg', 0.88)), 20000, 'haute définition')
     .catch(e => { nlog(e.message); return null; })
     .finally(() => { c.width = c.height = 1; });
 }
@@ -7754,7 +7777,7 @@ async function importFile(f) {
     const p = { name: f.name || 'photo.jpg', w, h, ratio, orient, focalY,
       thumb: toJpeg(img, 360, 0.8),                                // grille : très léger
       data: toJpeg(img, 1200, 0.86) };                             // écran et éditeur
-    p.hd = await hdBlob(img);                                      // impression : ~600 Ko au lieu de l'original (3 à 10 Mo)
+    p.hd = await hdBlob(img);                                      // impression : 1 à 1,6 Mo au lieu de l'original (3 à 10 Mo)
     d.done();
     if (!p.hd) p.file = f;                                         // secours : on garde l'original
     return p;
@@ -8017,11 +8040,28 @@ const OCCASION_HINT = {
   'Surprise romantique': 'a romantic surprise gift', 'Anniversaire de couple': 'their couple anniversary', 'Saint-Valentin': "Valentine's Day",
   'Noël': 'Christmas', 'Mariage': 'their wedding', 'Fiançailles': 'their engagement', 'Anniversaire': 'a birthday',
 };
+// Voix de tous les textes écrits par l'IA. « Le ton n'est pas le bon » (Gabin, livre reçu le 1er décembre 2026) : la consigne
+// « comme un bon romancier », « évocateur, sur la lumière » donnait des phrases de carte de vœux. Simple, sincère, comme on se parle.
+NA.VOIX = `VOICE: simple and sincere, the way they would talk to each other, not a novel. Short sentences, everyday words. Prefer the concrete details of their answers and photos (a place, a date, a name) to big declarations; when you have none, stay simple and universal (your laugh, the way you listen) rather than inventing: never invent children, family, pets, jobs, habits, tastes or anecdotes they did not mention. A touch of humour is welcome. No flowery or poetic phrasing: no dancing light, golden hours, souls, stars, eternity, destiny, magic, cocoons, symphonies, two hearts or hand in hand; no clichés ("my other half", "you complete me", "forever and always", "soulmate"). If a line sounds like a greeting card or a perfume advert, make it plainer. Titles follow the capitalisation of the language (in French, only the first word and names take a capital). Never use the em dash character.`;
+// En français, les clichés à éviter se nomment en français (la liste anglaise se transpose mal : « deux âmes », « notre cocon »…).
+// Aucun exemple de phrase : le modèle le recopiait tel quel dans chaque livre.
+NA.voix = () => NA.VOIX + (lang() === 'fr' ? `
+In French, never write: âme sœur, deux âmes, deux cœurs, cocon, bulle, parenthèse enchantée, main dans la main, pour toujours, à jamais, éternité, destin, magie, soleil (for a person), boussole, phare, guide, étoiles, lumière dorée, symphonie, écrin, moitié.` : '');
+// Deux clichés que le modèle écrit malgré la consigne (essais du 1er décembre 2026) : remplacés à la réception des textes de l'IA,
+// en français seulement (jamais dans un texte tapé par le client)
+const CLICHES_FR = [[/\b(notre|votre|leur|un) (premier |petit |vrai )?cocon\b/gi, '$1 $2chez-nous'], [/,\s*main dans la main(?=\s*[.!?…,;]|$)/gi, ', ensemble']];
+function sansCliches(v) {
+  if (lang() !== 'fr') return v;
+  if (typeof v === 'string') return CLICHES_FR.reduce((x, [re, by]) => x.replace(re, by), v);
+  if (Array.isArray(v)) return v.map(sansCliches);
+  if (v && typeof v === 'object') { const o = {}; Object.keys(v).forEach(k => { o[k] = sansCliches(v[k]); }); return o; }
+  return v;
+}
 function storyPrompt(info, nPages, chapterScenes) {
   const t = { 24: [3, 4], 36: [4, 6], 50: [5, 8] }[nPages] || [4, 6];   // mots doux : de quoi remplir les pages libres sans répétition
   const rules = [];
   if (info.city) rules.push(`WHERE THEY MET: ${info.city}
-→ chapters[0] opens the book on the spread "Where it all began", facing the map of this place: chapters[0].text MUST evoke ${info.city} as the place where it all began, in 2-4 sentences, without inventing any detail beyond the place name.`);
+→ chapters[0] opens the book, facing the map of this place: chapters[0].text MUST evoke ${info.city} as the place where it all began, in 2-4 sentences, without inventing any detail beyond the place name.`);
   const more = magFacts(info);
   if (more) rules.push(`FACTS THEY GAVE (use them where they fit naturally, keep names and dates exactly as written, never contradict them):\n${more}`);
   const facts = rules.length
@@ -8030,22 +8070,26 @@ function storyPrompt(info, nPages, chapterScenes) {
   const scenes = (chapterScenes || []).some(s => s.length)
     ? `\nWHAT THE PHOTOS SHOW, chapter by chapter (in order). Each chapter's title and text must fit its photos; you may mention visible settings in general terms (a beach, snow, a dinner), never identify places or people:\n${chapterScenes.map((s, i) => `- Chapter ${i + 1}: ${s.length ? s.join('; ') : '(no description)'}`).join('\n')}\n`
     : '';
-  return `You write the text of a printed photo book for a couple. Voice: warm, precise, understated, like a good novelist writing for friends. No clichés ("my other half", "you complete me", "forever and always", "soulmate"). Prefer small concrete images to big declarations. Vary tone: tender, playful, quietly profound.
-Language: write everything in ${LANG_NAME[lang()] || 'French'}, natural and native.
+  const L = LANG_NAME[lang()] || 'French';
+  return `You write the text of a printed photo book for a couple, in ${L}.
 
 Couple: ${info.names}${info.meet ? ` — together since ${info.meet} (you may mention it as given)` : ''}. The book is for ${OCCASION_HINT[info.occasion] || info.occasion || 'a gift'}: let it colour the tone, without overdoing it.
 
 ${facts}
 ${scenes}
+${NA.voix()}
+Point of view: the couple speaking ("we"); the love notes and the "love" items speak directly to the other one ("you").
+Language: every value, titles included, in ${L}, natural and native, as people really speak it. Not a single word in another language.
+
 Return ONLY a JSON object with exactly these keys:
 {
- "title": "album title, 2-6 words, original, ideally drawn from their answers",
- "chapters": [${t[0]} items {"title": "2-5 words", "text": "2-4 sentences"}],
+ "title": "album title, 2-6 words, original, ideally drawn from their answers, capitalised like a sentence (first word and names only)",
+ "chapters": [${t[0]} items {"title": "2-5 words, capitalised like a sentence", "text": "2-4 sentences"}],
  "notes": [${t[1]} short love notes, 1-2 sentences each, each a different tone],
  "love": [12 specific things one loves about the other, max 12 words each, all different],
  "definition": "the second sense of a playful dictionary entry for the word 'us' that defines this couple: 1 sentence, max 20 words, concrete, no names",
  "wishes": [3 wishes for their future together, 1 to 3 words each, e.g. "More sunsets"],
- "quote": "one original line about love, max 22 words",
+ "quote": "one simple, sincere line about the two of them, max 18 words, nothing grandiose",
  "film": "their story as a film, 3 sentences: genre, atmosphere, ending",
  "disputes": [4 funny, gentle recurring little disagreements, max 14 words each],
  "wishlist": [6 things to do together, max 9 words each, mix big and small],
@@ -8080,11 +8124,13 @@ function magazinePrompt(info) {
   if (trips.length) keys.push(`"trips": "2 sentences about their travels, naming these destinations, no invented anecdote: ${trips.map(x => x.dest).join(', ')}"`);
   if (!info.letter) keys.push(`"loveLetter": "a love letter from ${info.n1} to ${info.n2 || 'the other'}, 7-9 sentences, intimate and concrete, built on their answers, no greeting line and no signature"`);
   if (!keys.length) return '';
-  return `You write short texts for a couple's photo book designed like a magazine about them. Voice: warm, precise, understated; small concrete images, no clichés ("soulmate", "my other half", "forever and always"). Never use the em dash character.
-Language: write everything in ${LANG_NAME[lang()] || 'French'}, natural and native.
+  return `You write short texts for a couple's photo book designed like a magazine about them, in ${LANG_NAME[lang()] || 'French'}.
 Couple: ${info.names}${info.meet ? `, together since ${info.meet}` : ''}.
 THEIR ANSWERS, the only facts you may use (never invent places, dates, events, names or quotes beyond them):
 ${src.join('\n') || '(none)'}
+${NA.voix()}
+Language: every value in ${LANG_NAME[lang()] || 'French'}, natural and native, as people really speak it.
+
 Return ONLY a JSON object with exactly these keys:
 {
  ${keys.join(',\n ')}
@@ -8111,7 +8157,7 @@ async function captionPhotos(info, onBatch) {
       const thumbs = await Promise.all(batch.map(thumb));
       const content = [{ type: 'text', text:
 `These are ${batch.length} photos of a couple (${info.names}), numbered from 0. For each photo, in ${LANG_NAME[lang()] || 'French'}:
-- "caption": a short caption for their photo book, 3 to 9 words, evocative, about the moment or the light; never name places, never guess who is who, no hashtags, no emojis;
+- "caption": a short, simple caption for their photo book, 2 to 8 words, the kind a couple writes themselves: plain everyday words about the moment, no poetry about the light, no clichés; never name places, never guess who is who, no hashtags, no emojis;
 - "scene": a neutral description of what is visible, 3 to 8 words (setting, activity, season or light), e.g. "dinner on a terrace at night".
 Return ONLY JSON: {"items": [{"caption": "...", "scene": "..."}, ...]} with exactly ${batch.length} items, in order.` }];
       thumbs.forEach((u, i) => { content.push({ type: 'text', text: `Photo ${i}` }); content.push({ type: 'image_url', image_url: { url: u } }); });
@@ -8204,14 +8250,14 @@ window.runGeneration = async function () {
       .catch(e => { console.warn('[Noustalgie] textes du magazine', e); return {}; });
     let story = null;
     try {
-      story = await callAI({ max_tokens: 2800, temperature: 0.9, response_format: { type: 'json_object' }, messages: [{ role: 'user', content: storyPrompt(info, nPages, chapterScenes) }] }, 3, 'histoire');
+      story = sansCliches(await callAI({ max_tokens: 2800, temperature: 0.9, response_format: { type: 'json_object' }, messages: [{ role: 'user', content: storyPrompt(info, nPages, chapterScenes) }] }, 3, 'histoire'));
     } catch (e) {
       console.error('[Noustalgie] écriture indisponible', e);
       NA.genIssue = e.message;
       story = defaultStory(info);
     }
     story.captions = captions;
-    story.mag = cleanMag(await magP);
+    story.mag = sansCliches(cleanMag(await magP));
     Object.assign(info, await carteP);
     S.story = story;
     NA.info = info;
@@ -8373,6 +8419,8 @@ function drawTools() {
 
   if (sel.slot != null) {
     const s = pg.slots[sel.slot];
+    const el = $('nstSpread') && $('nstSpread').querySelector(`[data-page="${sel.page}"] .nst-slot[data-slot="${sel.slot}"]`), ppi = el ? +el.dataset.ppi || 0 : 0;
+    if (ppi && ppi < NA.FLOU) html += `<div class="nst-sec"><p class="nst-note nst-flou-note">${NA.t('flou_note', ppi)}</p></div>`;
     const used = new Map(); NA.pages.forEach((p, pi) => p.slots.forEach((sl, si) => used.set(sl.p, [pi, si])));
     html += `<div class="nst-sec"><label for="nstZoom">${NA.t('zoom')}</label><input id="nstZoom" type="range" min="1" max="2.5" step="0.01" value="${s.z || 1}"/></div>
       <div class="nst-sec"><label>${NA.t('render')}</label><div class="nst-chips">${[['none', NA.t('f_none')], ['bw', NA.t('f_bw')], ['warm', NA.t('f_warm')], ['soft', NA.t('f_soft')]].map(([k, n]) => `<button class="nst-chip${(s.f || 'none') === k ? ' on' : ''}" data-filter="${k}">${n}</button>`).join('')}</div></div>
@@ -8422,7 +8470,8 @@ async function rewrite(kind) {
   const isList = pg.layout === 'list' || pg.layout === 'checklist' || LIST_KEYS.has(sel.text);
   try {
     const j = await callAI({ max_tokens: 600, temperature: 1, response_format: { type: 'json_object' }, messages: [{ role: 'user', content:
-`Rewrite one text of a couple's printed photo book (${info.names}). ${how} Language: ${LANG_NAME[lang()] || 'French'}. No clichés, never invent facts.${isList ? ' Keep it as a list: one item per line, same number of items.' : ''}
+`Rewrite one text of a couple's printed photo book (${info.names}). ${how} Language: ${LANG_NAME[lang()] || 'French'}. Never invent facts.${isList ? ' Keep it as a list: one item per line, same number of items.' : ''}
+${NA.voix()}
 Current text:
 """${cur}"""
 Return ONLY JSON: {"text": "..."}` }] }, 2);
@@ -8776,12 +8825,12 @@ async function photoAEnvoyer(p) {
   if (p.file) {
     const d = await decodeFile(p.file);                               // l'original, s'il est encore lisible
     if (d) {
-      const c = document.createElement('canvas'), img = d.img, max = TOUCH ? 2200 : 2400;
+      const c = document.createElement('canvas'), img = d.img, max = NA.HD_MAX;
       const r = Math.min(max / (img.naturalWidth || img.width), max / (img.naturalHeight || img.height), 1);
       c.width = Math.round((img.naturalWidth || img.width) * r); c.height = Math.round((img.naturalHeight || img.height) * r);
       const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.imageSmoothingQuality = 'high'; x.drawImage(img, 0, 0, c.width, c.height);
       d.done();
-      const b = await new Promise(res => c.toBlob(res, 'image/jpeg', 0.9));
+      const b = await new Promise(res => c.toBlob(res, 'image/jpeg', 0.88));
       c.width = c.height = 0;                                        // libère la mémoire tout de suite
       if (b) return { b };
     }
@@ -9176,6 +9225,8 @@ window.generateAlbumPDF = async function (onStep, opts) {
 NA.coverHtml = coverHtml; NA.innerHtml = innerHtml;
 NA.paCoverHtml = paCoverHtml; NA.paInnerHtml = paInnerHtml; NA.afficheHtml = afficheHtml; NA.cadreHtml = cadreHtml; NA.aimantHtml = aimantHtml; NA.optPage = optPage; NA.optSlot = optSlot; NA.docHtml = docHtml;
 NA.printHtml = printHtml;
+// Photos imprimées sous FLOU ppp à leur place : [[page, emplacement], …] (panneau Album de l'éditeur)
+NA.photosFloues = () => { const out = []; NA.pages.forEach((pg, i) => { const l = []; NA.renderPage(pg, { editing: true, flous: l }); l.forEach(k => out.push([i, k])); }); return out; };
 NA._ed = { proposerMagazine, drawAll, drawStage, drawStrip, drawTools, highlightSel, saveLocal, saveLocalSoon, coupleInfo, callAI, uploadPhotos, defaultStory, go, commit, updUndo,
   sel: () => ED.sel, clearSel: () => { ED.sel = null; }, isWide, nPagesSel, visible, pageName,
   select: s => { ED.sel = s; highlightSel(); drawTools(); revealStage(); } };
@@ -9728,7 +9779,9 @@ if (typeof window.setLang === 'function') {
 NA.albumPanel = function () {
   const n = E.nPagesSel();
   const opts = [24, 36, 50].map(v => `<option value="${v}"${v === n ? ' selected' : ''}>${t('format_opt', v)}</option>`).join('');
-  return `<div class="nst-sec"><label for="nstFormat">${t('format_lbl')}</label><select id="nstFormat" class="nst-input">${opts}</select></div>
+  const fl = NA.photosFloues ? NA.photosFloues() : [], pgs = [...new Set(fl.map(f => f[0]))].map(i => E.pageName(i)).join(', ');
+  return (fl.length ? `<div class="nst-sec"><p class="nst-note nst-flou-note">${fl.length > 1 ? t('flou_many', fl.length, pgs) : t('flou_one', pgs)}</p></div>` : '')
+  + `<div class="nst-sec"><label for="nstFormat">${t('format_lbl')}</label><select id="nstFormat" class="nst-input">${opts}</select></div>
   <div class="nst-sec"><label for="nstLivre">${t('fmt_t')}</label><select id="nstLivre" class="nst-input">${['carre', 'a4'].map(f => `<option value="${f}"${NA.format === f ? ' selected' : ''}>${t('fmt_' + f)}${f === 'a4' && NA.plusEur ? ' · ' + NA.plusEur(PRIX_A4) : ''}</option>`).join('')}</select></div>
   <div class="nst-sec"><label>${t('photos_lbl')} · ${S.photos.length}</label><button class="nst-btn" data-act="add-photos" type="button">+ ${t('add_photos')}</button>
     ${E.isWide() ? `<p class="nst-note">${t('drag_hint')}</p>` : ''}</div>
@@ -9788,7 +9841,7 @@ async function ensureStoryFor(n) {
   const msg = $('nstSaveMsg'); if (msg) msg.textContent = t('format_adding');
   try {
     const j = await E.callAI({ max_tokens: 900, temperature: 0.9, response_format: { type: 'json_object' }, messages: [{ role: 'user', content:
-`A couple's photo book (${(NA.info || {}).names || ''}) needs ${missC} more chapter(s) and ${missN} more short love note(s), continuing its tone. Existing chapters: ${JSON.stringify((s.chapters || []).map(x => x.title))}. Language: same as this text: """${(s.chapters && s.chapters[0] && s.chapters[0].text) || ''}""". Never invent facts. Return ONLY JSON: {"chapters": [{"title": "2-5 words", "text": "2-3 sentences"}], "notes": ["1-2 sentences"]}` }] }, 2, 'pages');
+`A couple's photo book (${(NA.info || {}).names || ''}) needs ${missC} more chapter(s) and ${missN} more short love note(s), continuing its tone. Existing chapters: ${JSON.stringify((s.chapters || []).map(x => x.title))}. Language: same as this text: """${(s.chapters && s.chapters[0] && s.chapters[0].text) || ''}""". Never invent facts. ${NA.voix()} Return ONLY JSON: {"chapters": [{"title": "2-5 words", "text": "2-3 sentences"}], "notes": ["1-2 sentences"]}` }] }, 2, 'pages');
     s.chapters = (s.chapters || []).filter(x => x && x.text).concat((j.chapters || []).slice(0, missC));
     s.notes = (s.notes || []).filter(Boolean).concat((j.notes || []).slice(0, missN));
   } catch (e) {

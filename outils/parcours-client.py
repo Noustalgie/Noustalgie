@@ -70,7 +70,9 @@ async def jouer(nav, port, api, c, captures):
     pg.on('pageerror', lambda e: js.append(str(e)[:200]))
     pg.on('console', lambda m: js.append('console : ' + m.text[:200]) if m.type == 'error' and 'Failed to load resource' not in m.text and not (c['ia'] == 'panne' and 'écriture indisponible' in m.text) and not (c['envoi_ko'] and 'photos non envoyées' in m.text) else None)
     ignorer = ('/_vercel/insights/', 'tfjs-backend-wasm') + (('/api/compose', '/api/chat') if c['ia'] == 'panne' else ())   # statistiques Vercel (absentes en local) ; moteur facultatif de face-api ; panne voulue
-    pg.on('response', lambda r: req.append(f'{r.status} {r.url.split("?")[0][-60:]}') if r.status >= 400 and f'127.0.0.1:{port}' in r.url and not any(x in r.url for x in ignorer) else None)
+    # 413 de /api/generate-pdf : morceau du fichier d'impression refusé comme trop lourd (simulé au-delà de 8 pages), que le site coupe en deux
+    attendu_413 = lambda r: r.status == 413 and '/api/generate-pdf' in r.url
+    pg.on('response', lambda r: req.append(f'{r.status} {r.url.split("?")[0][-60:]}') if r.status >= 400 and f'127.0.0.1:{port}' in r.url and not any(x in r.url for x in ignorer) and not attendu_413(r) else None)
     pg.on('dialog', lambda d: (alertes.append(d.message), asyncio.ensure_future(d.dismiss())))
     n_img, reseau, albums = [0], {'coupe': c['envoi_ko']}, []
 
