@@ -21,7 +21,7 @@ module.exports = async (req, res) => {
   const file = typeof b.file === 'string' ? b.file : '';
   if (!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]/.test(file) || file.length > 4.4e6) return res.status(400).json({ error: 'Photo invalide.' });
   const folder = DOSSIER.test(String(b.folder || '')) ? b.folder : `noustalgie/photos/${new Date().toISOString().slice(0, 10)}-${crypto.randomBytes(5).toString('hex')}`;
-  const params = { allowed_formats: 'jpg,jpeg,png,webp', folder, timestamp: Math.floor(Date.now() / 1000), transformation: 'c_limit,w_2600,h_2600' };
+  const params = { allowed_formats: 'jpg,jpeg,png,webp', folder, timestamp: Math.floor(Date.now() / 1000), transformation: 'c_limit,w_3400,h_3400' };
   const body = new URLSearchParams({ file, api_key: key, signature: sign(params, secret), ...params }).toString();
   const j = await new Promise(resolve => {
     const q = https.request({ hostname: 'api.cloudinary.com', path: `/v1_1/${cloud}/image/upload`, method: 'POST', timeout: 25000,
