@@ -39,6 +39,7 @@ const PRIX_A4 = 10;
 // Options du livre imprimé (Print API), mêmes prix que sur le site. L'affiche, le cadre et l'aimant ont chacun leur fichier d'impression.
 const OPTIONS = {
   coffret: { price: 9.99, name: 'Coffret cadeau', desc: 'Le livre livré dans une boîte cadeau rigide' },
+  brillant: { price: 8, name: 'Finition photo brillante', desc: 'Pages vernies très brillantes, l’éclat d’un tirage photo' },
   express: { price: 4.99, name: 'Fabrication express', desc: 'Fabriqué en priorité, expédié un à deux jours ouvrés plus tôt' },
   affiche: { price: 14.99, name: 'Affiche 30 × 40 cm', desc: 'Votre couverture ou la photo de votre choix en affiche, dans le même colis', file: true },
   cadre: { price: 19.99, name: 'Petit cadre photo 15 × 15 cm', desc: 'La photo de votre choix sur céramique, support en bois, dans le même colis', file: true },

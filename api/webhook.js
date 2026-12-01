@@ -123,15 +123,16 @@ async function createProdigiOrder({ pdfUrl, name, phone, email, address, addr, s
 
 // Print API : livre (couverture d'un seul tenant + pages intérieures) et objets choisis, dans un seul colis.
 // Notre numéro de commande sert d'identifiant chez Print API : un événement Stripe renvoyé ne crée pas de doublon.
-const OPT_NAMES = { coffret: 'Coffret cadeau', express: 'Fabrication express', affiche: 'Affiche 30 × 40 cm', cadre: 'Petit cadre photo 15 × 15 cm', aimant: 'Aimant photo 5 × 5 cm' };
+const OPT_NAMES = { coffret: 'Coffret cadeau', brillant: 'Finition photo brillante', express: 'Fabrication express', affiche: 'Affiche 30 × 40 cm', cadre: 'Petit cadre photo 15 × 15 cm', aimant: 'Aimant photo 5 × 5 cm' };
 // Contenu de la commande Print API (aussi utilisé par _fn/recommande.js pour repasser une commande annulée)
 function printApiPayload({ m, name, phone, email, first, names, orderNumber, pages }) {
   const opts = String(m.options || '').split(',').filter(k => OPT_NAMES[k]);
   const items = [{ id: 'album', productId: PA.BOOKS[PA.bookOf(m.book)], pageCount: PA.innerCount(parseInt(pages, 10) || 36), quantity: 1,
     files: { content: m.pa_inner, cover: m.pa_cover },
-    // Papier intérieur « Premium Glans » (couché brillant) : le papier par défaut, « Premium Ongestreken » (non couché), boit l'encre,
-    // ternit les couleurs et raye les zones sombres (livre test de Gabin, 1er décembre). Surcoût 1,54 € + 0,07 € par page au-delà de 24, HT.
-    options: [{ id: 'content_finish', value: 'standard' }].concat(opts.includes('coffret') ? [{ id: 'storage_box', value: 'yes' }] : []) }];
+    // Papier intérieur : « Premium Glans » (couché brillant, valeur standard) pour tous les livres ; le papier par défaut, « Premium Ongestreken »
+    // (non couché), boit l'encre, ternit les couleurs et raye les zones sombres (livre test de Gabin, 1er décembre). Option « Finition photo
+    // brillante » (8 € pour le client) : « UV Hoogglans » (uv_gloss), pages vernies. Surcoûts HT : Glans 1,54 € + 0,07 €, UV 3,53 € + 0,12 € par page au-delà de 24.
+    options: [{ id: 'content_finish', value: opts.includes('brillant') ? 'uv_gloss' : 'standard' }].concat(opts.includes('coffret') ? [{ id: 'storage_box', value: 'yes' }] : []) }];
   if (opts.includes('affiche') && m.affiche_url) items.push({ id: 'affiche', productId: PA.EXTRAS.affiche, quantity: 1, files: { content: m.affiche_url } });
   if (opts.includes('cadre') && m.cadre_url) items.push({ id: 'cadre', productId: PA.EXTRAS.cadre, quantity: 1, files: { content: m.cadre_url } });
   if (opts.includes('aimant') && m.aimant_url) items.push({ id: 'aimant', productId: PA.EXTRAS.aimant, quantity: 1, files: { content: m.aimant_url } });
