@@ -5,6 +5,7 @@ const crypto = require('crypto');
 const { escapeHtml: h } = require('./_lib/security');
 const PA = require('./_lib/printapi');
 const CADEAU = require('./_lib/cadeau');
+const { codeRelance, RELANCE_PCT } = require('./_lib/promo');
 
 async function sendEmail({ to, subject, html }, cle) {
   const RESEND = process.env.RESEND_API_KEY;
@@ -227,6 +228,54 @@ async function carteVendue(session, res) {
   return res.status(200).json({ received: true, cadeau: carte.id || null });
 }
 
+/* Paiement commencé puis abandonné (4 décembre 2026 : une cliente est allée trois fois jusqu'à Stripe sans payer, et rien ne la
+   relançait). Stripe ferme la session au bout de 24 h (checkout.session.expired) : un seul email de rappel, avec un code personnel
+   de RELANCE_PCT % valable 7 jours (signé comme ceux des albums enregistrés). Rien si le client a payé ou ouvert un autre paiement
+   depuis : seule sa dernière session déclenche le rappel. Décrit dans la politique de confidentialité. */
+const RELANCE = {
+  fr: { s: 'Votre livre Noustalgie n’attend plus que vous', t: 'Votre commande n’est pas allée jusqu’au bout',
+        p: 'Hier, vous avez composé votre album et commencé à le commander, sans aller jusqu’au paiement. Il est toujours enregistré sur le téléphone ou l’ordinateur où vous l’avez créé : rouvrez noustalgie.fr depuis cet appareil pour le retrouver. Pour vous aider à franchir le pas, voici un code personnel de {pct} % valable 7 jours :',
+        c: 'Il s’applique tout seul avec le bouton ci-dessous, ou se saisit à l’étape « Commander ».', b: 'Reprendre mon album',
+        n: 'Pour le recevoir avant Noël en France, commandez au plus tard le jeudi 10 décembre.',
+        f: 'C’est notre seul rappel. Une question, un souci au moment de payer ? Répondez simplement à cet email.' },
+  en: { s: 'Your Noustalgie book is waiting for you', t: 'Your order wasn’t completed',
+        p: 'Yesterday you created your album and started ordering it, but didn’t get to the payment. It is still saved on the phone or computer you used: open noustalgie.fr on that device to find it. To help you take the step, here is a personal {pct}% code, valid for 7 days:',
+        c: 'The button below applies it for you, or enter it at the “Order” step.', b: 'Open my album', n: '',
+        f: 'This is our only reminder. A question, or a problem when paying? Just reply to this email.' },
+  de: { s: 'Euer Noustalgie-Buch wartet auf euch', t: 'Eure Bestellung wurde nicht abgeschlossen',
+        p: 'Gestern habt ihr euer Album gestaltet und mit der Bestellung begonnen, aber nicht bezahlt. Es ist noch auf dem Handy oder Computer gespeichert, auf dem ihr es erstellt habt: Öffnet noustalgie.fr auf diesem Gerät. Als kleiner Anstoß hier ein persönlicher Code über {pct} %, 7 Tage gültig:',
+        c: 'Der Button unten löst ihn automatisch ein, oder ihr gebt ihn beim Schritt „Bestellen“ ein.', b: 'Mein Album öffnen', n: '',
+        f: 'Das ist unsere einzige Erinnerung. Eine Frage oder ein Problem beim Bezahlen? Antwortet einfach auf diese E-Mail.' },
+  es: { s: 'Tu libro Noustalgie te espera', t: 'Tu pedido no se completó',
+        p: 'Ayer creaste tu álbum y empezaste a pedirlo, sin llegar al pago. Sigue guardado en el móvil o el ordenador donde lo creaste: abre noustalgie.fr desde ese dispositivo para recuperarlo. Para ayudarte a dar el paso, aquí tienes un código personal del {pct} %, válido 7 días:',
+        c: 'El botón de abajo lo aplica por ti, o puedes introducirlo en el paso «Pedir».', b: 'Abrir mi álbum', n: '',
+        f: 'Es nuestro único recordatorio. ¿Una pregunta o un problema al pagar? Responde a este correo.' },
+  pt: { s: 'O teu livro Noustalgie está à tua espera', t: 'A tua encomenda não foi concluída',
+        p: 'Ontem criaste o teu álbum e começaste a encomendá-lo, sem chegar ao pagamento. Continua guardado no telemóvel ou computador onde o criaste: abre noustalgie.fr nesse dispositivo para o recuperar. Para te ajudar a dar o passo, aqui tens um código pessoal de {pct} %, válido 7 dias:',
+        c: 'O botão abaixo aplica-o por ti, ou introduz o código no passo «Encomendar».', b: 'Abrir o meu álbum', n: '',
+        f: 'É o nosso único lembrete. Uma dúvida ou um problema ao pagar? Responde a este email.' },
+};
+async function relancePanier(s, res) {
+  const m = s.metadata || {}, email = String((s.customer_details && s.customer_details.email) || s.customer_email || m.email || '').trim();
+  const ignore = why => res.status(200).json({ received: true, ignored: 'relance : ' + why });
+  if (m.type === 'cadeau' || !m.format || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return ignore('pas une commande d’album');
+  if (s.payment_status === 'paid' || s.status === 'complete') return ignore('payée');
+  try {
+    const r = await CADEAU.stripe('GET', 'checkout/sessions?limit=20&customer_details[email]=' + encodeURIComponent(email));
+    const autres = (r.body && r.body.data) || [];
+    if (autres.some(x => x.id !== s.id && (x.payment_status === 'paid' || x.created > s.created))) return ignore('payée ou recommencée depuis');
+  } catch (e) { console.error('Relance panier, Stripe :', e.message); return ignore('Stripe indisponible'); }
+  const L = RELANCE[(s.locale || '').slice(0, 2)] || RELANCE.fr, code = codeRelance(s.id);
+  const lien = 'https://noustalgie.fr/?code=' + encodeURIComponent(code) + '#app';
+  const { mail, boiteCode } = require('./_fn/album');
+  const noel = L.n && Date.now() < Date.UTC(2026, 11, 10, 22) ? `<br><br>${L.n}` : '';
+  const html = mail(L.t, `${L.p.replace('{pct}', RELANCE_PCT)}</p>${boiteCode(code)}<p style="font-family:Arial,sans-serif;font-size:14px;line-height:1.6;color:#5f5a54">${L.c}${noel}`, lien, L.b, L.f);
+  const qui = crypto.createHash('sha256').update(email.toLowerCase()).digest('hex').slice(0, 10);
+  await sendEmail({ to: email, subject: L.s, html }, `panier-${qui}-${new Date().toISOString().slice(0, 10)}`);
+  console.log('Relance panier envoyée', s.id);
+  return res.status(200).json({ received: true, relance: true });
+}
+
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return res.status(405).end();
 
@@ -241,6 +290,7 @@ module.exports = async (req, res) => {
 
   let event;
   try { event = JSON.parse(rawBody); } catch (e) { return res.status(400).send('Invalid JSON'); }
+  if (event.type === 'checkout.session.expired') return relancePanier(event.data.object, res);
   // Paiement immédiat (carte, Apple Pay, PayPal, Klarna…) : « completed » déjà payé. Paiement confirmé plus tard
   // (prélèvement SEPA…) : « completed » non payé, ignoré, puis « async_payment_succeeded » une fois l'argent reçu.
   if (event.type !== 'checkout.session.completed' && event.type !== 'checkout.session.async_payment_succeeded') return res.status(200).json({ received: true, ignored: event.type });

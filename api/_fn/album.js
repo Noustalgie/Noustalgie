@@ -75,6 +75,8 @@ const mail = (title, text, link, label, foot) => `<div style="background:#f6f4f0
 <div style="margin:26px 0"><a href="${h(link)}" style="background:#1c1a18;color:#fff;padding:14px 26px;border-radius:999px;text-decoration:none;font-family:Arial,sans-serif;font-size:15px;display:inline-block">${label}</a></div>
 <p style="font-family:Arial,sans-serif;font-size:12px;color:#8b857d">${foot}</p></div></div>`;
 
+// Repris par la relance des paiements abandonnés (api/webhook.js)
+const exporte = { mail, boiteCode };
 module.exports = async (req, res) => {
   applyCors(req, res, 'GET, POST, OPTIONS');
   if (req.method === 'OPTIONS') return res.status(204).end();
@@ -123,3 +125,4 @@ module.exports = async (req, res) => {
   }
   return res.json(out);
 };
+Object.assign(module.exports, exporte);
