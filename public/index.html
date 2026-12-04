@@ -8847,6 +8847,16 @@ async function relais(src, p, sig) {
   const r = await fetch('/api/tools?fn=photo', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ file: uri, folder: sig.folder }) });
   return r.json();
 }
+// Étape Commander : les photos partent en arrière-plan pendant que le client remplit le formulaire (sur téléphone, leur envoi
+// faisait l'essentiel de l'attente après « Payer ») ; le paiement attend cet envoi au lieu de le recommencer
+let envoiFond = null;
+NA.envoiAvance = () => {
+  if (!envoiFond && NA.pages && NA.pages.length) envoiFond = (async () => {
+    if (NA.photosReady) await NA.photosReady();
+    return uploadPhotos((d, n) => { NA.envoiProg = [d, n]; if (NA.envoiVue) NA.envoiVue(d, n); });
+  })().catch(e => { nlog('envoi en avance : ' + ((e && e.message) || e)); return 1; }).finally(() => { envoiFond = null; });
+  return envoiFond;
+};
 async function uploadPhotos(onProgress, all) {
   const used = new Set(); NA.pages.forEach(p => p.slots.forEach(s => used.add(s.p)));
   Object.entries(NA.optPhoto || {}).forEach(([k, i]) => { if (i != null && NA.opts && NA.opts.has(k)) used.add(i); });   // photo choisie pour un objet
@@ -9137,6 +9147,11 @@ const aimantHtml = () => cadreHtml(56, 'aimant');
 window.generateAlbumPDF = async function (onStep, opts) {
   onStep = onStep || (() => {}); opts = opts || {};
   if (NA.photosReady) await NA.photosReady();
+  if (envoiFond) {                                                   // envoi commencé à l'ouverture de l'étape Commander : on le suit
+    NA.envoiVue = (d, n) => onStep(NA.t('p_upload', d, n));
+    if (NA.envoiProg) onStep(NA.t('p_upload', NA.envoiProg[0], NA.envoiProg[1]));
+    try { await envoiFond; } finally { NA.envoiVue = null; }
+  }
   // Une photo non envoyée partirait à l'impression en basse définition (aperçu de 1200 px) : un second envoi, sinon le client est prévenu
   NA.envoi = { illisibles: 0, relais: 0, err: '' };                  // bilan de l'envoi, joint à l'alerte en cas d'échec
   let manque = await uploadPhotos((d, n) => onStep(NA.t('p_upload', d, n)));
@@ -9306,6 +9321,7 @@ window.processPayment = async function () {
     og(n);
     var w = document.querySelector('.app-wrap'); if (w) w.classList.toggle('nst-wide', n === 3);
     if (n !== 3) { document.body.classList.remove('nst-sheet-open'); var tl = document.getElementById('nstTools'); if (tl) tl.classList.remove('sheet'); }
+    if (n === 4 && NA.envoiAvance) NA.envoiAvance();   // étape Commander : photos envoyées pendant que le formulaire se remplit
   };
 })();
 
