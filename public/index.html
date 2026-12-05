@@ -7646,6 +7646,10 @@ function toJpeg(img, max, q) {
 }
 // Import robuste, pensé pour les téléphones : lecture native, une photo à la fois, erreurs visibles
 const TOUCH = window.matchMedia && matchMedia('(pointer: coarse)').matches;
+// Ordinateur : « image/* » seul ne montre pas toujours les photos HEIC dans la fenêtre de choix (Chrome et Edge sous Windows sans
+// l'extension HEIF), alors que heicEnJpeg les convertit. Sur téléphone, rien ne change : « accept » peut changer ce que l'iPhone transmet.
+NA.ACCEPT_PH = TOUCH ? 'image/*' : 'image/*,.heic,.heif';
+document.querySelectorAll('input[type=file][accept="image/*"]').forEach(i => { i.accept = NA.ACCEPT_PH; });
 // Journal de diagnostic : conservé d'une page à l'autre (on voit aussi un rechargement causé par iOS)
 window.__nstLog = (() => { try { return JSON.parse(localStorage.getItem('nst_log') || '[]'); } catch (e) { return []; } })();
 const nlog = m => {
@@ -7681,6 +7685,7 @@ function pickerBack(why) {
     pickerAt = 0; try { sessionStorage.removeItem('nst_picker'); } catch (e) {}
     if (!batch.total) hideUploadLoader();
     nlog('retour du sélecteur (' + why + ') : aucune photo reçue d\'iOS');
+    if (!TOUCH) return;                                              // ordinateur : fenêtre refermée sans choix, rien à expliquer (les consignes parlent de l'iPhone)
     // annulée après une longue sélection : sans doute des photos choisies que l'iPhone n'a pas pu préparer
     if (cancelled && Date.now() - t0 < 9000) toast(NA.t('ph_cancel'), 9000); else showPickHelp();
   }, cancelled ? 1200 : 25000);                                    // sans annulation, l'iPhone prépare peut-être encore les photos
@@ -9900,7 +9905,7 @@ async function recompose(n, synced) {
 let addEl = null;
 function addInput() {
   if (addEl) return addEl;
-  addEl = document.createElement('input'); addEl.type = 'file'; addEl.accept = 'image/*'; addEl.multiple = true;
+  addEl = document.createElement('input'); addEl.type = 'file'; addEl.accept = NA.ACCEPT_PH || 'image/*'; addEl.multiple = true;
   addEl.style.cssText = 'position:fixed;left:-9999px;width:1px;height:1px;opacity:0;';
   addEl.setAttribute('aria-hidden', 'true'); addEl.tabIndex = -1;
   document.body.appendChild(addEl);
