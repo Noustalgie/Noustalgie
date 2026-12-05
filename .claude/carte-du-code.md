@@ -1,6 +1,6 @@
 # Carte de public/index.html
 
-Générée automatiquement (11023 lignes). Ouvrir une zone : Read avec offset = numéro de ligne.
+Générée automatiquement (11027 lignes). Ouvrir une zone : Read avec offset = numéro de ligne.
 
 ## Blocs
 
@@ -13,8 +13,8 @@ Générée automatiquement (11023 lignes). Ouvrir une zone : Read avec offset = 
 - lignes 1848-1959 : <script type="application/ld+json"> (7 Ko)
 - lignes 2573-4749 : <script> (197 Ko)
 - lignes 4750-7438 : <script> (280 Ko)
-- lignes 7439-10982 : <script> (322 Ko)
-- lignes 10983-11020 : <script> (3 Ko)
+- lignes 7439-10986 : <script> (323 Ko)
+- lignes 10987-11024 : <script> (3 Ko)
 
 ## Couches CSS et sections de script (commentaires « ═══ »)
 
@@ -62,17 +62,17 @@ Générée automatiquement (11023 lignes). Ouvrir une zone : Read avec offset = 
  6210  Magazine v3 : pages pleines d'après les magazines de couple envoyés par Gabin (20 novembre)
  6361  Magazine v4 : les pages des magazines envoyés par Gabin, au plus près (20 novembre, « exactement pareil »)
  7634  1. Import des photos : une version écran + une version impression
- 7962  2. Génération : histoire + légendes à partir des photos
- 8307  3. Éditeur
- 8746  4. Sauvegarde locale (IndexedDB : photos comprises)
- 8820  5. Impression : photos en pleine résolution + PDF hébergé
- 9267  6. Paiement
-10442  1. Livre 3D réutilisable
-10569  2. Aperçu en direct pendant la création (ordinateur)
-10603  3. Photos : date de prise de vue, couverture, glisser-déposer
-10705  4. Génération vivante : leurs photos se posent dans un livre
-10731  5. Récapitulatif de commande avec LEUR couverture
-10834  6. Finitions : apparition au défilement, page tournée
+ 7966  2. Génération : histoire + légendes à partir des photos
+ 8311  3. Éditeur
+ 8750  4. Sauvegarde locale (IndexedDB : photos comprises)
+ 8824  5. Impression : photos en pleine résolution + PDF hébergé
+ 9271  6. Paiement
+10446  1. Livre 3D réutilisable
+10573  2. Aperçu en direct pendant la création (ordinateur)
+10607  3. Photos : date de prise de vue, couverture, glisser-déposer
+10709  4. Génération vivante : leurs photos se posent dans un livre
+10735  5. Récapitulatif de commande avec LEUR couverture
+10838  6. Finitions : apparition au défilement, page tournée
 
 ## HTML : sections et zones clés
 
@@ -336,224 +336,224 @@ Générée automatiquement (11023 lignes). Ouvrir une zone : Read avec offset = 
  7630  promo
  7635  loadImage
  7637  toJpeg
- 7659  was
- 7676  pickerBack
- 7692  showPickHelp
- 7701  close
- 7723  within
- 7727  heicEnJpeg
- 7739  decodeFile
- 7770  hdBlob
- 7780  importFile
- 7801  toast
- 7814  geom
- 7819  prepThumb
- 7827  prepFull
- 7833  dropPhoto
- 7839  tile
- 7848  pump
- 7877  pump2
- 7897  addPhotos
- 7930  renderPhotos
- 7943  drawUp36
- 7968  browserTag
- 7969  callAI
- 7997  thumb
- 7999  coupleInfo
- 8015  mqParts
- 8020  magAnswers
- 8039  fetchCarte
- 8049  fetchVilles
- 8071  sansCliches
- 8078  storyPrompt
- 8123  magFacts
- 8133  magazinePrompt
- 8157  cleanMag
- 8158  s
- 8170  captionPhotos
- 8192  defaultStory
- 8229  runGeneration
- 8297  showIssue
- 8310  isWide
- 8311  snap
- 8313  H
- 8314  commit
- 8315  restore
- 8316  undo
- 8317  redo
- 8318  updUndo
- 8324  twoUp
- 8325  visible
- 8333  mountPage
- 8338  scaleHost
- 8347  drawStage
- 8361  drawThumb
- 8365  drawStrip
- 8372  markStrip
- 8378  drawThemes
- 8383  revealStage
- 8389  drawAll
- 8390  refreshPage
- 8392  afterSlotEdit
- 8399  go
- 8400  step
- 8405  highlightSel
- 8415  BG_SWATCHES
- 8416  hsl
- 8424  drawTools
- 8482  rewrite
- 8500  swapPhoto
- 8509  movePage
- 8519  bindEditor
- 8696  openReader
- 8700  duo
- 8701  last
- 8703  draw
- 8711  close
- 8712  next
- 8713  prev
- 8730  renderBookPreview
- 8748  idb
- 8749  idbSet
- 8750  idbGet
- 8751  idbDel
- 8752  saveLocal
- 8758  offerResume
- 8795  proposerMagazine
- 8825  lisible
- 8833  hdCopie
- 8838  photoAEnvoyer
- 8858  dataUrlToBlob
- 8862  relais
- 8878  uploadPhotos
- 8881  todo
- 8888  worker
- 8920  nstBake
- 9079  docHtml
- 9089  A4
- 9091  paFmt
- 9093  printHtml
- 9094  innerHtml
- 9096  spineStyle
- 9100  spineText
- 9101  defaultSpine
- 9102  coverHtml
- 9118  paInnerHtml
- 9128  paSheet
- 9136  paCoverHtml
- 9146  optSlot
- 9152  afficheHtml
- 9160  cadreHtml
- 9164  aimantHtml
- 9165  generateAlbumPDF
- 9183  gen
- 9191  doc
- 9192  tries
- 9206  go
- 9212  morceaux
- 9219  un
- 9279  processPayment
- 9285  vers
- 9338  goTab
- 9366  lang
- 9376  img
- 9401  stop
- 9432  upd
- 9460  apply
- 9479  T
- 9480  nm
- 9481  renderQuiz
- 9487  mark
- 9493  save
- 9540  mail
- 9707  backLbl
- 9712  toc
- 9719  show
- 9726  openLegal
- 9734  hideLegal
- 9735  closeLegal
- 9763  cur
- 9772  paint
- 9797  lang
- 9802  applyUI
- 9809  setLang
- 9835  syncStory
- 9871  ensureStoryFor
- 9887  recompose
- 9901  addInput
- 9930  removePhoto
- 9947  selectPricing
- 9999  fixTexts
-10032  saveLink
-10033  q
-10071  fermer
-10091  openFromLink
-10101  set
-10119  trHide
-10121  trackOverlay
-10129  close
-10168  ouvrir
-10198  ekLabel
-10211  drawEbar
-10236  coach
-10242  done
-10248  goTab
-10257  draw
-10288  payLabel
-10335  optTotal
-10337  drawOpts
-10365  fillOptImgs
-10378  pickOptPhoto
-10401  selectFormat
-10410  highlightPal
-10415  setLang
-10430  lang
-10443  spineColors
-10470  sampleCover
-10489  auto
-10490  build
-10497  name
-10513  words
-10520  apply
-10537  prixLivres
-10553  build
-10562  nst70
-10582  names
-10583  renderLive
-10596  flowMode
-10605  exifDate
-10615  readAscii
-10616  scan
-10633  addPhotos
-10642  remap
-10643  applyOrder
-10656  movePhoto
-10659  sortByDate
-10668  renderPhotosPlus
-10707  startGenAnim
-10719  tick
-10727  stopGenAnim
-10729  runGeneration
-10734  noel
-10737  noelApres
-10742  fill
-10745  renderSummary
-10758  syncPrice
-10783  drawFmt
-10791  palPrix
-10796  fmtUI
-10821  cadeauLien
-10830  goTab
-10852  setLang
-10869  lang
-10900  applyText
-10909  fromFrance
-10917  fromOSM
-10936  close
-10937  render
-10945  pick
-10953  search
-10998  etape
+ 7663  was
+ 7680  pickerBack
+ 7696  showPickHelp
+ 7705  close
+ 7727  within
+ 7731  heicEnJpeg
+ 7743  decodeFile
+ 7774  hdBlob
+ 7784  importFile
+ 7805  toast
+ 7818  geom
+ 7823  prepThumb
+ 7831  prepFull
+ 7837  dropPhoto
+ 7843  tile
+ 7852  pump
+ 7881  pump2
+ 7901  addPhotos
+ 7934  renderPhotos
+ 7947  drawUp36
+ 7972  browserTag
+ 7973  callAI
+ 8001  thumb
+ 8003  coupleInfo
+ 8019  mqParts
+ 8024  magAnswers
+ 8043  fetchCarte
+ 8053  fetchVilles
+ 8075  sansCliches
+ 8082  storyPrompt
+ 8127  magFacts
+ 8137  magazinePrompt
+ 8161  cleanMag
+ 8162  s
+ 8174  captionPhotos
+ 8196  defaultStory
+ 8233  runGeneration
+ 8301  showIssue
+ 8314  isWide
+ 8315  snap
+ 8317  H
+ 8318  commit
+ 8319  restore
+ 8320  undo
+ 8321  redo
+ 8322  updUndo
+ 8328  twoUp
+ 8329  visible
+ 8337  mountPage
+ 8342  scaleHost
+ 8351  drawStage
+ 8365  drawThumb
+ 8369  drawStrip
+ 8376  markStrip
+ 8382  drawThemes
+ 8387  revealStage
+ 8393  drawAll
+ 8394  refreshPage
+ 8396  afterSlotEdit
+ 8403  go
+ 8404  step
+ 8409  highlightSel
+ 8419  BG_SWATCHES
+ 8420  hsl
+ 8428  drawTools
+ 8486  rewrite
+ 8504  swapPhoto
+ 8513  movePage
+ 8523  bindEditor
+ 8700  openReader
+ 8704  duo
+ 8705  last
+ 8707  draw
+ 8715  close
+ 8716  next
+ 8717  prev
+ 8734  renderBookPreview
+ 8752  idb
+ 8753  idbSet
+ 8754  idbGet
+ 8755  idbDel
+ 8756  saveLocal
+ 8762  offerResume
+ 8799  proposerMagazine
+ 8829  lisible
+ 8837  hdCopie
+ 8842  photoAEnvoyer
+ 8862  dataUrlToBlob
+ 8866  relais
+ 8882  uploadPhotos
+ 8885  todo
+ 8892  worker
+ 8924  nstBake
+ 9083  docHtml
+ 9093  A4
+ 9095  paFmt
+ 9097  printHtml
+ 9098  innerHtml
+ 9100  spineStyle
+ 9104  spineText
+ 9105  defaultSpine
+ 9106  coverHtml
+ 9122  paInnerHtml
+ 9132  paSheet
+ 9140  paCoverHtml
+ 9150  optSlot
+ 9156  afficheHtml
+ 9164  cadreHtml
+ 9168  aimantHtml
+ 9169  generateAlbumPDF
+ 9187  gen
+ 9195  doc
+ 9196  tries
+ 9210  go
+ 9216  morceaux
+ 9223  un
+ 9283  processPayment
+ 9289  vers
+ 9342  goTab
+ 9370  lang
+ 9380  img
+ 9405  stop
+ 9436  upd
+ 9464  apply
+ 9483  T
+ 9484  nm
+ 9485  renderQuiz
+ 9491  mark
+ 9497  save
+ 9544  mail
+ 9711  backLbl
+ 9716  toc
+ 9723  show
+ 9730  openLegal
+ 9738  hideLegal
+ 9739  closeLegal
+ 9767  cur
+ 9776  paint
+ 9801  lang
+ 9806  applyUI
+ 9813  setLang
+ 9839  syncStory
+ 9875  ensureStoryFor
+ 9891  recompose
+ 9905  addInput
+ 9934  removePhoto
+ 9951  selectPricing
+10003  fixTexts
+10036  saveLink
+10037  q
+10075  fermer
+10095  openFromLink
+10105  set
+10123  trHide
+10125  trackOverlay
+10133  close
+10172  ouvrir
+10202  ekLabel
+10215  drawEbar
+10240  coach
+10246  done
+10252  goTab
+10261  draw
+10292  payLabel
+10339  optTotal
+10341  drawOpts
+10369  fillOptImgs
+10382  pickOptPhoto
+10405  selectFormat
+10414  highlightPal
+10419  setLang
+10434  lang
+10447  spineColors
+10474  sampleCover
+10493  auto
+10494  build
+10501  name
+10517  words
+10524  apply
+10541  prixLivres
+10557  build
+10566  nst70
+10586  names
+10587  renderLive
+10600  flowMode
+10609  exifDate
+10619  readAscii
+10620  scan
+10637  addPhotos
+10646  remap
+10647  applyOrder
+10660  movePhoto
+10663  sortByDate
+10672  renderPhotosPlus
+10711  startGenAnim
+10723  tick
+10731  stopGenAnim
+10733  runGeneration
+10738  noel
+10741  noelApres
+10746  fill
+10749  renderSummary
+10762  syncPrice
+10787  drawFmt
+10795  palPrix
+10800  fmtUI
+10825  cadeauLien
+10834  goTab
+10856  setLang
+10873  lang
+10904  applyText
+10913  fromFrance
+10921  fromOSM
+10940  close
+10941  render
+10949  pick
+10957  search
+11002  etape
 
 ## api/
 
