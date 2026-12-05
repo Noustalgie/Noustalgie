@@ -6027,7 +6027,9 @@ Object.assign(LAYOUTS, {
   } },
   // Mot doux en très grand sur une photo plein cadre
   mgeant: { n: 1, text: true, mag: 'quote', render(pg) {
-    const T = MT(), txt = pg.t.text || '', word = String(pg.t.word || ''), fs = fit(word, 176, 110, 8, 16);
+    const T = MT(), txt = pg.t.text || '', word = String(pg.t.word || '');
+    // Pinyon Script : ~0,35 em par signe (mesuré) ; un mot changé par le client (« cadeaux sous la pluie ») sortait de la page
+    const fs = Math.max(48, Math.min(fit(word, 176, 110, 8, 16), Math.floor(640 / (Math.max(1, word.length) * 0.35))));
     return slot(pg, 0, 0, 0, PX, PH, { border: 0 })
       + VEIL('linear-gradient(to top,rgba(0,0,0,.66),rgba(0,0,0,.1) 52%,rgba(0,0,0,0) 70%)')
       + tx(pg, 'word', `position:absolute;left:30px;right:30px;top:${PH - 236 - Math.round(fs * 0.9)}px;text-align:center;color:${mixc(T.rose, '#ffffff', 0.35)};font:400 ${fs}px/1.1 ${T.script};white-space:nowrap;transform:rotate(-6deg);${TSH}`, '')
