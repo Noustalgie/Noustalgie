@@ -13,7 +13,7 @@ Générée automatiquement (11005 lignes). Ouvrir une zone : Read avec offset = 
 - lignes 1848-1959 : <script type="application/ld+json"> (7 Ko)
 - lignes 2573-4749 : <script> (197 Ko)
 - lignes 4750-7438 : <script> (280 Ko)
-- lignes 7439-10964 : <script> (320 Ko)
+- lignes 7439-10964 : <script> (321 Ko)
 - lignes 10965-11002 : <script> (3 Ko)
 
 ## Couches CSS et sections de script (commentaires « ═══ »)
@@ -556,7 +556,7 @@ Générée automatiquement (11005 lignes). Ouvrir une zone : Read avec offset = 
 
 ## api/
 
-- api/_fn/album.js (126 lignes) api/album.js — « Recevoir le lien de mon album »
+- api/_fn/album.js (129 lignes) api/album.js — « Recevoir le lien de mon album »
 - api/_fn/alerte.js (34 lignes) /api/tools?fn=alerte — un client bloqué au moment de payer : email à Gabin avec l'erreur exacte et le contexte
 - api/_fn/cadeau.js (90 lignes) /api/tools?fn=cadeau — cartes cadeaux (api/_lib/cadeau.js)
 - api/_fn/cancel.js (28 lignes) 
@@ -583,4 +583,4 @@ Générée automatiquement (11005 lignes). Ouvrir une zone : Read avec offset = 
 - api/generate-pdf.js (186 lignes) api/generate-pdf.js — HTML de l'album → PDF 21×21 cm (ou A4 portrait 21×29,7 cm) via PDFShift
 - api/prodigi-webhook.js (88 lignes) api/prodigi-webhook.js — callbacks Prodigi (expédition → email de suivi au client)
 - api/tools.js (31 lignes) api/tools.js — petites routes regroupées en une seule fonction
-- api/webhook.js (356 lignes) api/webhook.js — Webhook Stripe : déclenché à chaque paiement réussi,
+- api/webhook.js (406 lignes) api/webhook.js — Webhook Stripe : déclenché à chaque paiement réussi,
