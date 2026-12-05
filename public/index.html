@@ -7721,6 +7721,21 @@ const EXT_OK = /\.(jpe?g|png|webp|gif|heic|heif|avif)$/i;
 const isHeic = f => /\.(heic|heif)$/i.test(f.name || '') || /image\/hei[cf]/i.test(f.type || '');
 // Chaque étape a un délai maximum : une photo récalcitrante ne peut plus bloquer les suivantes
 const within = (p, ms, what) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('délai dépassé : ' + what)), ms * (window.__nstTimeScale || 1)))]);
+// Photo HEIC (format des iPhone) : Safari la lit, Chrome, Edge et Firefox non. Reconnue à son nom, à son type ou à son en-tête
+// (« ftyp » + marque HEIF), elle est convertie en JPEG dans le navigateur (heic2any). Avant le 5 décembre 2026, ce circuit d'import
+// ne convertissait rien : depuis un ordinateur, toutes les photos HEIC étaient refusées (« Vos photos n'ont pas été transmises »).
+async function heicEnJpeg(f, nom) {
+  let heic = isHeic(f) || /\.(heic|heif)$/i.test(nom || '');
+  if (!heic) { try { const b = new Uint8Array(await f.slice(4, 12).arrayBuffer()); heic = String.fromCharCode(...b.slice(0, 4)) === 'ftyp' && /^(heic|heix|hevc|hevx|heim|heis|mif1|msf1)$/.test(String.fromCharCode(...b.slice(4))); } catch (e) {} }
+  if (!heic) return null;
+  if (typeof heic2any === 'undefined' && window.nstLoadLib) await window.nstLoadLib('heic2any');
+  if (typeof heic2any === 'undefined') { nlog('conversion HEIC impossible (bibliothèque non chargée) · ' + nom); return null; }
+  try {
+    const r = await within(heic2any({ blob: f, toType: 'image/jpeg', quality: 0.92 }), 90000, 'conversion HEIC');
+    nlog('HEIC converti en JPEG · ' + nom);
+    return new File([Array.isArray(r) ? r[0] : r], (nom || 'photo').replace(/\.(heic|heif)$/i, '') + '.jpg', { type: 'image/jpeg', lastModified: f.lastModified || Date.now() });
+  } catch (e) { nlog('conversion HEIC : ' + ((e && (e.message || e.code)) || e) + ' · ' + nom); return null; }
+}
 async function decodeFile(file) {
   if (!file || file.size === 0) { nlog('illisible (fichier vide) : ' + (file && file.name)); return null; }
   const big = (file.size || 0) > 6 * 1048576;                          // photo de 24-48 Mpx : on évite le décodage pleine taille
@@ -7803,7 +7818,9 @@ function geom(p, img) {
 }
 async function prepThumb(p) {                                        // passe 1
   if (p.ready) { try { await within(p.ready, 15000, 'copie'); } catch (e) { nlog('copie : ' + e.message + ' · ' + p.name); } }
-  const d = await decodeFile(p.file); if (!d) return false;
+  let d = await decodeFile(p.file);
+  if (!d && p.file) { const j = await heicEnJpeg(p.file, p.name); if (j) { p.file = j; d = await decodeFile(j); } }   // HEIC dans Chrome, Edge, Firefox
+  if (!d) return false;
   try { geom(p, d.img); p.thumb = toJpeg(d.img, 360, 0.8); } finally { d.done(); }
   return !!p.thumb;
 }
@@ -7837,7 +7854,7 @@ function pump() {
         const p = Q.shift();
         if (S.photos.indexOf(p) >= 0) {
           let ok = false;
-          try { ok = await within(prepThumb(p), 45000, 'vignette'); } catch (e) { nlog(e.message + ' · ' + p.name); }
+          try { ok = await within(prepThumb(p), /\.(heic|heif)$/i.test(p.name || '') ? 120000 : 45000, 'vignette'); } catch (e) { nlog(e.message + ' · ' + p.name); }   // HEIC : conversion comprise
           if (ok) { p.pending = false; p.failed = false; Q2.push(p); if (!tile(p) && typeof renderPhotos === 'function') renderPhotos(); }
           else { p.pending = false; p.failed = true; if (typeof renderPhotos === 'function') renderPhotos(); }
         }
@@ -7851,7 +7868,8 @@ function pump() {
     if (typeof renderPhotos === 'function') renderPhotos();
     nlog('vignettes : ' + (batch.total - failed.length) + '/' + batch.total + ' photo(s) ajoutée(s)');
     // photos illisibles (copie impossible) ou aucune photo lisible : même cause côté iPhone, on l'explique au lieu d'un simple bandeau
-    if (failed.length) { if (failed.length === batch.total || failed.some(p => p.illisible)) showPickHelp(failed.length, batch.total); else toast(NA.t('ph_fail', failed.length), 9000); }
+    // (la fenêtre d'aide ne parle que de l'iPhone : sur ordinateur, un simple message)
+    if (failed.length) { if (TOUCH && (failed.length === batch.total || failed.some(p => p.illisible))) showPickHelp(failed.length, batch.total); else toast(NA.t('ph_fail', failed.length), 9000); }
     batch = { total: 0, done: 0, items: [] };
   })().finally(() => { pumping = null; if (Q.length) pump(); else pump2(); });
   return pumping;
