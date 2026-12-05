@@ -7685,6 +7685,7 @@ function pickerBack(why) {
     pickerAt = 0; try { sessionStorage.removeItem('nst_picker'); } catch (e) {}
     if (!batch.total) hideUploadLoader();
     nlog('retour du sélecteur (' + why + ') : aucune photo reçue d\'iOS');
+    if (!TOUCH) return;                                              // ordinateur : fenêtre refermée sans choix, rien à expliquer (les consignes parlent de l'iPhone)
     // annulée après une longue sélection : sans doute des photos choisies que l'iPhone n'a pas pu préparer
     if (cancelled && Date.now() - t0 < 9000) toast(NA.t('ph_cancel'), 9000); else showPickHelp();
   }, cancelled ? 1200 : 25000);                                    // sans annulation, l'iPhone prépare peut-être encore les photos
