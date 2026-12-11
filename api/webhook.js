@@ -20,6 +20,13 @@ async function sendEmail({ to, subject, html }, cle) {
     req.write(buf); req.end();
   });
 }
+// Appel à l'API Resend (liste et annulation des emails programmés), réponse JSON ou null
+const resend = (method, path) => new Promise(resolve => {
+  const q = https.request({ hostname: 'api.resend.com', path, method, timeout: 8000, headers: { Authorization: 'Bearer ' + process.env.RESEND_API_KEY } }, r => {
+    let d = ''; r.on('data', c => d += c); r.on('end', () => { try { resolve(JSON.parse(d)); } catch (e) { resolve(null); } });
+  });
+  q.on('error', () => resolve(null)); q.on('timeout', () => { q.destroy(); resolve(null); }); q.end();
+});
 
 // Pays de livraison (Europe + Suisse) à partir du texte saisi
 const COUNTRIES = [
@@ -265,7 +272,13 @@ async function relancePanier(s, res) {
     const autres = (r.body && r.body.data) || [];
     if (autres.some(x => x.id !== s.id && (x.payment_status === 'paid' || x.created > s.created))) return ignore('payée ou recommencée depuis');
   } catch (e) { console.error('Relance panier, Stripe :', e.message); return ignore('Stripe indisponible'); }
-  const L = RELANCE[(s.locale || '').slice(0, 2)] || RELANCE.fr, code = codeRelance(s.id);
+  // Album enregistré dont les rappels sont encore programmés à cette adresse : ils suivent déjà le client, code compris (un seul rappel à la fois)
+  if (process.env.RESEND_API_KEY) {
+    const liste = await resend('GET', '/emails?limit=100');
+    if (((liste && liste.data) || []).some(e => e && e.last_event === 'scheduled' && [].concat(e.to || []).some(t => String(t).toLowerCase() === email.toLowerCase()))) return ignore('rappels de l’album déjà programmés');
+  }
+  // codeRelance compte 10 jours à partir de la date donnée : reculée de 3 jours, le code vaut 7 jours, comme l'annonce l'email
+  const L = RELANCE[(s.locale || '').slice(0, 2)] || RELANCE.fr, code = codeRelance(s.id, Date.now() - 3 * 86400000);
   const lien = 'https://noustalgie.fr/?code=' + encodeURIComponent(code) + '#app';
   const { mail, boiteCode } = require('./_fn/album');
   const noel = L.n && Date.now() < Date.UTC(2026, 11, 10, 22) ? `<br><br>${L.n}` : '';
@@ -322,12 +335,6 @@ module.exports = async (req, res) => {
   // Commande payée : les relances « album en attente » n'ont plus lieu d'être. Celles de cet album (reminder_id, « id1,id2 »),
   // et tout email encore programmé à l'adresse du client (album rouvert par son lien sur un autre appareil)
   if (process.env.RESEND_API_KEY) {
-    const resend = (method, path) => new Promise(resolve => {
-      const q = https.request({ hostname: 'api.resend.com', path, method, timeout: 8000, headers: { Authorization: 'Bearer ' + process.env.RESEND_API_KEY } }, r => {
-        let d = ''; r.on('data', c => d += c); r.on('end', () => { try { resolve(JSON.parse(d)); } catch (e) { resolve(null); } });
-      });
-      q.on('error', () => resolve(null)); q.on('timeout', () => { q.destroy(); resolve(null); }); q.end();
-    });
     const ids = new Set(String(m.reminder_id || '').split(',').map(x => x.trim()).filter(Boolean));
     if (email) {
       const liste = await resend('GET', '/emails?limit=100');
