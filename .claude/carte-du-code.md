@@ -1,6 +1,6 @@
 # Carte de public/index.html
 
-Générée automatiquement (11042 lignes). Ouvrir une zone : Read avec offset = numéro de ligne.
+Générée automatiquement (11047 lignes). Ouvrir une zone : Read avec offset = numéro de ligne.
 
 ## Blocs
 
@@ -13,8 +13,8 @@ Générée automatiquement (11042 lignes). Ouvrir une zone : Read avec offset = 
 - lignes 1853-1964 : <script type="application/ld+json"> (7 Ko)
 - lignes 2578-4754 : <script> (197 Ko)
 - lignes 4755-7445 : <script> (280 Ko)
-- lignes 7446-11001 : <script> (323 Ko)
-- lignes 11002-11039 : <script> (3 Ko)
+- lignes 7446-11005 : <script> (324 Ko)
+- lignes 11006-11044 : <script> (3 Ko)
 
 ## Couches CSS et sections de script (commentaires « ═══ »)
 
@@ -67,12 +67,12 @@ Générée automatiquement (11042 lignes). Ouvrir une zone : Read avec offset = 
  8758  4. Sauvegarde locale (IndexedDB : photos comprises)
  8832  5. Impression : photos en pleine résolution + PDF hébergé
  9279  6. Paiement
-10454  1. Livre 3D réutilisable
-10581  2. Aperçu en direct pendant la création (ordinateur)
-10615  3. Photos : date de prise de vue, couverture, glisser-déposer
-10717  4. Génération vivante : leurs photos se posent dans un livre
-10743  5. Récapitulatif de commande avec LEUR couverture
-10853  6. Finitions : apparition au défilement, page tournée
+10458  1. Livre 3D réutilisable
+10585  2. Aperçu en direct pendant la création (ordinateur)
+10619  3. Photos : date de prise de vue, couverture, glisser-déposer
+10721  4. Génération vivante : leurs photos se posent dans un livre
+10747  5. Récapitulatif de commande avec LEUR couverture
+10857  6. Finitions : apparition au défilement, page tournée
 
 ## HTML : sections et zones clés
 
@@ -454,107 +454,107 @@ Générée automatiquement (11042 lignes). Ouvrir une zone : Read avec offset = 
  9231  un
  9291  processPayment
  9297  vers
- 9350  goTab
- 9378  lang
- 9388  img
- 9413  stop
- 9444  upd
- 9472  apply
- 9491  T
- 9492  nm
- 9493  renderQuiz
- 9499  mark
- 9505  save
- 9552  mail
- 9719  backLbl
- 9724  toc
- 9731  show
- 9738  openLegal
- 9746  hideLegal
- 9747  closeLegal
- 9775  cur
- 9784  paint
- 9809  lang
- 9814  applyUI
- 9821  setLang
- 9847  syncStory
- 9883  ensureStoryFor
- 9899  recompose
- 9913  addInput
- 9942  removePhoto
- 9959  selectPricing
-10011  fixTexts
-10044  saveLink
-10045  q
-10083  fermer
-10103  openFromLink
-10113  set
-10131  trHide
-10133  trackOverlay
-10141  close
-10180  ouvrir
-10210  ekLabel
-10223  drawEbar
-10248  coach
-10254  done
-10260  goTab
-10269  draw
-10300  payLabel
-10347  optTotal
-10349  drawOpts
-10377  fillOptImgs
-10390  pickOptPhoto
-10413  selectFormat
-10422  highlightPal
-10427  setLang
-10442  lang
-10455  spineColors
-10482  sampleCover
-10501  auto
-10502  build
-10509  name
-10525  words
-10532  apply
-10549  prixLivres
-10565  build
-10574  nst70
-10594  names
-10595  renderLive
-10608  flowMode
-10617  exifDate
-10627  readAscii
-10628  scan
-10645  addPhotos
-10654  remap
-10655  applyOrder
-10668  movePhoto
-10671  sortByDate
-10680  renderPhotosPlus
-10719  startGenAnim
-10731  tick
-10739  stopGenAnim
-10741  runGeneration
-10746  noel
-10749  noelApres
-10754  fill
-10761  fill
-10764  renderSummary
-10777  syncPrice
-10802  drawFmt
-10810  palPrix
-10815  fmtUI
-10840  cadeauLien
-10849  goTab
-10871  setLang
-10888  lang
-10919  applyText
-10928  fromFrance
-10936  fromOSM
-10955  close
-10956  render
-10964  pick
-10972  search
-11017  etape
+ 9354  goTab
+ 9382  lang
+ 9392  img
+ 9417  stop
+ 9448  upd
+ 9476  apply
+ 9495  T
+ 9496  nm
+ 9497  renderQuiz
+ 9503  mark
+ 9509  save
+ 9556  mail
+ 9723  backLbl
+ 9728  toc
+ 9735  show
+ 9742  openLegal
+ 9750  hideLegal
+ 9751  closeLegal
+ 9779  cur
+ 9788  paint
+ 9813  lang
+ 9818  applyUI
+ 9825  setLang
+ 9851  syncStory
+ 9887  ensureStoryFor
+ 9903  recompose
+ 9917  addInput
+ 9946  removePhoto
+ 9963  selectPricing
+10015  fixTexts
+10048  saveLink
+10049  q
+10087  fermer
+10107  openFromLink
+10117  set
+10135  trHide
+10137  trackOverlay
+10145  close
+10184  ouvrir
+10214  ekLabel
+10227  drawEbar
+10252  coach
+10258  done
+10264  goTab
+10273  draw
+10304  payLabel
+10351  optTotal
+10353  drawOpts
+10381  fillOptImgs
+10394  pickOptPhoto
+10417  selectFormat
+10426  highlightPal
+10431  setLang
+10446  lang
+10459  spineColors
+10486  sampleCover
+10505  auto
+10506  build
+10513  name
+10529  words
+10536  apply
+10553  prixLivres
+10569  build
+10578  nst70
+10598  names
+10599  renderLive
+10612  flowMode
+10621  exifDate
+10631  readAscii
+10632  scan
+10649  addPhotos
+10658  remap
+10659  applyOrder
+10672  movePhoto
+10675  sortByDate
+10684  renderPhotosPlus
+10723  startGenAnim
+10735  tick
+10743  stopGenAnim
+10745  runGeneration
+10750  noel
+10753  noelApres
+10758  fill
+10765  fill
+10768  renderSummary
+10781  syncPrice
+10806  drawFmt
+10814  palPrix
+10819  fmtUI
+10844  cadeauLien
+10853  goTab
+10875  setLang
+10892  lang
+10923  applyText
+10932  fromFrance
+10940  fromOSM
+10959  close
+10960  render
+10968  pick
+10976  search
+11021  etape
 
 ## api/
 

@@ -9295,16 +9295,19 @@ window.processPayment = async function () {
   const email = val('payEmail'), format = ($('payFormat') && $('payFormat').value) || 'print';
   if ($('hpField') && $('hpField').value) return;
   const vers = (...ids) => { const f = ids.map($).find(x => x && !x.value.trim()) || $(ids[0]); if (f) try { f.focus(); f.scrollIntoView({ block: 'center' }); } catch (x) {} };   // le curseur va au champ à remplir
-  if (!firstName || !email) { alert(NA.t('p_need')); vers('payName', 'payEmail'); return; }
-  if (format === 'print' && !lastName) { alert(NA.t('p_last')); if ($('payLastName')) $('payLastName').focus(); return; }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { alert(NA.t('p_email')); vers('payEmail'); return; }
+  // Entonnoir : où s'arrête un clic sur « Payer » (champ refusé, contrôles passés, fichier prêt), sans aucune donnée personnelle
+  const suivi = n => { try { if (window.nstEtape) window.nstEtape(n); } catch (x) {} };
+  if (!firstName || !email) { suivi('6x-prenom-email'); alert(NA.t('p_need')); vers('payName', 'payEmail'); return; }
+  if (format === 'print' && !lastName) { suivi('6x-nom'); alert(NA.t('p_last')); if ($('payLastName')) $('payLastName').focus(); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { suivi('6x-email'); alert(NA.t('p_email')); vers('payEmail'); return; }
   const line1 = val('payAddrLine1'), line2 = val('payAddrLine2'), postal = val('payAddrPostal'), city = val('payAddrCity');
   const cSel = $('payAddrCountry'), countryCode = (cSel && cSel.value) || 'FR';
   const country = cSel && cSel.options ? cSel.options[cSel.selectedIndex].text : 'France';
   const address = [line1, line2, (postal + ' ' + city).trim(), country].filter(Boolean).join(', ');
-  if (format === 'print' && (!line1 || !postal || !city)) { alert(NA.t('p_addr')); vers('payAddrLine1', 'payAddrPostal', 'payAddrCity'); return; }
-  if (format === 'print' && !phoneOk(phone)) { alert(NA.t('p_phone')); if ($('payPhone')) $('payPhone').focus(); return; }
-  if (!NA.pages.length) { alert(NA.t('p_empty')); return; }
+  if (format === 'print' && (!line1 || !postal || !city)) { suivi('6x-adresse'); alert(NA.t('p_addr')); vers('payAddrLine1', 'payAddrPostal', 'payAddrCity'); return; }
+  if (format === 'print' && !phoneOk(phone)) { suivi('6x-telephone'); alert(NA.t('p_phone')); if ($('payPhone')) $('payPhone').focus(); return; }
+  if (!NA.pages.length) { suivi('6x-album-vide'); alert(NA.t('p_empty')); return; }
+  suivi('6a-formulaire-ok');
   // Le livre payé est celui qui est composé : un format choisi après la composition (carte de prix, curseur)
   // faisait refuser le fichier par le serveur (« fichier non valide »), à chaque essai
   if ([24, 36, 50].includes(NA.pages.length) && nPagesSel() !== NA.pages.length) {
@@ -9322,6 +9325,7 @@ window.processPayment = async function () {
     etape = 'fichier';
     const pdf = await window.generateAlbumPDF(say, { print: format === 'print', extras, prodigi: ['CH', 'LU', 'MC'].includes(countryCode) && !extras.length }), pdfUrl = pdf.url;
     etape = 'paiement';
+    suivi('6b-fichier-pret');
     say(NA.t('p_redirect'));
     const info = NA.info || coupleInfo();
     const r = await fetch('/api/create-checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -11021,6 +11025,7 @@ country.addEventListener('change', () => { lastQ = ''; close(); if (line1.value.
     var META = { '4-apercu': 'ViewContent', '6-clic-payer': 'InitiateCheckout' };
     if (META[nom] && window.nstPixel) try { var c = window.NA && NA.curPrice ? NA.curPrice() : null; window.nstPixel(META[nom], c && c.v ? { value: c.v, currency: 'EUR' } : {}); } catch (e) {}
   }
+  window.nstEtape = etape;   // étapes du clic sur « Payer » (processPayment) : 6a, 6b, 6x-<champ refusé>
   var NOMS = ['1-couple', '2-photos', '3-composition', '4-apercu', '5-commande'];
   var og = window.goTab;
   if (typeof og === 'function') window.goTab = function (n) { var r = og.apply(this, arguments); if (NOMS[n]) etape(NOMS[n]); return r; };
