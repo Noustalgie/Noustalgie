@@ -1770,6 +1770,11 @@ html.fmt-a4 .ed-fmt-new{background:#fff;color:var(--v6-ink);}
 .nst-flou{position:absolute;left:16px;top:16px;z-index:3;background:#1c1a18;color:#fff;font:600 27px/1 'Hanken Grotesk',sans-serif;padding:11px 20px;border-radius:999px;pointer-events:none;box-shadow:0 2px 10px rgba(0,0,0,.28);white-space:nowrap}
 .nst-flou-note{color:#1c1a18!important;background:#f4efe8;border-radius:12px;padding:10px 12px;margin:0}
 .dz-tip{margin-top:.35rem}
+/* Noël, du 11 au 25 décembre : la carte cadeau sous le bouton du haut de page (le livre n'arrive plus à temps) */
+html body .nst-noel-hero{display:flex;align-items:center;gap:12px;max-width:470px;margin:16px 0 0;padding:12px 16px 12px 18px;border:1px solid var(--v6-ink);border-radius:20px;background:#fff;color:var(--v6-ink);font:500 14.5px/1.4 var(--v6-ui);text-decoration:none;}
+html body .nst-noel-hero::after{content:'→';flex:none;margin-left:auto;font-size:17px;}
+html body .nst-noel-hero:hover{background:var(--v6-ink);color:#fff;}
+@media (max-width:760px){html body .nst-noel-hero{margin:12px auto 0;font-size:13.5px;padding:10px 14px 10px 16px;text-align:left;}}
 </style>
 <script type="application/ld+json">
 {
@@ -10748,6 +10753,13 @@ const noelApres = () => (Date.now() > NOEL && Date.now() <= NOEL_FIN ? t('noel_a
   if (noelApres()) d.href = '/carte-cadeau';
   const fill = () => { d.textContent = noel() || noelApres(); };
   fill(); const prev = NA.heroName; NA.heroName = () => { if (prev) prev(); fill(); };     // suit le changement de langue
+})();
+// Du 11 au 25 décembre, la carte cadeau aussi sous le bouton du haut de page : la plupart des visiteurs ne descendent pas jusqu'aux tarifs
+(function () {
+  const n = document.querySelector('.ed-hero .ed-hero-note'); if (!n || !noelApres()) return;
+  const a = document.createElement('a'); a.className = 'nst-noel-hero'; a.href = '/carte-cadeau'; n.after(a);
+  const fill = () => { a.textContent = noelApres(); };
+  fill(); const prev = NA.heroName; NA.heroName = () => { if (prev) prev(); fill(); };
 })();
 function renderSummary() {
   const form = $('payForm'); if (!form || !NA.pages || !NA.pages.length) return;
