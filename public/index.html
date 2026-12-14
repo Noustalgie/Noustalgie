@@ -4961,6 +4961,8 @@ const FR_MOTS = /(?:^|[^\p{L}])(?:je|tu|nous|vous|le|la|les|de|des|du|au|et|est|
 function joli(s) {
   let v = String(s).replace(/\r\n?/g, '\n');
   if (!v.trim()) return v;
+  // texte copié depuis ChatGPT (Markdown) : « \. », « **gras** », « # titre » (dédicace imprimée telle quelle, 14 décembre)
+  v = v.replace(/\\([\\`*_{}\[\]()#+\-.!|>~])/g, '$1').replace(/\*\*|__/g, '').replace(/^#{1,6}\s+/gm, '');
   const fr = (v.match(FR_MOTS) || []).length >= 2;
   const [ouv, fer] = fr ? ['« ', ' »'] : ['“', '”'];
   v = v.replace(EMO_COEUR, COEUR).replace(EMO, '')
@@ -5001,6 +5003,18 @@ const lettreFit = s => {
   for (let fs = 17; fs >= 10; fs -= .5) if (haut(fs, 1.45, .37, 634, .45) <= 452) return { hand: false, fs, lh: 1.45, w: 634 };
   return { hand: false, fs: 10, lh: 1.35, w: 634 };
 };
+// Édito (medito) : la dédicace doit finir au-dessus du filet de la signature (y 600 + XH). Même estimation que la lettre
+// (Instrument Serif italique, r = largeur moyenne d'un caractère en em, mesurée dans Chromium) : la taille d'avant reste si le
+// texte tient, sinon elle baisse jusqu'à 9 px (dédicace de 1 300 caractères imprimée sous la signature et coupée, 14 décembre).
+const editoFit = (s, fs0, XH) => {
+  const paras = String(s || '').split('\n'), w = 290;
+  const haut = (fs, vide) => paras.reduce((n, p) => n + (p ? Math.max(1, Math.ceil(p.length * EDITO_R * fs / w)) * 1.5 : vide) * fs, 0);
+  if (haut(fs0, 1.5) <= 356 + XH) return { fs: fs0, lh: 1.5, top: 230, serre: false };
+  // trop long : le texte monte sous le titre (y 196) et les lignes vides se réduisent (lettrePara), puis la taille baisse
+  for (let fs = fs0; fs >= 9; fs -= .5) if (haut(fs, .45) <= 390 + XH) return { fs, lh: 1.5, top: 196, serre: true };
+  return { fs: 9, lh: 1.3, top: 196, serre: true };
+};
+const EDITO_R = .37;
 const lettrePara = h => h.replace(/<br><br>/g, '<br><span style="display:block;height:.45em"></span>');
 const orientOf = (pg, i) => { const s = pg.slots[i]; const p = s && photos()[s.p]; return p ? (p.orient || 'carre') : 'carre'; };
 
@@ -5289,7 +5303,7 @@ Object.assign(LAYOUTS, {
   } },
   medito: { n: 0, text: true, mag: 'edito', render(pg) {
     // fond de la couleur de l'album (choix de Gabin, 16 novembre), « Édito » à la main, signature, sommaire à droite
-    const T = MT(), ink = onCol(T.accent), num = lumi(T.accent) < .5 ? T.rose : mixc(ink, T.accent, .3), toc = edToc(), d = pg.t.text || '';
+    const T = MT(), ink = onCol(T.accent), num = lumi(T.accent) < .5 ? T.rose : mixc(ink, T.accent, .3), toc = edToc(), d = pg.t.text || '', EF = editoFit(joli(d), fit(d, 26 + Math.round(XH / 60), 15 + Math.round(XH / 80), 50, 520), XH);
     const RH = Math.min(Math.round((toc.length > 13 ? 34 : toc.length > 11 ? 38 : 46) * PH / PX), Math.floor((PH - 190) / Math.max(1, Math.min(16, toc.length)))), sign = pg.t.sign || edNames();
     const rows = toc.slice(0, 16).map(([k, i], j) => `<div style="position:absolute;left:0;top:${j * RH}px;width:300px;height:${RH}px;border-top:1px solid ${rgba(ink, .22)};">`
       + `<div style="position:absolute;left:0;top:${RH / 2 - 12}px;color:${num};font:400 ${RH < 40 ? 22 : 26}px/1 ${T.disp};">${String(i + 1).padStart(2, '0')}</div>`
@@ -5297,7 +5311,7 @@ Object.assign(LAYOUTS, {
     const sst = `position:absolute;left:${M - 2}px;top:${618 + XH}px;width:300px;color:${ink};font:400 ${fit(sign, 40, 28, 8, 24)}px/1.15 ${T.script};white-space:nowrap;`;
     return VEIL(T.accent)
       + tx(pg, 'h', `position:absolute;left:${M - 8}px;top:34px;color:${ink};font:400 120px/1.1 ${T.script};white-space:nowrap;`, lm('edito'))
-      + tx(pg, 'text', `position:absolute;left:${M}px;top:230px;width:290px;color:${ink};font:italic 400 ${fit(d, 26 + Math.round(XH / 60), 15 + Math.round(XH / 80), 50, 520)}px/1.5 ${T.disp};`, 'Votre dédicace…')
+      + (EF.serre ? lettrePara : String)(tx(pg, 'text', `position:absolute;left:${M}px;top:${EF.top}px;width:290px;color:${ink};font:italic 400 ${EF.fs}px/${EF.lh} ${T.disp};`, 'Votre dédicace…'))
       + `<div style="position:absolute;left:${M}px;top:${600 + XH}px;width:46px;height:1px;background:${num};"></div>`
       + (pg.t.sign || CTX.editing ? tx(pg, 'sign', sst, '') : `<div style="${sst}">${esc(sign)}</div>`)
       + `<div style="position:absolute;left:397px;top:${M}px;bottom:${M}px;width:1px;background:${rgba(ink, .22)};"></div>`
