@@ -9307,10 +9307,12 @@ window.processPayment = async function () {
   const firstName = val('payName'), lastName = val('payLastName'), phone = val('payPhone');
   const name = [firstName, lastName].filter(Boolean).join(' ');
   const email = val('payEmail'), format = ($('payFormat') && $('payFormat').value) || 'print';
-  if ($('hpField') && $('hpField').value) return;
   const vers = (...ids) => { const f = ids.map($).find(x => x && !x.value.trim()) || $(ids[0]); if (f) try { f.focus(); f.scrollIntoView({ block: 'center' }); } catch (x) {} };   // le curseur va au champ à remplir
   // Entonnoir : où s'arrête un clic sur « Payer » (champ refusé, contrôles passés, fichier prêt), sans aucune donnée personnelle
   const suivi = n => { try { if (window.nstEtape) window.nstEtape(n); } catch (x) {} };
+  // Champ caché anti-robot (hpField) : le remplissage automatique du navigateur peut le remplir. Il arrêtait alors le clic
+  // sans aucun message (« rien ne se produit », client du 15 décembre). Un robot ne paie pas chez Stripe : on le note et on continue.
+  if ($('hpField') && $('hpField').value) suivi('6h-champ-cache');
   if (!firstName || !email) { suivi('6x-prenom-email'); alert(NA.t('p_need')); vers('payName', 'payEmail'); return; }
   if (format === 'print' && !lastName) { suivi('6x-nom'); alert(NA.t('p_last')); if ($('payLastName')) $('payLastName').focus(); return; }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { suivi('6x-email'); alert(NA.t('p_email')); vers('payEmail'); return; }
