@@ -398,6 +398,7 @@ module.exports = async (req, res) => {
         subject: 'Votre livre Noustalgie part à l’impression ♥',
         html: mail(`Bonjour ${h(first)},`, `<p>Votre commande est confirmée : le livre <b>${h(names)}</b> part à l’impression.</p>
           <p>N° de commande : <b style="color:#1c1a18;">${orderNumber}</b><br>Format : ${m.book === 'a4' ? '21×29,7 cm (A4)' : '21×21 cm'}, couverture rigide, ${h(pages)} pages${optList.length ? `<br>Avec : ${h(optList.join(', '))}` : ''}<br>Livraison estimée : ${printer === 'Prodigi' ? '10 à 12 jours' : '6 à 8 jours ouvrés'} environ</p>
+          <p>En attendant le livre, voici déjà votre album en PDF, à garder ou à offrir dès maintenant :</p>${btn(pdfUrl, 'Télécharger mon album (PDF)')}<p style="color:#8b857d;font-size:12px;">Lien valable 14 jours : pensez à enregistrer le fichier.</p>
           <p>Vous recevrez le numéro de suivi par email dès l’expédition.</p>${btn('https://noustalgie.fr/#suivi', 'Suivre ma commande')}`),
       });
     }
