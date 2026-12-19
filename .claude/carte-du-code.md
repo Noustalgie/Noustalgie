@@ -1,6 +1,6 @@
 # Carte de public/index.html
 
-Générée automatiquement (11106 lignes). Ouvrir une zone : Read avec offset = numéro de ligne.
+Générée automatiquement (11105 lignes). Ouvrir une zone : Read avec offset = numéro de ligne.
 
 ## Blocs
 
@@ -13,8 +13,8 @@ Générée automatiquement (11106 lignes). Ouvrir une zone : Read avec offset = 
 - lignes 1855-1966 : <script type="application/ld+json"> (7 Ko)
 - lignes 2585-4761 : <script> (197 Ko)
 - lignes 4762-7466 : <script> (282 Ko)
-- lignes 7467-11063 : <script> (330 Ko)
-- lignes 11064-11103 : <script> (3 Ko)
+- lignes 7467-11062 : <script> (329 Ko)
+- lignes 11063-11102 : <script> (3 Ko)
 
 ## Couches CSS et sections de script (commentaires « ═══ »)
 
@@ -72,7 +72,7 @@ Générée automatiquement (11106 lignes). Ouvrir une zone : Read avec offset = 
 10671  3. Photos : date de prise de vue, couverture, glisser-déposer
 10773  4. Génération vivante : leurs photos se posent dans un livre
 10800  5. Récapitulatif de commande avec LEUR couverture
-10915  6. Finitions : apparition au défilement, page tournée
+10914  6. Finitions : apparition au défilement, page tournée
 
 ## HTML : sections et zones clés
 
@@ -539,28 +539,26 @@ Générée automatiquement (11106 lignes). Ouvrir une zone : Read avec offset = 
 10795  stopGenAnim
 10798  runGeneration
 10803  noel
-10807  noelApres
-10810  svAvant
-10811  saison
-10817  fill
-10824  fill
-10827  renderSummary
-10840  syncPrice
-10864  drawFmt
-10872  palPrix
-10877  fmtUI
-10902  cadeauLien
-10911  goTab
-10933  setLang
-10950  lang
-10981  applyText
-10990  fromFrance
-10998  fromOSM
-11017  close
-11018  render
-11026  pick
-11034  search
-11079  etape
+10809  svAvant
+10816  fill
+10823  fill
+10826  renderSummary
+10839  syncPrice
+10863  drawFmt
+10871  palPrix
+10876  fmtUI
+10901  cadeauLien
+10910  goTab
+10932  setLang
+10949  lang
+10980  applyText
+10989  fromFrance
+10997  fromOSM
+11016  close
+11017  render
+11025  pick
+11033  search
+11078  etape
 
 ## api/
 

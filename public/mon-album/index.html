@@ -187,11 +187,10 @@ html body::before{content:"";position:fixed;left:0;right:0;top:0;height:100vh;he
 <footer class="g-foot"><div class="g-wrap"><span>© 2026 Noustalgie. Tous droits réservés.</span><nav aria-label="Informations"><a href="/guides">Guides</a><a href="/exemple-album">Exemple d'album</a><a href="/mentions-legales">Mentions légales</a><a href="/cgv">CGV</a><a href="/confidentialite">Confidentialité</a><a href="/contact">Contact</a><a href="mailto:contact@noustalgie.fr">contact@noustalgie.fr</a></nav></div></footer>
 <script>
 (function () {
-  // Date limite de Noël jusqu'au 10 décembre ; jusqu'au 25, le PDF envoyé dès le paiement (comme sur l'accueil) ; jusqu'au 31 janvier, la Saint-Valentin
+  // Date limite de Noël jusqu'au 10 décembre ; rien jusqu'au 25 (comme sur l'accueil) ; jusqu'au 31 janvier, la Saint-Valentin
   var n = document.getElementById('lpNoel'), now = new Date();
-  if (n && now > new Date(2027, 0, 31, 23, 59)) n.remove();
+  if (n && (now > new Date(2027, 0, 31, 23, 59) || (now > new Date(2026, 11, 10, 23, 59) && now <= new Date(2026, 11, 25, 23, 59)))) n.remove();
   else if (n && now > new Date(2026, 11, 25, 23, 59)) n.textContent = 'Pour la Saint-Valentin, commandez avant fin janvier\u00a0: le livre arrivera à temps.';
-  else if (n && now > new Date(2026, 11, 10, 23, 59)) n.textContent = 'Encore à temps pour Noël\u00a0: l’album en PDF par email en quelques minutes, le livre imprimé ensuite.';
   // Bouton collé en bas sur téléphone, une fois le premier bouton sorti de l'écran
   var s = document.getElementById('lpSticky'), h = document.querySelector('.lp-hero .g-btn');
   if (s && h && 'IntersectionObserver' in window) new IntersectionObserver(function (e) { s.classList.toggle('on', !e[0].isIntersecting && e[0].boundingClientRect.top < 0); }).observe(h);
