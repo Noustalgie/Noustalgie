@@ -15,7 +15,7 @@ const MAX_JSON = 900 * 1024;
 function request(opts, body) {
   return new Promise(resolve => {
     const req = https.request({ timeout: 20000, ...opts }, r => {
-      let d = ''; r.on('data', c => d += c);
+      let d = ''; r.setEncoding('utf8'); r.on('data', c => d += c);
       r.on('end', () => { let j = null; try { j = JSON.parse(d); } catch (e) {} resolve({ status: r.statusCode, body: j, raw: d }); });
     });
     req.on('timeout', () => { req.destroy(); resolve({ status: 0 }); });

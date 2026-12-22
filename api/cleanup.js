@@ -8,7 +8,7 @@ function admin(method, path) {
   const auth = Buffer.from(`${process.env.CLOUDINARY_API_KEY}:${process.env.CLOUDINARY_API_SECRET}`).toString('base64');
   return new Promise((resolve, reject) => {
     const req = https.request({ hostname: 'api.cloudinary.com', path: `/v1_1/${CLOUD}${path}`, method, headers: { Authorization: 'Basic ' + auth } }, r => {
-      let d = ''; r.on('data', c => d += c);
+      let d = ''; r.setEncoding('utf8'); r.on('data', c => d += c);
       r.on('end', () => { try { resolve({ status: r.statusCode, data: JSON.parse(d) }); } catch (e) { resolve({ status: r.statusCode, data: d }); } });
     });
     req.on('error', reject); req.end();

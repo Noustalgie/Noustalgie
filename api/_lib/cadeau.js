@@ -16,7 +16,7 @@ function stripe(method, path, params) {
     const req = https.request({ hostname: 'api.stripe.com', path: '/v1/' + path, method, timeout: 10000,
       headers: Object.assign({ Authorization: 'Bearer ' + process.env.STRIPE_SECRET_KEY },
         body ? { 'Content-Type': 'application/x-www-form-urlencoded', 'Content-Length': Buffer.byteLength(body) } : {}) }, r => {
-      let d = ''; r.on('data', c => d += c);
+      let d = ''; r.setEncoding('utf8'); r.on('data', c => d += c);
       r.on('end', () => { let j = null; try { j = JSON.parse(d); } catch (e) {} resolve({ status: r.statusCode, body: j }); });
     });
     req.on('timeout', () => { req.destroy(); resolve({ status: 0, body: null }); });

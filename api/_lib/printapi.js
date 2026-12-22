@@ -31,7 +31,7 @@ function call(method, path, body, token, form) {
     const req = https.request({ hostname: host(), path, method, timeout: 25000,
       headers: Object.assign({ Accept: 'application/json' }, token ? { Authorization: 'Bearer ' + token } : {},
         buf ? { 'Content-Type': form ? 'application/x-www-form-urlencoded' : 'application/json', 'Content-Length': buf.length } : {}) }, r => {
-      let d = ''; r.on('data', c => d += c);
+      let d = ''; r.setEncoding('utf8'); r.on('data', c => d += c);
       r.on('end', () => { let j = null; try { j = JSON.parse(d); } catch (e) {} resolve({ status: r.statusCode, body: j, raw: d }); });
     });
     req.on('timeout', () => { req.destroy(); resolve({ status: 0, body: null, raw: 'timeout' }); });

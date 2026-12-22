@@ -19,7 +19,7 @@ function getSession(id) {
     if (!/^cs_(live|test)_[A-Za-z0-9]+$/.test(id) || !process.env.STRIPE_SECRET_KEY) return resolve(null);
     const req = https.request({ hostname: 'api.stripe.com', path: `/v1/checkout/sessions/${id}`, method: 'GET', timeout: 10000,
       headers: { Authorization: 'Bearer ' + process.env.STRIPE_SECRET_KEY } }, r => {
-      let d = ''; r.on('data', c => d += c);
+      let d = ''; r.setEncoding('utf8'); r.on('data', c => d += c);
       r.on('end', () => { try { resolve(JSON.parse(d)); } catch (e) { resolve(null); } });
     });
     req.on('timeout', () => { req.destroy(); resolve(null); });

@@ -26,7 +26,7 @@ const fiches = async (q) => {
     for (const sku of pd) {
       out.prodigi[sku] = await new Promise(resolve => {
         const r = require('https').request({ hostname: 'api.prodigi.com', path: `/v4.0/products/${encodeURIComponent(sku)}`, method: 'GET', timeout: 15000, headers: { 'X-API-Key': process.env.PRODIGI_API_KEY } }, rs => {
-          let d = ''; rs.on('data', c => d += c); rs.on('end', () => { try { resolve(JSON.parse(d)); } catch (e) { resolve({ erreur: rs.statusCode }); } });
+          let d = ''; rs.setEncoding('utf8'); rs.on('data', c => d += c); rs.on('end', () => { try { resolve(JSON.parse(d)); } catch (e) { resolve({ erreur: rs.statusCode }); } });
         });
         r.on('timeout', () => { r.destroy(); resolve({ erreur: 'timeout' }); }); r.on('error', e => resolve({ erreur: e.message })); r.end();
       });

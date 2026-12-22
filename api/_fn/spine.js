@@ -11,7 +11,7 @@ function prodigiSpine(pages, country) {
   return new Promise(resolve => {
     const req = https.request({ hostname: 'api.prodigi.com', path: '/v4.0/products/spine', method: 'POST', timeout: 12000,
       headers: { 'X-API-Key': process.env.PRODIGI_API_KEY, 'Content-Type': 'application/json', 'Content-Length': buf.length } }, r => {
-      let d = ''; r.on('data', c => d += c);
+      let d = ''; r.setEncoding('utf8'); r.on('data', c => d += c);
       r.on('end', () => { try { const j = JSON.parse(d); resolve(j && j.spineInfo && j.spineInfo.widthMm > 0 ? j.spineInfo.widthMm : null); } catch (e) { resolve(null); } });
     });
     req.on('timeout', () => { req.destroy(); resolve(null); });
