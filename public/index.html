@@ -7872,8 +7872,9 @@ const Q = [], Q2 = [], Q3 = [];
 let pumping = null, pumping2 = null, pumping3 = null;
 NA.photosEcran = async () => { while (pumping || pumping2 || Q.length || Q2.length) { await (pumping || pumping2 || sleep(50)); } };
 NA.photosReady = async () => { while (pumping || pumping2 || pumping3 || Q.length || Q2.length || Q3.length) { await (pumping || pumping2 || pumping3 || sleep(50)); } };
-// Une photo illisible n'entre jamais dans l'album : son emplacement partirait vide à l'impression
-NA.sansIllisibles = () => S.photos.filter(p => p.failed || !p.data).forEach(dropPhoto);
+// Une photo illisible n'entre jamais dans l'album : son emplacement partirait vide à l'impression. Album déjà composé : seulement parmi
+// les photos ajoutées (« debut »), car retirer une ancienne photo décalerait les suivantes (les pages les désignent par leur rang)
+NA.sansIllisibles = (debut = 0) => S.photos.slice(debut).filter(p => p.failed || !p.data).forEach(dropPhoto);
 function geom(p, d) {
   const img = d.img, w = d.w || img.naturalWidth || img.width, h = d.h || img.naturalHeight || img.height;
   const ratio = w / h, orient = ratio > 1.25 ? 'paysage' : ratio < 0.8 ? 'portrait' : 'carre';
@@ -10041,9 +10042,9 @@ async function recompose(n, synced) {
 
 /* ── Champ permanent pour ajouter des photos depuis l'éditeur ── */
 // Nouvelles photos : on attend leur version écran (sans elle, l'emplacement restait vide jusqu'au changement de page), sans les illisibles
-async function ecranPret() {
+async function ecranPret(debut) {
   showUploadLoader(0, 0, t('ph_prep'));
-  try { await NA.photosEcran(); NA.sansIllisibles(); } finally { hideUploadLoader(); }
+  try { await NA.photosEcran(); NA.sansIllisibles(debut); } finally { hideUploadLoader(); }
 }
 let addEl = null;
 function addInput() {
@@ -10054,16 +10055,16 @@ function addInput() {
   document.body.appendChild(addEl);
   addEl.addEventListener('change', async () => {
     const files = Array.from(addEl.files || []); if (!files.length) return;
-    const n = E.nPagesSel();
+    const n = E.nPagesSel(), avant = S.photos.length;
     syncStory();
     const keep = { story: S.story, info: NA.info };
     const cible = NA.replaceSlot; NA.replaceSlot = null;
     if (cible && NA.pages[cible.page] && NA.pages[cible.page].slots[cible.slot]) {
       // Remplacer une photo par une nouvelle : seule cette photo change, le reste de l'album ne bouge pas
-      const pages = NA.pages, avant = S.photos.length;
+      const pages = NA.pages;
       await window.addPhotos(files.slice(0, 1));
       S.story = keep.story; NA.info = keep.info; NA.pages = pages;
-      await ecranPret();
+      await ecranPret(avant);
       const sl = NA.pages[cible.page] && NA.pages[cible.page].slots[cible.slot];
       if (!sl) return;                                     // album recomposé entre-temps
       if (S.photos.length > avant) { sl.p = avant; sl.x = sl.y = null; sl.z = 1; }
@@ -10073,7 +10074,7 @@ function addInput() {
     }
     await window.addPhotos(files);                         // (addPhotos vide l'album : on le recompose aussitôt)
     S.story = keep.story; NA.info = keep.info;
-    await ecranPret();
+    await ecranPret(avant);
     await recompose(n, true);
   });
   return addEl;
