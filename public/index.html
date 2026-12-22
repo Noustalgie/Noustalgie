@@ -589,7 +589,7 @@ body .app-section #edTextFields label{ color:rgba(255,255,255,.42) !important; }
 .app-section .s-title{color:#111 !important;}
 .app-section .eyebrow{color:#999 !important;}
 .app-section .s-sub{color:#666 !important;}
-.app-section .notice{background:#f7f7f7 !important;color:#666 !important;border-color:#e2e2e2 !important;}
+.app-section .notice{background:#f7f7f7 !important;color:#666 !important;border-color:#e2e2e2 !important;font-family:var(--fb);font-style:normal;}
 .app-section .price-card{background:#fff !important;border:1px solid #ddd !important;color:#111 !important;}
 .app-section .price-card.active{border-color:#111 !important;background:#fafafa !important;}
 
@@ -1311,8 +1311,8 @@ html body button[onclick^="applyPromo"]:hover{background:#1c1a18!important;color
 :root{
   --v6-ink:#1c1a18; --v6-mut:#5f5a54; --v6-mut2:#77726b; --v6-line:#e4dfd7; --v6-line2:#d6d0c6;
   --v6-paper:#fbfaf7; --v6-soft:#f6f4f0;
-  --v6-ui:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --v6-disp:'Playfair Display',Georgia,serif;
+  --v6-ui:'Hanken Grotesk','Texte A','Texte B',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --v6-disp:'Playfair Display','Titre A','Titre B','Titre C',Georgia,serif;
   --v6-ease:cubic-bezier(.22,.8,.26,1);
   --v6-wrap:1120px;
 }
@@ -1772,6 +1772,16 @@ html body .nst-noel-hero:hover{background:var(--v6-ink);color:#fff;}
 @media (max-width:760px){html body .nst-noel-hero{margin:12px auto 0;font-size:13.5px;padding:10px 14px 10px 16px;text-align:left;}}
 /* Sur téléphone, le livre et le champ des prénoms doivent rester dans le premier écran : le message de saison y prend la place de la phrase d'introduction */
 @media (max-width:760px){html body .ed-hero:has(.nst-noel-hero) .ed-lead{display:none;}}
+/* Polices de secours mises aux dimensions des vraies : le texte ne saute plus quand Playfair Display et Hanken Grotesk arrivent
+   (Georgia : iPhone, Mac, Windows ; Noto Serif et Roboto : Android ; Liberation : Linux). Les mêmes que dans guides.css. */
+@font-face{font-family:'Titre A';src:local('Georgia');size-adjust:102.7%;ascent-override:105%;descent-override:24%;line-gap-override:0%;}
+@font-face{font-family:'Titre A';font-style:italic;src:local('Georgia Italic'),local('Georgia-Italic');size-adjust:94.1%;ascent-override:115%;descent-override:27%;line-gap-override:0%;}
+@font-face{font-family:'Titre B';src:local('Noto Serif'),local('NotoSerif');size-adjust:95%;ascent-override:114%;descent-override:26%;line-gap-override:0%;}
+@font-face{font-family:'Titre B';font-style:italic;src:local('Noto Serif Italic'),local('NotoSerif-Italic');size-adjust:90.8%;ascent-override:119%;descent-override:28%;line-gap-override:0%;}
+@font-face{font-family:'Titre C';src:local('Liberation Serif');size-adjust:112.8%;ascent-override:96%;descent-override:22%;line-gap-override:0%;}
+@font-face{font-family:'Titre C';font-style:italic;src:local('Liberation Serif Italic');size-adjust:104.3%;ascent-override:104%;descent-override:24%;line-gap-override:0%;}
+@font-face{font-family:'Texte A';src:local('Arial'),local('ArialMT'),local('Liberation Sans');size-adjust:100.2%;ascent-override:100%;descent-override:30%;line-gap-override:0%;}
+@font-face{font-family:'Texte B';src:local('Roboto'),local('Roboto-Regular');size-adjust:101.1%;ascent-override:99%;descent-override:30%;line-gap-override:0%;}
 </style>
 <script type="application/ld+json">
 {
@@ -2023,7 +2033,7 @@ html body .nst-noel-hero:hover{background:var(--v6-ink);color:#fff;}
     <p class="ed-hero-note" data-i18n="hero_note">Aperçu gratuit · Dès 39,99&nbsp;€ · Livraison offerte</p>
   </div>
   <div class="ed-hero-img"><div class="nst-demo" id="nstDemo" aria-label="Exemple d’album Noustalgie"></div>
-    <img src="/img/exemple/photo-portee.jpg" alt="Le marié portant la mariée dans un champ" width="900" height="900" fetchpriority="high" decoding="async" onerror="this.style.display='none'"/>
+    <img src="/img/exemple/photo-portee.webp" alt="Le marié portant la mariée dans un champ" width="800" height="800" fetchpriority="high" decoding="async" onerror="this.style.display='none'"/>
     <div class="ed-hero-cap"><div class="l" data-i18n="hero_cap_l">Exemple d'album</div><div class="q" data-i18n="hero_cap_q">"Notre plus belle page"</div></div>
   </div>
 </section>
@@ -10606,8 +10616,8 @@ NA.book3d = function ({ cover, photos, theme, spine, size, depth, fronts, format
   };
   return el;
 };
-const SAMPLE_PHOTO = [{ data: '/img/exemple/photo-portee.jpg', orient: 'portrait', focalY: 40 }, { data: '/img/exemple/photo-champ.jpg', orient: 'portrait', focalY: 30 },
-  { data: '/img/exemple/photo-montagne.jpg', orient: 'portrait', focalY: 55 }];
+const SAMPLE_PHOTO = [{ data: '/img/exemple/photo-portee.webp', orient: 'portrait', focalY: 40 }, { data: '/img/exemple/photo-champ.webp', orient: 'portrait', focalY: 30 },
+  { data: '/img/exemple/photo-montagne.webp', orient: 'portrait', focalY: 55 }];
 // Couverture « magazine » de l'album d'exemple (couple fictif) : libellés imprimés dans la langue choisie, photo i de SAMPLE_PHOTO
 function sampleCover(i, title, names) {
   const L = NA.magLabel, P = L('k3p') || {}, now = new Date(), k3 = [P.adresses, P.playlist].join(', ') + L('and') + P.voyages;
