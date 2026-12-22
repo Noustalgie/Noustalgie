@@ -2,6 +2,7 @@
 // avec PDFShift, Cloudinary, Vercel Blob, Stripe et Print API simulés (aucun appel réseau, aucune commande).
 // Lancé par outils/parcours-commande.py ; écrit son port sur la sortie standard.
 const http = require('http'), https = require('https'), path = require('path'), { EventEmitter } = require('events');
+const { Readable } = require('stream');
 const R = path.join(__dirname, '..') + '/';
 const { PDFDocument } = require('pdf-lib');
 Object.assign(process.env, { CLOUDINARY_CLOUD_NAME: 'daxkn7pyb', CLOUDINARY_API_KEY: 'k', CLOUDINARY_API_SECRET: 'secret-parcours', PDFSHIFT_API_KEY: 'p',
@@ -47,8 +48,11 @@ https.request = (opts, cb) => {
     }
     else if (opts.hostname === 'api.stripe.com') { dernierStripe = Object.fromEntries(new URLSearchParams(body)); out = { id: 'cs_test_parcours', url: 'https://checkout.stripe.com/c/pay/cs_test_parcours' }; }
     else if (/printapi/.test(opts.hostname)) out = opts.path === '/v2/oauth' ? { access_token: 't', expires_in: 14400 } : {};
-    const res = new EventEmitter(); res.statusCode = status; res.headers = {}; res.resume = () => {};
-    cb(res); res.emit('data', bin || Buffer.from(JSON.stringify(out))); res.emit('end');
+    // Vraie réponse en flux, par petits paquets comme sur le réseau : une lettre accentuée coupée entre deux paquets doit rester lisible
+    const buf = bin || Buffer.from(JSON.stringify(out)), taille = bin ? 65536 : 100, paquets = [];
+    for (let i = 0; i < buf.length; i += taille) paquets.push(buf.subarray(i, i + taille));
+    const res = Readable.from(paquets, { objectMode: false }); res.statusCode = status; res.headers = {};
+    cb(res);
   });
   return req;
 };

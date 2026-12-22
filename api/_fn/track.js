@@ -2,12 +2,12 @@
 const https = require('https');
 const { isAllowedOrigin, applyCors, rateLimit, parseBody } = require('../_lib/security');
 const PA = require('../_lib/printapi');
-const REF = /^NOUST-\d{6}-[A-Z0-9]{5}$/;
+const REF = /^NOUST-\d{6}-[A-Z0-9]{5}(-R\d?)?$/;   // -R : commande repassée (_fn/recommande.js), numéro écrit dans l'email d'expédition
 
 function prodigi(path) {
   return new Promise(resolve => {
     const req = https.request({ hostname: 'api.prodigi.com', path, method: 'GET', timeout: 15000, headers: { 'X-API-Key': process.env.PRODIGI_API_KEY } }, r => {
-      let d = ''; r.on('data', c => d += c);
+      let d = ''; r.setEncoding('utf8'); r.on('data', c => d += c);
       r.on('end', () => { try { resolve(JSON.parse(d)); } catch (e) { resolve(null); } });
     });
     req.on('timeout', () => { req.destroy(); resolve(null); });
@@ -22,8 +22,8 @@ module.exports = async (req, res) => {
   if (!isAllowedOrigin(req)) return res.status(403).json({ error: 'Origine non autorisée.' });
   if (!rateLimit(req, 'track', 15, 10 * 60 * 1000)) return res.status(429).json({ error: 'Trop de tentatives, réessayez plus tard.' });
   const { ref, email } = parseBody(req);
-  const R = String(ref || '').trim().toUpperCase(), E = String(email || '').trim().toLowerCase();
-  if (!REF.test(R) || !E.includes('@')) return res.status(400).json({ error: 'Vérifiez le numéro de commande et l’email.' });
+  const N = String(ref || '').trim().toUpperCase(), R = N.replace(/-R\d?$/, ''), E = String(email || '').trim().toLowerCase();
+  if (!REF.test(N) || !E.includes('@')) return res.status(400).json({ error: 'Vérifiez le numéro de commande et l’email.' });
   const introuvable = () => res.status(404).json({ error: 'Aucune commande ne correspond à ce numéro et cet email.' });
   // Prodigi d'abord : une recherche par référence n'y déclenche rien, alors qu'un numéro inconnu de Print API
   // lui fait envoyer un « Foutrapport » par email (commandes Suisse, Luxembourg, Monaco ou de secours)

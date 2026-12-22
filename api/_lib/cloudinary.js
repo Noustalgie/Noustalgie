@@ -22,7 +22,7 @@ function uploadRemote({ url, resourceType = 'raw', folder, publicId }) {
       hostname: 'api.cloudinary.com', path: `/v1_1/${cloud}/${resourceType}/upload`, method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'Content-Length': Buffer.byteLength(body) }, timeout: 40000,
     }, r => {
-      let d = ''; r.on('data', c => d += c);
+      let d = ''; r.setEncoding('utf8'); r.on('data', c => d += c);
       r.on('end', () => { try { const j = JSON.parse(d); resolve(j.secure_url ? j : (console.error('Cloudinary:', d.slice(0, 200)), null)); } catch (e) { resolve(null); } });
     });
     req.on('timeout', () => { req.destroy(); resolve(null); });

@@ -63,21 +63,26 @@ module.exports = async (req, res) => {
   const buf = Buffer.from(JSON.stringify(payload));
 
   return new Promise((resolve) => {
+    // Une seule réponse : destroy() déclenche aussi « error », qui répondait une seconde fois et faisait planter la fonction
+    let fini = false;
+    const repondre = (code, corps) => { if (fini) return; fini = true; res.status(code).json(corps); resolve(); };
+    const echec = (code, message) => repondre(code, { error: { message } });
     const request = https.request({
       hostname: 'api.openai.com', path: '/v1/chat/completions', method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + KEY, 'Content-Length': buf.length },
       timeout: 57000,
     }, (r) => {
       let data = '';
+      r.setEncoding('utf8');   // sinon une lettre accentuée coupée entre deux paquets réseau s'imprime « �� » dans l'album
       r.on('data', c => data += c);
       r.on('end', () => {
-        try { res.status(r.statusCode).json(JSON.parse(data)); }
-        catch (e) { res.status(502).json({ error: { message: 'Réponse IA illisible.' } }); }
-        resolve();
+        let j = null; try { j = JSON.parse(data); } catch (e) {}
+        if (j) repondre(r.statusCode, j); else echec(502, 'Réponse IA illisible.');
       });
+      r.on('error', () => echec(502, 'Service IA indisponible.'));   // réponse coupée en route
     });
-    request.on('timeout', () => { request.destroy(); res.status(504).json({ error: { message: 'Délai dépassé.' } }); resolve(); });
-    request.on('error', () => { res.status(502).json({ error: { message: 'Service IA indisponible.' } }); resolve(); });
+    request.on('timeout', () => { echec(504, 'Délai dépassé.'); request.destroy(); });
+    request.on('error', () => echec(502, 'Service IA indisponible.'));
     request.write(buf); request.end();
   });
 };

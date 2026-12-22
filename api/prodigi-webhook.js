@@ -17,7 +17,7 @@ async function sendEmail({ to, subject, html }) {
 }
 
 function readRawBody(req) {
-  return new Promise(resolve => { let d = ''; req.on('data', c => d += c); req.on('end', () => resolve(d)); req.on('error', () => resolve('')); });
+  return new Promise(resolve => { let d = ''; req.setEncoding('utf8'); req.on('data', c => d += c); req.on('end', () => resolve(d)); req.on('error', () => resolve('')); });
 }
 
 // Marque la commande chez Prodigi une fois l'email de suivi envoyé (évite les doublons, sans base de données)
@@ -36,7 +36,7 @@ function fetchOrder(id) {
   return new Promise(resolve => {
     if (!/^ord_[A-Za-z0-9]+$/.test(id || '') || !process.env.PRODIGI_API_KEY) return resolve(null);
     https.get({ hostname: 'api.prodigi.com', path: `/v4.0/orders/${id}`, headers: { 'X-API-Key': process.env.PRODIGI_API_KEY } }, r => {
-      let d = ''; r.on('data', c => d += c);
+      let d = ''; r.setEncoding('utf8'); r.on('data', c => d += c);
       r.on('end', () => { try { resolve(r.statusCode < 300 ? (JSON.parse(d).order || null) : null); } catch (e) { resolve(null); } });
     }).on('error', () => resolve(null));
   });

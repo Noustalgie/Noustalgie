@@ -48,7 +48,7 @@
   function bandeau() {
     var old = document.getElementById('nstConsent'); if (old) old.remove();
     var x = t(), d = document.createElement('div');
-    d.id = 'nstConsent'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-live', 'polite');
+    d.id = 'nstConsent'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', x[4]); d.setAttribute('aria-live', 'polite');
     d.innerHTML = '<p>' + x[0] + ' <a href="/confidentialite">' + x[1] + '</a></p><div><button type="button" data-c="non">' + x[2] + '</button><button type="button" data-c="oui">' + x[3] + '</button></div>';
     d.addEventListener('click', function (e) {
       var b = e.target.closest('[data-c]'); if (!b) return;
@@ -63,7 +63,7 @@
   css.textContent = '#nstConsent{position:fixed;left:16px;right:16px;bottom:16px;z-index:9600;max-width:520px;margin:0 auto;padding:16px 18px;background:#fff;border:1px solid #e4dfd7;border-radius:20px;box-shadow:0 12px 40px rgba(28,26,24,.18);font:400 13.5px/1.5 "Hanken Grotesk",system-ui,sans-serif;color:#1c1a18;}'
     + '#nstConsent p{margin:0 0 12px;}#nstConsent a{color:#1c1a18;}#nstConsent div{display:flex;gap:8px;}'
     + '#nstConsent button{flex:1;min-height:42px;border:1px solid #1c1a18;border-radius:999px;background:#1c1a18;color:#fff;font:500 14px "Hanken Grotesk",system-ui,sans-serif;cursor:pointer;}'
-    + '.nst-cookies{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer;}'
+    + '.nst-cookies{background:none;border:0;padding:4px 8px;font:inherit;color:inherit;text-decoration:underline;cursor:pointer;}'
     // téléphone : le bandeau cachait le bas du premier écran (livre et « Essayez avec vos deux prénoms »), plus compact, mêmes boutons
     + '@media (max-width:480px){#nstConsent{left:10px;right:10px;bottom:10px;padding:11px 13px;border-radius:16px;font-size:12.5px;line-height:1.4;}#nstConsent p{margin:0 0 9px;}#nstConsent button{min-height:38px;font-size:13.5px;}}';
   document.head.appendChild(css);
@@ -76,7 +76,7 @@
     if (f && !f.querySelector('.nst-cookies')) {
       var b = document.createElement('button'); b.type = 'button'; b.className = 'nst-cookies'; b.textContent = t()[4];
       b.addEventListener('click', bandeau);
-      var p = document.createElement('p'); p.style.cssText = 'margin:10px 0 0;font-size:12px;opacity:.75;text-align:center'; p.appendChild(b); f.appendChild(p);
+      var p = document.createElement('p'); p.style.cssText = 'margin:6px 0 0;font-size:12px;text-align:center'; p.appendChild(b); f.appendChild(p);
     }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarrer); else demarrer();

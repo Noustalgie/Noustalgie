@@ -35,20 +35,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500;600&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Libre+Baskerville:ital,wght@0,400;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Instrument+Serif:ital@0;1&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Pinyon+Script&family=Homemade+Apple&family=Whisper&family=Special+Elite&family=Caprasimo&family=Jost:wght@400;500;600&family=Yellowtail&display=swap" rel="stylesheet"/>
 <script>
-/* jsPDF et heic2any pèsent près de 2 Mo : ils ne sont plus chargés avec la page d'accueil, mais quand la zone de création approche
-   (ou au premier besoin : photo HEIC, téléchargement du PDF). nstLoadLib renvoie une promesse, appelable plusieurs fois. */
+/* jsPDF et heic2any pèsent près de 2 Mo : chargés au premier besoin seulement (photo HEIC que le navigateur ne lit pas, ancien
+   téléchargement du PDF). Jusqu'au 22 décembre 2026, tous les visiteurs les téléchargeaient en approchant du questionnaire.
+   nstLoadLib renvoie une promesse, appelable plusieurs fois. */
 (function () {
   var SRC = { jspdf: 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js', heic2any: 'https://cdnjs.cloudflare.com/ajax/libs/heic2any/0.0.4/heic2any.min.js' }, P = {};
   window.nstLoadLib = function (name) {
     if (!P[name]) P[name] = new Promise(function (ok) { var el = document.createElement('script'); el.src = SRC[name]; el.onload = function () { ok(true); }; el.onerror = function () { P[name] = null; ok(false); }; document.head.appendChild(el); });
     return P[name];
   };
-  function all() { window.nstLoadLib('jspdf'); window.nstLoadLib('heic2any'); }
-  window.addEventListener('DOMContentLoaded', function () {
-    var app = document.getElementById('app');
-    if (app && 'IntersectionObserver' in window) { var io = new IntersectionObserver(function (e) { if (e.some(function (x) { return x.isIntersecting; })) { io.disconnect(); all(); } }, { rootMargin: '1200px 0px' }); io.observe(app); }
-    else all();
-  });
 })();
 </script>
 <style>
@@ -594,7 +589,7 @@ body .app-section #edTextFields label{ color:rgba(255,255,255,.42) !important; }
 .app-section .s-title{color:#111 !important;}
 .app-section .eyebrow{color:#999 !important;}
 .app-section .s-sub{color:#666 !important;}
-.app-section .notice{background:#f7f7f7 !important;color:#666 !important;border-color:#e2e2e2 !important;}
+.app-section .notice{background:#f7f7f7 !important;color:#666 !important;border-color:#e2e2e2 !important;font-family:var(--fb);font-style:normal;}
 .app-section .price-card{background:#fff !important;border:1px solid #ddd !important;color:#111 !important;}
 .app-section .price-card.active{border-color:#111 !important;background:#fafafa !important;}
 
@@ -1316,8 +1311,8 @@ html body button[onclick^="applyPromo"]:hover{background:#1c1a18!important;color
 :root{
   --v6-ink:#1c1a18; --v6-mut:#5f5a54; --v6-mut2:#77726b; --v6-line:#e4dfd7; --v6-line2:#d6d0c6;
   --v6-paper:#fbfaf7; --v6-soft:#f6f4f0;
-  --v6-ui:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --v6-disp:'Playfair Display',Georgia,serif;
+  --v6-ui:'Hanken Grotesk','Texte A','Texte B',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --v6-disp:'Playfair Display','Titre A','Titre B','Titre C',Georgia,serif;
   --v6-ease:cubic-bezier(.22,.8,.26,1);
   --v6-wrap:1120px;
 }
@@ -1449,6 +1444,7 @@ html body .ed-faq-a-inner{font:400 16px/1.7 var(--v6-ui)!important;max-width:62c
 html body footer{border-top:1px solid var(--v6-line)!important;padding:72px 24px 32px;}
 html body .footer-inner{max-width:var(--v6-wrap);}
 html body .footer-tag{font:italic 400 15px/1.5 var(--v6-disp)!important;}
+html body .footer-tag,html body .footer-link,html body .footer-copy,html body .footer-made{color:#4a4540!important;}  /* textes gris posés sur la photo de fond */
 html body .footer-col-t{font:600 12px/1 var(--v6-ui);letter-spacing:.14em;}
 html body .footer-link{font:400 15px/1.5 var(--v6-ui)!important;font-style:normal!important;transition:color .25s var(--v6-ease);}
 html body .footer-copy,html body .footer-made{font:400 13px/1.5 var(--v6-ui)!important;font-style:normal!important;}
@@ -1777,6 +1773,16 @@ html body .nst-noel-hero:hover{background:var(--v6-ink);color:#fff;}
 @media (max-width:760px){html body .nst-noel-hero{margin:12px auto 0;font-size:13.5px;padding:10px 14px 10px 16px;text-align:left;}}
 /* Sur téléphone, le livre et le champ des prénoms doivent rester dans le premier écran : le message de saison y prend la place de la phrase d'introduction */
 @media (max-width:760px){html body .ed-hero:has(.nst-noel-hero) .ed-lead{display:none;}}
+/* Polices de secours mises aux dimensions des vraies : le texte ne saute plus quand Playfair Display et Hanken Grotesk arrivent
+   (Georgia : iPhone, Mac, Windows ; Noto Serif et Roboto : Android ; Liberation : Linux). Les mêmes que dans guides.css. Lettres seulement : les flèches gardent leur dessin. */
+@font-face{font-family:'Titre A';src:local('Georgia');size-adjust:102.7%;ascent-override:105%;descent-override:24%;line-gap-override:0%;unicode-range:U+20-24F,U+2010-203A,U+20AC;}
+@font-face{font-family:'Titre A';font-style:italic;src:local('Georgia Italic'),local('Georgia-Italic');size-adjust:94.1%;ascent-override:115%;descent-override:27%;line-gap-override:0%;unicode-range:U+20-24F,U+2010-203A,U+20AC;}
+@font-face{font-family:'Titre B';src:local('Noto Serif'),local('NotoSerif');size-adjust:95%;ascent-override:114%;descent-override:26%;line-gap-override:0%;unicode-range:U+20-24F,U+2010-203A,U+20AC;}
+@font-face{font-family:'Titre B';font-style:italic;src:local('Noto Serif Italic'),local('NotoSerif-Italic');size-adjust:90.8%;ascent-override:119%;descent-override:28%;line-gap-override:0%;unicode-range:U+20-24F,U+2010-203A,U+20AC;}
+@font-face{font-family:'Titre C';src:local('Liberation Serif');size-adjust:112.8%;ascent-override:96%;descent-override:22%;line-gap-override:0%;unicode-range:U+20-24F,U+2010-203A,U+20AC;}
+@font-face{font-family:'Titre C';font-style:italic;src:local('Liberation Serif Italic');size-adjust:104.3%;ascent-override:104%;descent-override:24%;line-gap-override:0%;unicode-range:U+20-24F,U+2010-203A,U+20AC;}
+@font-face{font-family:'Texte A';src:local('Arial'),local('ArialMT'),local('Liberation Sans');size-adjust:100.2%;ascent-override:100%;descent-override:30%;line-gap-override:0%;unicode-range:U+20-24F,U+2010-203A,U+20AC;}
+@font-face{font-family:'Texte B';src:local('Roboto'),local('Roboto-Regular');size-adjust:101.1%;ascent-override:99%;descent-override:30%;line-gap-override:0%;unicode-range:U+20-24F,U+2010-203A,U+20AC;}
 </style>
 <script type="application/ld+json">
 {
@@ -1965,7 +1971,7 @@ html body .nst-noel-hero:hover{background:var(--v6-ink);color:#fff;}
 }
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
-<script defer src="/consentement.js?v=4"></script>
+<script defer src="/consentement.js?v=5"></script>
 </head>
 <body>
 <a class="nst-skip" href="#main" data-i18n="skip_main">Aller au contenu</a>
@@ -2028,7 +2034,7 @@ html body .nst-noel-hero:hover{background:var(--v6-ink);color:#fff;}
     <p class="ed-hero-note" data-i18n="hero_note">Aperçu gratuit · Dès 39,99&nbsp;€ · Livraison offerte</p>
   </div>
   <div class="ed-hero-img"><div class="nst-demo" id="nstDemo" aria-label="Exemple d’album Noustalgie"></div>
-    <img src="/img/exemple/photo-portee.jpg" alt="Le marié portant la mariée dans un champ" width="900" height="900" fetchpriority="high" decoding="async" onerror="this.style.display='none'"/>
+    <img src="/img/exemple/photo-portee.webp" alt="Le marié portant la mariée dans un champ" width="800" height="800" fetchpriority="high" decoding="async" onerror="this.style.display='none'"/>
     <div class="ed-hero-cap"><div class="l" data-i18n="hero_cap_l">Exemple d'album</div><div class="q" data-i18n="hero_cap_q">"Notre plus belle page"</div></div>
   </div>
 </section>
@@ -7445,7 +7451,8 @@ function analyzeAll(onProgress) {
   let n = 0; const total = list.length;
   queue = queue.then(async () => {
     for (const p of list) {
-      await analyze(p); n++;
+      try { await analyze(p); } catch (e) { console.warn('[Noustalgie] analyse', e); }   // cadrage par défaut pour celle-ci
+      n++;
       if (onProgress) onProgress(n, total);
       await new Promise(r => setTimeout(r, 0));
     }
@@ -7460,7 +7467,7 @@ function analyzeAll(onProgress) {
 }
 
 window.NA = window.NA || {};
-Object.assign(window.NA, { analyzePhoto: analyze, analyzeAll, loadDetector, VIS_VERSION });
+Object.assign(window.NA, { analyzePhoto: analyze, analyzeAll, analyseFinie: () => queue, loadDetector, VIS_VERSION });
 })();
 
 </script>
@@ -7779,7 +7786,14 @@ async function heicEnJpeg(f, nom) {
     return new File([Array.isArray(r) ? r[0] : r], (nom || 'photo').replace(/\.(heic|heif)$/i, '') + '.jpg', { type: 'image/jpeg', lastModified: f.lastModified || Date.now() });
   } catch (e) { nlog('conversion HEIC : ' + ((e && (e.message || e.code)) || e) + ' · ' + nom); return null; }
 }
-async function decodeFile(file) {
+// Dimensions d'une photo sans la décoder, et largeur à demander pour que son plus grand côté fasse « max » (jamais agrandie)
+async function tailleDe(file) {
+  const url = URL.createObjectURL(file);
+  try { const i = await within(loadImage(url), 20000, 'dimensions'); return i.naturalWidth ? { w: i.naturalWidth, h: i.naturalHeight } : null; }
+  catch (e) { return null; } finally { URL.revokeObjectURL(url); }
+}
+const largeurPour = (w, h, max) => Math.round(w * Math.min(1, max / Math.max(w, h)));
+async function decodeFile(file, max = 2200) {                        // max : plus grand côté voulu pour une photo de plus de 6 Mo
   if (!file || file.size === 0) { nlog('illisible (fichier vide) : ' + (file && file.name)); return null; }
   const big = (file.size || 0) > 6 * 1048576;                          // photo de 24-48 Mpx : on évite le décodage pleine taille
   // 1) <img> : respecte toujours l'orientation EXIF (décodeur principal, sauf très grosses photos)
@@ -7791,8 +7805,9 @@ async function decodeFile(file) {
   }
   // 2) décodage directement en taille réduite (bien moins de mémoire)
   if (window.createImageBitmap) {
-    try { const bmp = await within(createImageBitmap(file, { resizeWidth: 2200, resizeQuality: 'high', imageOrientation: 'from-image' }), 25000, 'réduction');
-      if (bmp && bmp.width) return { img: bmp, done: () => { try { bmp.close(); } catch (e) {} } }; }
+    try { const t = big && await tailleDe(file), L = t ? largeurPour(t.w, t.h, max) : max;
+      const bmp = await within(createImageBitmap(file, { resizeWidth: L, resizeQuality: 'high', imageOrientation: 'from-image' }), 25000, 'réduction');
+      if (bmp && bmp.width) return { img: bmp, w: t && t.w, h: t && t.h, done: () => { try { bmp.close(); } catch (e) {} } }; }
     catch (e) { nlog('décodage 2 : ' + (e.message || e.name) + ' · ' + file.name); }
     try { const bmp = await within(createImageBitmap(file), 25000, 'bitmap'); if (bmp && bmp.width) return { img: bmp, done: () => { try { bmp.close(); } catch (e) {} } }; }
     catch (e) { nlog('décodage 3 : ' + (e.message || e.name) + ' · ' + file.name); }
@@ -7848,14 +7863,20 @@ function toast(msg, ms) {
   clearTimeout(el.__t); el.__t = setTimeout(() => el.classList.remove('on'), ms || 6000);
 }
 NA.toast = toast;
-// Préparation en deux passes :
+// Préparation en trois passes :
 //  1) VIGNETTES (rapide, prioritaire, 2 à la fois sur téléphone) : la grille se remplit en quelques secondes ;
-//  2) VERSIONS ÉCRAN + HAUTE DÉFINITION (en arrière-plan) : prêtes avant la génération et le paiement.
-const Q = [], Q2 = [];
-let pumping = null, pumping2 = null;
-NA.photosReady = async () => { while (pumping || pumping2 || Q.length || Q2.length) { await (pumping || pumping2 || sleep(50)); } };
-function geom(p, img) {
-  const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+//  2) VERSIONS ÉCRAN (1200 px) : la création et l'éditeur n'attendent qu'elles (NA.photosEcran) ;
+//  3) HAUTE DÉFINITION, pour l'impression : en arrière-plan, attendue avant l'envoi des photos (NA.photosReady). Faite en même temps
+//     que la version écran jusqu'au 22 décembre 2026, elle retardait la création de 40 s (30 photos, téléphone moyen).
+const Q = [], Q2 = [], Q3 = [];
+let pumping = null, pumping2 = null, pumping3 = null;
+NA.photosEcran = async () => { while (pumping || pumping2 || Q.length || Q2.length) { await (pumping || pumping2 || sleep(50)); } };
+NA.photosReady = async () => { while (pumping || pumping2 || pumping3 || Q.length || Q2.length || Q3.length) { await (pumping || pumping2 || pumping3 || sleep(50)); } };
+// Une photo illisible n'entre jamais dans l'album : son emplacement partirait vide à l'impression. Album déjà composé : seulement parmi
+// les photos ajoutées (« debut »), car retirer une ancienne photo décalerait les suivantes (les pages les désignent par leur rang)
+NA.sansIllisibles = (debut = 0) => S.photos.slice(debut).filter(p => p.failed || !p.data).forEach(dropPhoto);
+function geom(p, d) {
+  const img = d.img, w = d.w || img.naturalWidth || img.width, h = d.h || img.naturalHeight || img.height;
   const ratio = w / h, orient = ratio > 1.25 ? 'paysage' : ratio < 0.8 ? 'portrait' : 'carre';
   Object.assign(p, { w, h, ratio, orient, focalY: orient === 'portrait' ? 38 : orient === 'carre' ? 42 : 48 });
 }
@@ -7864,14 +7885,39 @@ async function prepThumb(p) {                                        // passe 1
   let d = await decodeFile(p.file);
   if (!d && p.file) { const j = await heicEnJpeg(p.file, p.name); if (j) { p.file = j; d = await decodeFile(j); } }   // HEIC dans Chrome, Edge, Firefox
   if (!d) return false;
-  try { geom(p, d.img); p.thumb = toJpeg(d.img, 360, 0.8); } finally { d.done(); }
+  try { geom(p, d); p.thumb = toJpeg(d.img, 360, 0.8); } finally { d.done(); }
+  delete p.ready;                                                    // copie faite (une promesse ne s'enregistre pas sur l'appareil : saveLocal échouait)
   return !!p.thumb;
 }
-async function prepFull(p) {                                         // passe 2
+async function prepEcran(p) {                                        // passe 2
   const d = await decodeFile(p.file); if (!d) return false;
-  try { p.data = toJpeg(d.img, 1200, 0.86); p.hd = await hdBlob(d.img); } finally { d.done(); }
-  if (p.hd) { delete p.file; delete p.ready; }                      // l'original n'est plus utile : mémoire libérée
+  try { p.data = toJpeg(d.img, 1200, 0.86); } finally { d.done(); }
   return !!p.data;
+}
+async function prepHd(p) {                                           // passe 3 ; en échec, l'original (p.file) reste pour l'envoi
+  p.hd = await hdFond(p);
+  if (!p.hd) { const d = await decodeFile(p.file, NA.HD_MAX); if (!d) return; try { p.hd = await hdBlob(d.img); } finally { d.done(); } }
+  if (p.hd) delete p.file;                                           // l'original n'est plus utile : mémoire libérée
+}
+// Chrome, Edge, Android : décodage, réduction et JPEG dans un « worker », sans figer la page (0,5 à 1 s par photo sur un téléphone moyen).
+// Ailleurs (Safari, Firefox) ou au premier échec : null, la page s'en charge elle-même.
+let HD_W = 'userAgentData' in navigator && window.Worker && window.OffscreenCanvas ? undefined : null;
+async function hdFond(p) {
+  if (HD_W === null || !p.w || !p.h) return null;
+  try {
+    HD_W = HD_W || new Worker(URL.createObjectURL(new Blob([`onmessage = async e => {
+      try {
+        const m = await createImageBitmap(e.data.f, { resizeWidth: e.data.w, resizeQuality: 'high', imageOrientation: 'from-image' });
+        const c = new OffscreenCanvas(m.width, m.height), x = c.getContext('2d');
+        x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(m, 0, 0); m.close();
+        postMessage(await c.convertToBlob({ type: 'image/jpeg', quality: 0.88 }));
+      } catch (x) { postMessage(null); }
+    }`], { type: 'text/javascript' })));
+    const b = await within(new Promise((ok, ko) => { HD_W.onmessage = m => ok(m.data); HD_W.onerror = () => ko(new Error('worker')); HD_W.postMessage({ f: p.file, w: largeurPour(p.w, p.h, NA.HD_MAX) }); }), 30000, 'haute définition');
+    if (b && b.size > 2048) return b;
+  } catch (e) { nlog(e.message); }
+  if (HD_W) HD_W.terminate();
+  return (HD_W = null);
 }
 function dropPhoto(p) {
   const i = S.photos.indexOf(p); if (i < 0) return;
@@ -7925,16 +7971,34 @@ function pump2() {                                                   // passe 2,
       const p = Q2.shift();
       if (S.photos.indexOf(p) < 0 || p.data) continue;
       let ok = false;
-      try { ok = await within(prepFull(p), 60000, 'haute définition'); } catch (e) { nlog(e.message + ' · ' + p.name); }
-      if (!ok) { p.failed = true; if (typeof renderPhotos === 'function') renderPhotos(); }
+      try { ok = await within(prepEcran(p), 60000, 'version écran'); } catch (e) { nlog(e.message + ' · ' + p.name); }
+      if (ok) Q3.push(p); else { p.failed = true; if (typeof renderPhotos === 'function') renderPhotos(); }
       await sleep(TOUCH ? 20 : 0);
     }
   })().finally(() => {
     pumping2 = null;
     if (Q.length) pump(); else if (Q2.length) pump2();
-    else if (NA.analyzeAll && !TOUCH) setTimeout(() => NA.analyzeAll(), 600);
+    else { if (NA.analyzeAll && !TOUCH) NA.analyzeAll(); pump3(); }
   });
   return pumping2;
+}
+function pump3() {                                                   // passe 3, une photo à la fois, cède la place aux deux autres
+  if (pumping3 || pumping2 || pumping) return pumping3;
+  pumping3 = (async () => {
+    while (Q3.length && !Q.length && !Q2.length) {
+      if (HD_W === null) await NA.analyseFinie();                    // faite par la page : l'analyse des visages passe devant, la création l'attend
+      const p = Q3.shift();
+      if (S.photos.indexOf(p) < 0 || p.hd || !p.file) continue;
+      try { await within(prepHd(p), 60000, 'haute définition'); } catch (e) { nlog(e.message + ' · ' + p.name); }
+      await sleep(TOUCH ? 20 : 0);
+    }
+  })().finally(() => {
+    pumping3 = null;
+    if (Q.length) return pump(); if (Q2.length) return pump2(); if (Q3.length) return pump3();
+    if (HD_W) { HD_W.terminate(); HD_W = undefined; }                 // mémoire rendue ; relancé aux prochaines photos
+    if (NA.pages.length) saveLocal();                                // album composé entre-temps : sa copie sur l'appareil reçoit la haute définition
+  });
+  return pumping3;
 }
 NA.retryPhoto = i => { const p = S.photos[i]; if (!p || !p.failed) return; p.failed = false; p.pending = !p.thumb; if (p.thumb) { Q2.push(p); renderPhotos(); pump2(); return; } Q.push(p); batch.total++; batch.items.push(p); renderPhotos(); pump(); };
 let lastSig = '', lastAt = 0;
@@ -8029,7 +8093,7 @@ async function callAI(body, tries = 2, label = 'IA') {
     } catch (e) {
       const s = ((Date.now() - t0) / 1000).toFixed(1);
       const net = e instanceof TypeError;                 // requête bloquée ou coupée avant toute réponse
-      if (net) aiRoute++;                                  // on bascule sur l'autre route
+      if (net && AI_ROUTES[aiRoute % AI_ROUTES.length] === route) aiRoute++;   // on bascule sur l'autre route (une fois, même si plusieurs appels sont coupés ensemble)
       const csp = window.__nstCsp.length ? ` · CSP: ${window.__nstCsp.slice(-1)[0]}` : '';
       last = new Error(`${label}, essai ${a + 1}/${tries}, ${e.name === 'AbortError' ? 'délai dépassé' : e.message} (${s} s) · ${route} · ${browserTag()}${csp}`);
       console.warn('[Noustalgie]', last.message);
@@ -8210,10 +8274,13 @@ function cleanMag(m) {
 }
 
 /* ── Vérification : chaque réponse du couple doit vraiment apparaître dans le livre ── */
-// Légendes par petits lots de 10 photos (requêtes légères, chacune facultative)
+// Légendes par petits lots de 10 photos (requêtes légères, chacune facultative), trois à la fois : l'une après l'autre, elles prenaient
+// 5 s par lot. Au bout de 45 s, l'histoire s'écrit avec les légendes arrivées.
 async function captionPhotos(info, onBatch) {
-  const ph = S.photos.slice(0, 60), out = [], scenes = [];
-  for (let start = 0; start < ph.length; start += 10) {
+  const ph = S.photos.slice(0, 60), out = [], scenes = [], lots = [];
+  for (let start = 0; start < ph.length; start += 10) lots.push(start);
+  let faites = 0, fini = false;
+  const lot = async start => {
     const batch = ph.slice(start, start + 10);
     try {
       const thumbs = await Promise.all(batch.map(thumb));
@@ -8223,12 +8290,15 @@ async function captionPhotos(info, onBatch) {
 - "scene": a neutral description of what is visible, 3 to 8 words (setting, activity, season or light), e.g. "dinner on a terrace at night".
 Return ONLY JSON: {"items": [{"caption": "...", "scene": "..."}, ...]} with exactly ${batch.length} items, in order.` }];
       thumbs.forEach((u, i) => { content.push({ type: 'text', text: `Photo ${i}` }); content.push({ type: 'image_url', image_url: { url: u } }); });
-      const j = await callAI({ max_tokens: 900, temperature: 0.8, response_format: { type: 'json_object' }, messages: [{ role: 'user', content }] }, 1, 'légendes');
+      const j = await callAI({ max_tokens: 900, temperature: 0.8, response_format: { type: 'json_object' }, messages: [{ role: 'user', content }] }, 2, 'légendes');
       const items = Array.isArray(j.items) ? j.items : (Array.isArray(j.captions) ? j.captions.map(c => ({ caption: c })) : []);
       items.forEach((it, i) => { out[start + i] = String((it && it.caption) || '').trim(); scenes[start + i] = String((it && it.scene) || '').trim(); });
     } catch (e) { /* lot sans légende : l'album reste complet */ }
-    if (onBatch) onBatch(Math.min(start + 10, ph.length), ph.length);
-  }
+    faites += batch.length;
+    if (onBatch && !fini) onBatch(faites, ph.length);
+  };
+  await Promise.race([Promise.all([0, 1, 2].map(async () => { while (lots.length) await lot(lots.shift()); })), sleep(45000)]);
+  fini = true;
   return { captions: out, scenes };
 }
 
@@ -8287,12 +8357,12 @@ window.runGeneration = async function () {
   if (bonnes < min) return tropPeu(bonnes);                             // trop peu même si toutes passent : le message tout de suite, sans attendre leur préparation
   if (btn) btn.disabled = true;
   goTab(2);
-  // Photos encore en préparation (passe 2 : 1200 px et haute définition) : jusqu'à 30 s pour 20 photos sur un téléphone moyen.
-  // Avant le 19 décembre 2026, cette attente se passait sur l'étape Photos, écran figé et bouton actif (« rien ne se passe »).
+  // Photos encore en préparation (version écran). Avant le 19 décembre 2026, cette attente se passait sur l'étape Photos,
+  // écran figé et bouton actif (« rien ne se passe »).
   let pct0 = 2;
   // erreur imprévue de la préparation : « Relancer » comme pour une composition en échec, sans retirer de photo ni laisser le bouton désactivé
   let panne = '';
-  const pretes = () => (NA.photosReady ? NA.photosReady() : Promise.resolve()).catch(e => { panne = (e && e.message) || String(e); nlog('préparation des photos : ' + panne); });
+  const pretes = () => NA.photosEcran().catch(e => { panne = (e && e.message) || String(e); nlog('préparation des photos : ' + panne); });
   if (S.photos.some(p => !p.data && !p.failed)) {
     if (window.nstEtape) window.nstEtape('2w-attente-preparation');
     const maj = () => { const n = S.photos.filter(p => p.data || p.failed).length; if (msg) msg.textContent = NA.t('ph_prep') + ' ' + n + '/' + S.photos.length; pct0 = Math.max(2, Math.round(8 * n / S.photos.length)); setProgress(pct0); };
@@ -8301,7 +8371,7 @@ window.runGeneration = async function () {
     if (NA.genAnim) NA.genAnim();                                      // le livre animé reprend avec toutes les photos prêtes
   } else await pretes();
   if (panne) { if (msg) msg.innerHTML = `${esc(NA.t('g_fail', panne))} <button class="btn btn-gold" style="margin-top:14px" onclick="runGeneration()">${NA.t('g_retry')}</button>`; if (btn) btn.disabled = false; return; }
-  S.photos.filter(p => p.failed || !p.data).forEach(dropPhoto);        // on ne compose qu'avec les photos prêtes
+  NA.sansIllisibles();                                                 // on ne compose qu'avec les photos prêtes
   if (S.photos.length < min) { if (btn) btn.disabled = false; goTab(1); return tropPeu(S.photos.length); }   // photos devenues illisibles pendant la préparation
   const logBox = $('logBox'); if (logBox) { logBox.innerHTML = ''; logBox.style.display = 'none'; }
   const steps = [NA.t('g_read', '', '').replace(/\s*\/?\s*$/, ''), NA.t('g_write')];
@@ -8314,8 +8384,11 @@ window.runGeneration = async function () {
   if (msg) msg.textContent = steps[0];
   try {
     const info = coupleInfo();
-    // 0) analyse des photos (visages, sujets) : indispensable au cadrage et au choix des mises en page
-    if (NA.analyzeAll) await NA.analyzeAll((d, n) => { if (msg) msg.textContent = NA.t('g_analyze', d, n); });
+    // 0) analyse des photos (visages, sujets) : indispensable au cadrage et au choix des mises en page. Elle tourne pendant que l'IA écrit
+    //    et n'est attendue qu'avant la mise en page (jusqu'au 22 décembre 2026, l'IA ne commençait qu'une fois l'analyse finie)
+    let vues = null, reste = false;
+    const direAnalyse = () => { if (reste && vues && msg) msg.textContent = NA.t('g_analyze', ...vues); };
+    const analyse = NA.analyzeAll((d, n) => { vues = [d, n]; direAnalyse(); });
     // 1) les photos d'abord : légendes + description de chaque scène (par petits lots, jamais bloquant)
     const cap = await captionPhotos(info, (d, n) => { if (msg) msg.textContent = NA.t('g_read', d, n); }).catch(() => ({ captions: [], scenes: [] }));
     const captions = cap.captions || [];
@@ -8339,6 +8412,8 @@ window.runGeneration = async function () {
     story.captions = captions;
     story.mag = sansCliches(cleanMag(await magP));
     Object.assign(info, await carteP);
+    reste = true; direAnalyse();
+    await analyse;
     S.story = story;
     NA.info = info;
     NA.pages = NA.plan(nPages, story, info);
@@ -8412,7 +8487,7 @@ function drawStage() {
   const v = visible();
   stage.className = 'nst-spread' + (v.length === 2 ? ' two' : '') + (NA.cur === 0 ? ' cover' : '');
   const sp = spineStyle();
-  const spinePrev = (v.length === 1 && v[0] === 0) ? `<div class="nst-spine-prev" id="nstSpinePrev" title="Tranche du livre" style="background:${sp.bg};color:${sp.fg}">${esc(spineText())}</div>` : '';
+  const spinePrev = (v.length === 1 && v[0] === 0) ? `<div class="nst-spine-prev" id="nstSpinePrev" title="${NA.t('spine_lbl')}" style="background:${sp.bg};color:${sp.fg}">${esc(spineText())}</div>` : '';
   stage.innerHTML = spinePrev + v.map(i => i == null ? `<div class="nst-page nst-blank" aria-hidden="true"></div>` : `<div class="nst-page" data-page="${i}"></div>`).join('');
   stage.querySelectorAll('.nst-page[data-page]').forEach(h => mountPage(h, +h.dataset.page, true));
   highlightSel();
@@ -8495,7 +8570,7 @@ function drawTools() {
     return;
   }
   const pg = NA.pages[sel.page], L = NA.LAYOUTS[pg.layout];
-  let html = `<div class="nst-grip" aria-hidden="true"></div><div class="nst-tools-hd"><b>${pageName(sel.page)}</b><span>${esc(L && L.spread ? NA.t('ly_spread') : L && !L.text ? NA.t('ly_' + pg.layout) : '')}</span><button class="nst-x" data-act="close" aria-label="Fermer">×</button></div>`;
+  let html = `<div class="nst-grip" aria-hidden="true"></div><div class="nst-tools-hd"><b>${pageName(sel.page)}</b><span>${esc(L && L.spread ? NA.t('ly_spread') : L && !L.text ? NA.t('ly_' + pg.layout) : '')}</span><button class="nst-x" data-act="close" aria-label="${NA.t('close')}">×</button></div>`;
 
   if (sel.slot != null) {
     const s = pg.slots[sel.slot];
@@ -8506,7 +8581,7 @@ function drawTools() {
       <div class="nst-sec"><label>${NA.t('render')}</label><div class="nst-chips">${[['none', NA.t('f_none')], ['bw', NA.t('f_bw')], ['warm', NA.t('f_warm')], ['soft', NA.t('f_soft')]].map(([k, n]) => `<button class="nst-chip${(s.f || 'none') === k ? ' on' : ''}" data-filter="${k}">${n}</button>`).join('')}</div></div>
       <div class="nst-sec nst-row"><button class="nst-link" data-act="recenter">${NA.t('recenter')}</button><button class="nst-link nst-danger" data-act="remove-photo">${NA.t('remove_photo')}</button></div>`;
     html += `<div class="nst-sec"><label>${NA.t('change_photo')}</label><div class="nst-pick">${S.photos.map((p, i) =>
-      `<button class="nst-ph${s.p === i ? ' on' : ''}${used.has(i) && s.p !== i ? ' used' : ''}" data-photo="${i}" aria-label="${NA.t('photo_n', i + 1)}${s.p === i ? ' ' + NA.t('current') : ''}" title="${used.has(i) && s.p !== i ? NA.t('used', used.get(i)[0] + 1) : ''}"><img src="${p.data}" alt="" loading="lazy"/></button>`).join('')}</div>
+      `<button class="nst-ph${s.p === i ? ' on' : ''}${used.has(i) && s.p !== i ? ' used' : ''}" data-photo="${i}" aria-label="${NA.t('photo_n', i + 1)}${s.p === i ? ' ' + NA.t('current') : ''}" title="${used.has(i) && s.p !== i ? NA.t('used', used.get(i)[0] + 1) : ''}"><img src="${p.thumb || p.data}" alt="" loading="lazy"/></button>`).join('')}</div>
       <button class="nst-btn" data-act="replace-new" type="button">+ ${NA.t('ph_import')}</button>
       <p class="nst-note">${isWide() ? NA.t('swap_wide') : NA.t('swap_mobile')}</p></div>`;
 
@@ -8903,7 +8978,7 @@ async function photoAEnvoyer(p) {
   if (p.hd) { NA.envoi.illisibles++; nlog('haute définition illisible : ' + (p.name || '')); }
   if (p.full) return { b: dataUrlToBlob(p.full) };                   // anciens albums enregistrés
   if (p.file) {
-    const d = await decodeFile(p.file);                               // l'original, s'il est encore lisible
+    const d = await decodeFile(p.file, NA.HD_MAX);                    // l'original, s'il est encore lisible
     if (d) {
       const c = document.createElement('canvas'), img = d.img, max = NA.HD_MAX;
       const r = Math.min(max / (img.naturalWidth || img.width), max / (img.naturalHeight || img.height), 1);
@@ -8946,6 +9021,7 @@ async function uploadPhotos(onProgress, all) {
   const sig = await fetch('/api/sign-upload', { method: 'POST' }).then(r => r.json());
   if (!sig || !sig.signature) throw new Error('signature');
   let done = 0; onProgress(0, todo.length);
+  await NA.photosReady();                                            // haute définition encore en préparation (« Finir plus tard » juste après la création)
   const work = todo.slice();
   async function worker() {
     while (work.length) {
@@ -9381,7 +9457,7 @@ window.processPayment = async function () {
     say(NA.t('p_redirect'));
     const info = NA.info || coupleInfo();
     const r = await fetch('/api/create-checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name, firstName, lastName, phone: format === 'print' ? phone : '', email, address, addr: { line1, line2, postal, city, country: countryCode }, pages: nPagesSel(), book: NA.format || 'carre', names: info.names, style: NA.THEMES[NA.theme].name, format, pdfUrl, pdfProof: pdf.proof, spine: pdf.spine, options: extras, files: pdf.files || {}, album: { id: NA.albumId || '', reminder: NA.reminder || null }, promoCode: (promo() && promo().code) || '', basse: S.photos.filter(p => p && p.basse).length }) });
+      body: JSON.stringify({ lang: lang(), name, firstName, lastName, phone: format === 'print' ? phone : '', email, address, addr: { line1, line2, postal, city, country: countryCode }, pages: nPagesSel(), book: NA.format || 'carre', names: info.names, style: NA.THEMES[NA.theme].name, format, pdfUrl, pdfProof: pdf.proof, spine: pdf.spine, options: extras, files: pdf.files || {}, album: { id: NA.albumId || '', reminder: NA.reminder || null }, promoCode: (promo() && promo().code) || '', basse: S.photos.filter(p => p && p.basse).length }) });
     const d = await r.json();
     if (d.url) {
       // Retour depuis Stripe (bouton Précédent, ou « Retour à l'aperçu » de la page d'annulation) : on rouvrira la commande telle quelle
@@ -9433,7 +9509,7 @@ window.processPayment = async function () {
   };
   const lang = () => (typeof currentLang !== 'undefined' && TXT[currentLang]) ? currentLang : 'fr';
   // Album d'exemple « Léa & Hugo » (couple fictif, photos Unsplash) : vraies doubles pages du magazine, les mêmes que /exemple-album
-  const PG = n => `/img/exemple/album/page-${String(n).padStart(2, '0')}.jpg`, MINI = n => `/img/exemple/album/mini/page-${String(n).padStart(2, '0')}.jpg`;
+  const PG = n => `/img/exemple/album/page-${String(n).padStart(2, '0')}.webp`, MINI = n => `/img/exemple/album/mini/page-${String(n).padStart(2, '0')}.webp`;
   const SPREADS = [[3, 4], [5, 6], [9, 10], [13, 14], [17, 18], [21, 22]];
 
   // 1) Galerie de vraies doubles pages (remplace les photos de stock) : un sommaire de magazine, chaque rubrique montre sa double page
@@ -9965,6 +10041,11 @@ async function recompose(n, synced) {
 }
 
 /* ── Champ permanent pour ajouter des photos depuis l'éditeur ── */
+// Nouvelles photos : on attend leur version écran (sans elle, l'emplacement restait vide jusqu'au changement de page), sans les illisibles
+async function ecranPret(debut) {
+  showUploadLoader(0, 0, t('ph_prep'));
+  try { await NA.photosEcran(); NA.sansIllisibles(debut); } finally { hideUploadLoader(); }
+}
 let addEl = null;
 function addInput() {
   if (addEl) return addEl;
@@ -9974,21 +10055,26 @@ function addInput() {
   document.body.appendChild(addEl);
   addEl.addEventListener('change', async () => {
     const files = Array.from(addEl.files || []); if (!files.length) return;
-    const n = E.nPagesSel();
+    const n = E.nPagesSel(), avant = S.photos.length;
     syncStory();
     const keep = { story: S.story, info: NA.info };
     const cible = NA.replaceSlot; NA.replaceSlot = null;
     if (cible && NA.pages[cible.page] && NA.pages[cible.page].slots[cible.slot]) {
       // Remplacer une photo par une nouvelle : seule cette photo change, le reste de l'album ne bouge pas
-      const pages = NA.pages, avant = S.photos.length;
+      const pages = NA.pages;
       await window.addPhotos(files.slice(0, 1));
       S.story = keep.story; NA.info = keep.info; NA.pages = pages;
-      if (S.photos.length > avant) { const sl = NA.pages[cible.page].slots[cible.slot]; sl.p = avant; sl.x = sl.y = null; sl.z = 1; }
+      await ecranPret(avant);
+      const sl = NA.pages[cible.page] && NA.pages[cible.page].slots[cible.slot];
+      if (!sl) return;                                     // album recomposé entre-temps
+      if (S.photos.length > avant) { sl.p = avant; sl.x = sl.y = null; sl.z = 1; }
       E.drawAll(); E.saveLocal();
+      NA.analyzeAll().then(() => { if (NA.pages.length) { E.drawStage(); E.drawStrip(); } });   // recadrée sur les visages une fois trouvés
       return;
     }
     await window.addPhotos(files);                         // (addPhotos vide l'album : on le recompose aussitôt)
     S.story = keep.story; NA.info = keep.info;
+    await ecranPret(avant);
     await recompose(n, true);
   });
   return addEl;
@@ -10532,8 +10618,8 @@ NA.book3d = function ({ cover, photos, theme, spine, size, depth, fronts, format
   };
   return el;
 };
-const SAMPLE_PHOTO = [{ data: '/img/exemple/photo-portee.jpg', orient: 'portrait', focalY: 40 }, { data: '/img/exemple/photo-champ.jpg', orient: 'portrait', focalY: 30 },
-  { data: '/img/exemple/photo-montagne.jpg', orient: 'portrait', focalY: 55 }];
+const SAMPLE_PHOTO = [{ data: '/img/exemple/photo-portee.webp', orient: 'portrait', focalY: 40 }, { data: '/img/exemple/photo-champ.webp', orient: 'portrait', focalY: 30 },
+  { data: '/img/exemple/photo-montagne.webp', orient: 'portrait', focalY: 55 }];
 // Couverture « magazine » de l'album d'exemple (couple fictif) : libellés imprimés dans la langue choisie, photo i de SAMPLE_PHOTO
 function sampleCover(i, title, names) {
   const L = NA.magLabel, P = L('k3p') || {}, now = new Date(), k3 = [P.adresses, P.playlist].join(', ') + L('and') + P.voyages;
@@ -10551,12 +10637,12 @@ function sampleCover(i, title, names) {
   const cap = document.createElement('div'); cap.className = 'nst-demo-cap';
   cap.innerHTML = `<span id="nstDemoName"></span><div class="nst-demo-dots">${SAMPLE_PHOTO.map((x, i) => `<button type="button"${i ? '' : ' class="on"'}></button>`).join('')}</div>`;
   host.appendChild(cap);
-  let book = null, cur = 0, timer, nm = '';                 // nm : prénoms tapés sous le livre (vide : Léa & Hugo)
+  let book = null, cur = 0, timer, nm = '', tout = false;   // nm : prénoms tapés sous le livre (vide : Léa & Hugo) ; tout : les couvertures 2 et 3 (3 polices, 2 photos) attendent la page chargée
   const THEME = i => (i === 1 ? 'seventies' : 'magazine'), label = i => t((nm ? 'cover_you' : 'cover_ex') + (i === 1 ? '70' : ''));   // la 2e couverture montre le style Années 70
-  const show = i => { cur = (i + SAMPLE_PHOTO.length) % SAMPLE_PHOTO.length; book.showTheme(cur); cap.querySelectorAll('button').forEach((b, k) => b.classList.toggle('on', k === cur)); const n = $('nstDemoName'); if (n) n.textContent = label(cur); };
+  const show = i => { if (i && !tout) { tout = true; cur = i; return build(); } cur = (i + SAMPLE_PHOTO.length) % SAMPLE_PHOTO.length; book.showTheme(cur); cap.querySelectorAll('button').forEach((b, k) => b.classList.toggle('on', k === cur)); const n = $('nstDemoName'); if (n) n.textContent = label(cur); };
   const auto = () => { clearInterval(timer); if (!RM) timer = setInterval(() => show(cur + 1), 4000); };
   const build = () => {                                     // reconstruit aussi au changement de langue (libellés de la couverture)
-    const b = NA.book3d({ photos: SAMPLE_PHOTO, theme: 'magazine', spine: `${nm || 'Léa & Hugo'} · ${new Date().getFullYear()}`, size, depth: Math.round(size * 0.055), fronts: SAMPLE_PHOTO.map((x, i) => ({ cover: sampleCover(i, null, nm), theme: THEME(i) })) });
+    const b = NA.book3d({ photos: SAMPLE_PHOTO, theme: 'magazine', spine: `${nm || 'Léa & Hugo'} · ${new Date().getFullYear()}`, size, depth: Math.round(size * 0.055), fronts: SAMPLE_PHOTO.slice(0, tout ? 3 : 1).map((x, i) => ({ cover: sampleCover(i, null, nm), theme: THEME(i) })) });
     b.classList.add('b3d-hero');
     b.addEventListener('click', () => { show(cur + 1); auto(); });
     if (book) book.replaceWith(b); else host.insertBefore(b, cap);
@@ -10595,7 +10681,8 @@ function sampleCover(i, title, names) {
   // retour sur le site : les prénoms repris du questionnaire (7 jours) reviennent sur la couverture
   window.addEventListener('load', () => setTimeout(() => {
     const p = [$('name1'), $('name2')].map(f => ((f && f.value) || '').trim()).filter(Boolean);
-    if (p.length && !inp.value) { inp.value = p.join(' & '); nm = inp.value; build(); name(); }
+    if (p.length && !inp.value) { inp.value = p.join(' & '); nm = inp.value; }
+    tout = true; build(); name();
   }, 600));
   words(); name(); auto();
   NA.heroName = () => { build(); name(); words(); };
@@ -10623,7 +10710,8 @@ prixLivres();
     host.innerHTML = '';
     host.appendChild(NA.book3d({ cover: sampleCover(1), photos: SAMPLE_PHOTO, theme: 'seventies', spine: 'Léa & Hugo', size, depth: Math.round(size * 0.05) }));
   };
-  build();
+  host.style.minHeight = Math.max(host.clientHeight, Math.round(Math.min(330, Math.max(220, (host.clientWidth || 400) * 0.72)))) + 'px';   // sa place est gardée : ses polices et sa photo (95 Ko) attendent la page chargée
+  if (document.readyState === 'complete') build(); else window.addEventListener('load', build);
   const prev = NA.heroName; NA.heroName = () => { if (prev) prev(); build(); };   // libellés imprimés dans la langue choisie
 })();
 // « Créer mon album années 70 » : choisit le style (aperçu en direct et album déjà composé compris), puis ouvre la création

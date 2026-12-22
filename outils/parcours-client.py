@@ -254,6 +254,8 @@ async def jouer(nav, port, api, c, captures):
             total = sum(int(v) for k, v in s.items() if k.endswith('[unit_amount]')) / 100
             if prix is not None and abs(total - prix) > 0.01:
                 pb.append(f'prix affiché {prix} € mais Stripe demande {total} €')
+            if s.get('locale') != c['langue']:
+                pb.append(f"page de paiement en « {s.get('locale')} » au lieu de « {c['langue']} »")
             if m.get('pages') != str(c['pages']):
                 pb.append(f"Stripe facture {m.get('pages')} pages au lieu de {c['pages']}")
             if d.get('basse_def'):

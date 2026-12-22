@@ -42,11 +42,11 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replac
 
 /* Adapte le HTML de la fenêtre à une page autonome */
 function adapter(html, avecSommaire) {
-  let h = html.trim()
+  let tableau = 0, h = html.trim()
     .replace(/<p class="lg-eyebrow">[\s\S]*?<\/p>\s*/g, '')                       // pas d'étiquette au-dessus du titre
     .replace(/<a href="#" data-lg="(mentions|cgv|confidentialite)">/g, (m, k) => `<a href="/${PAGES[k].slug}">`)
     .replace(/<a href="#" data-lg="contact">/g, '<a href="mailto:contact@noustalgie.fr">')
-    .replace(/<div class="lg-table">/g, '<div class="lg-table" tabindex="0" role="region" aria-label="Tableau, défilement horizontal">');   // atteignable au clavier sur mobile
+    .replace(/<div class="lg-table">/g, () => `<div class="lg-table" tabindex="0" role="region" aria-label="Tableau ${++tableau}, défilement horizontal">`);   // atteignable au clavier sur mobile
   if (avecSommaire) {
     const titres = [...h.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)];
     if (titres.length) {

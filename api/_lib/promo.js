@@ -60,7 +60,7 @@ function loadPromos() {
 function stripeGet(path) {
   return new Promise((resolve) => {
     https.get({ hostname: 'api.stripe.com', path, headers: { Authorization: 'Bearer ' + process.env.STRIPE_SECRET_KEY } }, r => {
-      let d = ''; r.on('data', c => d += c);
+      let d = ''; r.setEncoding('utf8'); r.on('data', c => d += c);
       r.on('end', () => { try { resolve(JSON.parse(d)); } catch (e) { resolve(null); } });
     }).on('error', () => resolve(null));
   });

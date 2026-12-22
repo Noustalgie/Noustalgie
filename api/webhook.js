@@ -23,7 +23,7 @@ async function sendEmail({ to, subject, html }, cle) {
 // Appel à l'API Resend (liste et annulation des emails programmés), réponse JSON ou null
 const resend = (method, path) => new Promise(resolve => {
   const q = https.request({ hostname: 'api.resend.com', path, method, timeout: 8000, headers: { Authorization: 'Bearer ' + process.env.RESEND_API_KEY } }, r => {
-    let d = ''; r.on('data', c => d += c); r.on('end', () => { try { resolve(JSON.parse(d)); } catch (e) { resolve(null); } });
+    let d = ''; r.setEncoding('utf8'); r.on('data', c => d += c); r.on('end', () => { try { resolve(JSON.parse(d)); } catch (e) { resolve(null); } });
   });
   q.on('error', () => resolve(null)); q.on('timeout', () => { q.destroy(); resolve(null); }); q.end();
 });
@@ -49,7 +49,7 @@ function prodigiCall(method, path, payload) {
     const buf = payload ? Buffer.from(JSON.stringify(payload)) : null;
     const req = https.request({ hostname: 'api.prodigi.com', path, method, timeout: 20000,
       headers: Object.assign({ 'X-API-Key': process.env.PRODIGI_API_KEY }, buf ? { 'Content-Type': 'application/json', 'Content-Length': buf.length } : {}) }, r => {
-      let d = ''; r.on('data', c => d += c);
+      let d = ''; r.setEncoding('utf8'); r.on('data', c => d += c);
       r.on('end', () => { let j = null; try { j = JSON.parse(d); } catch (e) {} resolve({ status: r.statusCode, body: j, raw: d }); });
     });
     req.on('timeout', () => { req.destroy(); resolve({ status: 0, body: null, raw: 'timeout' }); });
@@ -183,6 +183,7 @@ function verifyStripeSignature(rawBody, sigHeader, secret) {
 function readRawBody(req) {
   return new Promise(resolve => {
     let data = '';
+    req.setEncoding('utf8');   // une lettre accentuée coupée entre deux paquets réseau faussait la signature : commande payée refusée
     req.on('data', c => data += c);
     req.on('end', () => resolve(data));
     req.on('error', () => resolve(''));
@@ -350,7 +351,7 @@ module.exports = async (req, res) => {
         to: email,
         subject: 'Votre album Noustalgie est prêt ♥',
         html: mail(`Bonjour ${h(first)},`, `<p>Votre album <b>${h(names)}</b> est prêt.</p>${btn(pdfUrl, 'Télécharger mon album (PDF)')}<p style="color:#8b857d;font-size:12px;">Lien valable 14 jours : pensez à l’enregistrer. N° de commande : ${orderNumber}</p>`),
-      });
+      }, `client-${session.id}`);   // clé : un paiement annoncé deux fois par Stripe n'écrit qu'une fois au client
     }
 
     // Print API dès que ses clés sont en place et que la page a fourni ses fichiers ; sinon Prodigi, comme avant.
@@ -389,7 +390,7 @@ module.exports = async (req, res) => {
           ${prodigiOrderId ? `<p style="color:green"><b>✅ ${printer} : ${h(prodigiOrderId)}</b> — ${printer === 'Print API' ? `tranche imprimée${PA.host() === 'test.printapi.nl' ? ' (environnement de TEST : rien ne sera imprimé)' : ''}` : prodigi.spine ? `tranche imprimée (${h(m.spine_mm)} mm)` : 'tranche unie'}</p>` : warn}
           ${prodigi.note ? `<p style="color:#9a6b12"><small>${h(prodigi.note)}</small></p>` : ''}
           <p><a href="https://dashboard.stripe.com/payments">Voir Stripe</a></p>`,
-      });
+      }, `notif-${session.id}-${prodigiOrderId || 'a-traiter'}`);   // une commande passée au second essai est annoncée quand même
     }
 
     if (format === 'print' && email) {
@@ -400,7 +401,7 @@ module.exports = async (req, res) => {
           <p>N° de commande : <b style="color:#1c1a18;">${orderNumber}</b><br>Format : ${m.book === 'a4' ? '21×29,7 cm (A4)' : '21×21 cm'}, couverture rigide, ${h(pages)} pages${optList.length ? `<br>Avec : ${h(optList.join(', '))}` : ''}<br>Livraison estimée : ${printer === 'Prodigi' ? '10 à 12 jours' : '6 à 8 jours ouvrés'} environ</p>
           <p>En attendant le livre, voici déjà votre album en PDF, à garder ou à offrir dès maintenant :</p>${btn(pdfUrl, 'Télécharger mon album (PDF)')}<p style="color:#8b857d;font-size:12px;">Lien valable 14 jours : pensez à enregistrer le fichier.</p>
           <p>Vous recevrez le numéro de suivi par email dès l’expédition.</p>${btn('https://noustalgie.fr/#suivi', 'Suivre ma commande')}`),
-      });
+      }, `client-${session.id}`);
     }
   } catch (e) {
     console.error('Erreur traitement webhook:', e.message);

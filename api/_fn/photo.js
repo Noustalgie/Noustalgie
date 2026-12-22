@@ -26,7 +26,7 @@ module.exports = async (req, res) => {
   const j = await new Promise(resolve => {
     const q = https.request({ hostname: 'api.cloudinary.com', path: `/v1_1/${cloud}/image/upload`, method: 'POST', timeout: 25000,
       headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'Content-Length': Buffer.byteLength(body) } }, r => {
-      let d = ''; r.on('data', c => d += c);
+      let d = ''; r.setEncoding('utf8'); r.on('data', c => d += c);
       r.on('end', () => { try { resolve(JSON.parse(d)); } catch (e) { resolve({ error: { message: 'réponse Cloudinary illisible' } }); } });
     });
     q.on('timeout', () => { q.destroy(); resolve({ error: { message: 'délai dépassé' } }); });

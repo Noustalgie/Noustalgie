@@ -21,7 +21,7 @@ function stripePost(endpoint, params) {
         'Content-Length': buf.length,
       },
     }, r => {
-      let d = ''; r.on('data', c => d += c);
+      let d = ''; r.setEncoding('utf8'); r.on('data', c => d += c);
       r.on('end', () => { try { resolve(JSON.parse(d)); } catch (e) { resolve(d); } });
     });
     req.on('error', reject); req.write(buf); req.end();
@@ -60,7 +60,7 @@ module.exports = async (req, res) => {
   if (!rateLimit(req, 'checkout', 20, 10 * 60 * 1000)) return res.status(429).json({ error: 'Trop de tentatives, réessayez dans quelques minutes.' });
   if (!process.env.STRIPE_SECRET_KEY) return res.status(500).json({ error: 'Configuration de paiement incomplète.' });
 
-  const { name, firstName, lastName, phone, email, address, addr, pages, book: livre, names, style, pdfUrl, pdfProof, format, promoCode, spine, album, options, files, basse } = parseBody(req);
+  const { name, firstName, lastName, phone, email, address, addr, pages, book: livre, names, style, pdfUrl, pdfProof, format, promoCode, spine, album, options, files, basse, lang } = parseBody(req);
   const a4 = livre === 'a4';   // livre A4 portrait : fichiers A4 prouvés, prix du livre + PRIX_A4
   const rem = album && album.reminder && album.reminder.id && checkProof(String(album.reminder.id), 'reminder', album.reminder.sig) ? String(album.reminder.id) : '';
 
@@ -154,7 +154,7 @@ module.exports = async (req, res) => {
     'line_items[0][price_data][unit_amount]': cents,
     'line_items[0][quantity]': '1',
     mode: 'payment',
-    locale: 'fr',
+    locale: ['fr', 'en', 'de', 'es', 'pt'].includes(lang) ? lang : 'fr',   // langue du site ; la relance d'un paiement abandonné la reprend (webhook.js)
     customer_email: email,
     success_url: `${SITE_URL}/success?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${SITE_URL}/cancel`,
