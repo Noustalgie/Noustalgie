@@ -1,15 +1,15 @@
 /* Pages guides de noustalgie.fr : même direction artistique que l'accueil (bloc v6 de index.html).
    Encre #1c1a18, gris chauds, Playfair Display pour les titres, Hanken Grotesk pour le texte, boutons pilule. */
 /* Polices de secours mises aux dimensions des vraies : le texte ne saute plus quand Playfair Display et Hanken Grotesk arrivent
-   (Georgia : iPhone, Mac, Windows ; Noto Serif et Roboto : Android ; Liberation : Linux). Largeurs mesurées sur les titres et textes des guides. */
-@font-face{font-family:'Titre A';src:local('Georgia');size-adjust:102.7%;ascent-override:105%;descent-override:24%;line-gap-override:0%;}
-@font-face{font-family:'Titre A';font-style:italic;src:local('Georgia Italic'),local('Georgia-Italic');size-adjust:94.1%;ascent-override:115%;descent-override:27%;line-gap-override:0%;}
-@font-face{font-family:'Titre B';src:local('Noto Serif'),local('NotoSerif');size-adjust:95%;ascent-override:114%;descent-override:26%;line-gap-override:0%;}
-@font-face{font-family:'Titre B';font-style:italic;src:local('Noto Serif Italic'),local('NotoSerif-Italic');size-adjust:90.8%;ascent-override:119%;descent-override:28%;line-gap-override:0%;}
-@font-face{font-family:'Titre C';src:local('Liberation Serif');size-adjust:112.8%;ascent-override:96%;descent-override:22%;line-gap-override:0%;}
-@font-face{font-family:'Titre C';font-style:italic;src:local('Liberation Serif Italic');size-adjust:104.3%;ascent-override:104%;descent-override:24%;line-gap-override:0%;}
-@font-face{font-family:'Texte A';src:local('Arial'),local('ArialMT'),local('Liberation Sans');size-adjust:100.2%;ascent-override:100%;descent-override:30%;line-gap-override:0%;}
-@font-face{font-family:'Texte B';src:local('Roboto'),local('Roboto-Regular');size-adjust:101.1%;ascent-override:99%;descent-override:30%;line-gap-override:0%;}
+   (Georgia : iPhone, Mac, Windows ; Noto Serif et Roboto : Android ; Liberation : Linux). Largeurs mesurées sur les titres et textes des guides. Lettres seulement : les flèches gardent leur dessin. */
+@font-face{font-family:'Titre A';src:local('Georgia');size-adjust:102.7%;ascent-override:105%;descent-override:24%;line-gap-override:0%;unicode-range:U+20-24F,U+2010-203A,U+20AC;}
+@font-face{font-family:'Titre A';font-style:italic;src:local('Georgia Italic'),local('Georgia-Italic');size-adjust:94.1%;ascent-override:115%;descent-override:27%;line-gap-override:0%;unicode-range:U+20-24F,U+2010-203A,U+20AC;}
+@font-face{font-family:'Titre B';src:local('Noto Serif'),local('NotoSerif');size-adjust:95%;ascent-override:114%;descent-override:26%;line-gap-override:0%;unicode-range:U+20-24F,U+2010-203A,U+20AC;}
+@font-face{font-family:'Titre B';font-style:italic;src:local('Noto Serif Italic'),local('NotoSerif-Italic');size-adjust:90.8%;ascent-override:119%;descent-override:28%;line-gap-override:0%;unicode-range:U+20-24F,U+2010-203A,U+20AC;}
+@font-face{font-family:'Titre C';src:local('Liberation Serif');size-adjust:112.8%;ascent-override:96%;descent-override:22%;line-gap-override:0%;unicode-range:U+20-24F,U+2010-203A,U+20AC;}
+@font-face{font-family:'Titre C';font-style:italic;src:local('Liberation Serif Italic');size-adjust:104.3%;ascent-override:104%;descent-override:24%;line-gap-override:0%;unicode-range:U+20-24F,U+2010-203A,U+20AC;}
+@font-face{font-family:'Texte A';src:local('Arial'),local('ArialMT'),local('Liberation Sans');size-adjust:100.2%;ascent-override:100%;descent-override:30%;line-gap-override:0%;unicode-range:U+20-24F,U+2010-203A,U+20AC;}
+@font-face{font-family:'Texte B';src:local('Roboto'),local('Roboto-Regular');size-adjust:101.1%;ascent-override:99%;descent-override:30%;line-gap-override:0%;unicode-range:U+20-24F,U+2010-203A,U+20AC;}
 :root{
   --ink:#1c1a18; --mut:#5f5a54; --mut2:#77726b; --line:#e4dfd7; --line2:#d6d0c6; --paper:#fbfaf7; --soft:#f6f4f0;
   --ui:'Hanken Grotesk','Texte A','Texte B',system-ui,-apple-system,'Segoe UI',sans-serif; --disp:'Playfair Display','Titre A','Titre B','Titre C',Georgia,serif;

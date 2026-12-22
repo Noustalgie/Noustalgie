@@ -102,7 +102,7 @@ html body::before{content:"";position:fixed;left:0;right:0;top:0;height:100vh;he
 <a class="g-btn" href="/#app">Créer notre album <span aria-hidden="true">→</span></a>
 <p class="lp-note">Aperçu complet gratuit : vous ne payez que s'il vous plaît.</p>
 </div>
-<figure class="lp-cover"><img src="/img/exemple/album-couverture.jpg" alt="Album photo de couple Noustalgie au style magazine, couverture « Nous » avec la photo de Léa et Hugo, posé sur une table en bois" width="1200" height="1200" fetchpriority="high"/><figcaption>Exemple composé avec Noustalgie pour un couple fictif.</figcaption></figure>
+<figure class="lp-cover"><picture><source type="image/webp" media="(max-width:760px)" srcset="/img/exemple/album-couverture-800.webp"/><source type="image/webp" srcset="/img/exemple/album-couverture.webp"/><img src="/img/exemple/album-couverture.jpg" alt="Album photo de couple Noustalgie au style magazine, couverture « Nous » avec la photo de Léa et Hugo, posé sur une table en bois" width="1200" height="1200" fetchpriority="high"/></picture><figcaption>Exemple composé avec Noustalgie pour un couple fictif.</figcaption></figure>
 </section>
 
 <p class="lp-noel" id="lpNoel">Pour l'offrir à Noël, commandez avant le jeudi 10 décembre (livraison en France métropolitaine).</p>
@@ -110,15 +110,15 @@ html body::before{content:"";position:fixed;left:0;right:0;top:0;height:100vh;he
 <section class="lp-sec">
 <h2>Ce que contient votre album</h2>
 <p>Chaque page est composée avec vos photos et vos mots. Les rubriques que vous ne remplissez pas laissent simplement plus de place aux photos.</p>
-<div class="lp-strip">
-<figure><img src="/img/exemple/album/mini/page-01.jpg" alt="Couverture du magazine aux prénoms du couple" width="360" height="360" loading="lazy"/><figcaption>La couverture, à vos prénoms</figcaption></figure>
-<figure><img src="/img/exemple/album/mini/page-06.jpg" alt="La ville de la rencontre en très grand, son plan dans un cœur" width="360" height="360" loading="lazy"/><figcaption>Le plan du lieu de votre rencontre</figcaption></figure>
-<figure><img src="/img/exemple/album/mini/page-05.jpg" alt="Les grandes étapes du couple sur une pellicule" width="360" height="360" loading="lazy"/><figcaption>Vos grandes étapes</figcaption></figure>
-<figure><img src="/img/exemple/album/mini/page-07.jpg" alt="Une année en photos, une photo par mois" width="360" height="360" loading="lazy"/><figcaption>Une année en photos</figcaption></figure>
-<figure><img src="/img/exemple/album/mini/page-10.jpg" alt="Les chansons de leur histoire" width="360" height="360" loading="lazy"/><figcaption>Votre playlist</figcaption></figure>
-<figure><img src="/img/exemple/album/mini/page-13.jpg" alt="Interview du couple" width="360" height="360" loading="lazy"/><figcaption>L'interview du couple</figcaption></figure>
-<figure><img src="/img/exemple/album/mini/page-17.jpg" alt="Quiz « Qui est le plus… ? » à cocher à deux" width="360" height="360" loading="lazy"/><figcaption>Le quiz « Qui est le plus… ? »</figcaption></figure>
-<figure><img src="/img/exemple/album/mini/page-22.jpg" alt="Lettre d'amour écrite à la main" width="360" height="360" loading="lazy"/><figcaption>Une lettre d'amour pour finir</figcaption></figure>
+<div class="lp-strip" tabindex="0" role="region" aria-label="Pages de l'album d'exemple">
+<figure><picture><source type="image/webp" srcset="/img/exemple/album/mini/page-01.webp"/><img src="/img/exemple/album/mini/page-01.jpg" alt="Couverture du magazine aux prénoms du couple" width="360" height="360" loading="lazy"/></picture><figcaption>La couverture, à vos prénoms</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="/img/exemple/album/mini/page-06.webp"/><img src="/img/exemple/album/mini/page-06.jpg" alt="La ville de la rencontre en très grand, son plan dans un cœur" width="360" height="360" loading="lazy"/></picture><figcaption>Le plan du lieu de votre rencontre</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="/img/exemple/album/mini/page-05.webp"/><img src="/img/exemple/album/mini/page-05.jpg" alt="Les grandes étapes du couple sur une pellicule" width="360" height="360" loading="lazy"/></picture><figcaption>Vos grandes étapes</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="/img/exemple/album/mini/page-07.webp"/><img src="/img/exemple/album/mini/page-07.jpg" alt="Une année en photos, une photo par mois" width="360" height="360" loading="lazy"/></picture><figcaption>Une année en photos</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="/img/exemple/album/mini/page-10.webp"/><img src="/img/exemple/album/mini/page-10.jpg" alt="Les chansons de leur histoire" width="360" height="360" loading="lazy"/></picture><figcaption>Votre playlist</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="/img/exemple/album/mini/page-13.webp"/><img src="/img/exemple/album/mini/page-13.jpg" alt="Interview du couple" width="360" height="360" loading="lazy"/></picture><figcaption>L'interview du couple</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="/img/exemple/album/mini/page-17.webp"/><img src="/img/exemple/album/mini/page-17.jpg" alt="Quiz « Qui est le plus… ? » à cocher à deux" width="360" height="360" loading="lazy"/></picture><figcaption>Le quiz « Qui est le plus… ? »</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="/img/exemple/album/mini/page-22.webp"/><img src="/img/exemple/album/mini/page-22.jpg" alt="Lettre d'amour écrite à la main" width="360" height="360" loading="lazy"/></picture><figcaption>Une lettre d'amour pour finir</figcaption></figure>
 </div>
 <p class="g-ex-more"><a href="/exemple-album">Feuilleter les 24 pages de l'exemple <span aria-hidden="true">→</span></a></p>
 </section>
@@ -196,6 +196,6 @@ html body::before{content:"";position:fixed;left:0;right:0;top:0;height:100vh;he
   if (s && h && 'IntersectionObserver' in window) new IntersectionObserver(function (e) { s.classList.toggle('on', !e[0].isIntersecting && e[0].boundingClientRect.top < 0); }).observe(h);
 })();
 </script>
-<script defer src="/consentement.js?v=4"></script>
+<script defer src="/consentement.js?v=5"></script>
 </body>
 </html>

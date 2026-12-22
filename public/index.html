@@ -1444,6 +1444,7 @@ html body .ed-faq-a-inner{font:400 16px/1.7 var(--v6-ui)!important;max-width:62c
 html body footer{border-top:1px solid var(--v6-line)!important;padding:72px 24px 32px;}
 html body .footer-inner{max-width:var(--v6-wrap);}
 html body .footer-tag{font:italic 400 15px/1.5 var(--v6-disp)!important;}
+html body .footer-tag,html body .footer-link,html body .footer-copy,html body .footer-made{color:#4a4540!important;}  /* textes gris posés sur la photo de fond */
 html body .footer-col-t{font:600 12px/1 var(--v6-ui);letter-spacing:.14em;}
 html body .footer-link{font:400 15px/1.5 var(--v6-ui)!important;font-style:normal!important;transition:color .25s var(--v6-ease);}
 html body .footer-copy,html body .footer-made{font:400 13px/1.5 var(--v6-ui)!important;font-style:normal!important;}
@@ -1773,15 +1774,15 @@ html body .nst-noel-hero:hover{background:var(--v6-ink);color:#fff;}
 /* Sur téléphone, le livre et le champ des prénoms doivent rester dans le premier écran : le message de saison y prend la place de la phrase d'introduction */
 @media (max-width:760px){html body .ed-hero:has(.nst-noel-hero) .ed-lead{display:none;}}
 /* Polices de secours mises aux dimensions des vraies : le texte ne saute plus quand Playfair Display et Hanken Grotesk arrivent
-   (Georgia : iPhone, Mac, Windows ; Noto Serif et Roboto : Android ; Liberation : Linux). Les mêmes que dans guides.css. */
-@font-face{font-family:'Titre A';src:local('Georgia');size-adjust:102.7%;ascent-override:105%;descent-override:24%;line-gap-override:0%;}
-@font-face{font-family:'Titre A';font-style:italic;src:local('Georgia Italic'),local('Georgia-Italic');size-adjust:94.1%;ascent-override:115%;descent-override:27%;line-gap-override:0%;}
-@font-face{font-family:'Titre B';src:local('Noto Serif'),local('NotoSerif');size-adjust:95%;ascent-override:114%;descent-override:26%;line-gap-override:0%;}
-@font-face{font-family:'Titre B';font-style:italic;src:local('Noto Serif Italic'),local('NotoSerif-Italic');size-adjust:90.8%;ascent-override:119%;descent-override:28%;line-gap-override:0%;}
-@font-face{font-family:'Titre C';src:local('Liberation Serif');size-adjust:112.8%;ascent-override:96%;descent-override:22%;line-gap-override:0%;}
-@font-face{font-family:'Titre C';font-style:italic;src:local('Liberation Serif Italic');size-adjust:104.3%;ascent-override:104%;descent-override:24%;line-gap-override:0%;}
-@font-face{font-family:'Texte A';src:local('Arial'),local('ArialMT'),local('Liberation Sans');size-adjust:100.2%;ascent-override:100%;descent-override:30%;line-gap-override:0%;}
-@font-face{font-family:'Texte B';src:local('Roboto'),local('Roboto-Regular');size-adjust:101.1%;ascent-override:99%;descent-override:30%;line-gap-override:0%;}
+   (Georgia : iPhone, Mac, Windows ; Noto Serif et Roboto : Android ; Liberation : Linux). Les mêmes que dans guides.css. Lettres seulement : les flèches gardent leur dessin. */
+@font-face{font-family:'Titre A';src:local('Georgia');size-adjust:102.7%;ascent-override:105%;descent-override:24%;line-gap-override:0%;unicode-range:U+20-24F,U+2010-203A,U+20AC;}
+@font-face{font-family:'Titre A';font-style:italic;src:local('Georgia Italic'),local('Georgia-Italic');size-adjust:94.1%;ascent-override:115%;descent-override:27%;line-gap-override:0%;unicode-range:U+20-24F,U+2010-203A,U+20AC;}
+@font-face{font-family:'Titre B';src:local('Noto Serif'),local('NotoSerif');size-adjust:95%;ascent-override:114%;descent-override:26%;line-gap-override:0%;unicode-range:U+20-24F,U+2010-203A,U+20AC;}
+@font-face{font-family:'Titre B';font-style:italic;src:local('Noto Serif Italic'),local('NotoSerif-Italic');size-adjust:90.8%;ascent-override:119%;descent-override:28%;line-gap-override:0%;unicode-range:U+20-24F,U+2010-203A,U+20AC;}
+@font-face{font-family:'Titre C';src:local('Liberation Serif');size-adjust:112.8%;ascent-override:96%;descent-override:22%;line-gap-override:0%;unicode-range:U+20-24F,U+2010-203A,U+20AC;}
+@font-face{font-family:'Titre C';font-style:italic;src:local('Liberation Serif Italic');size-adjust:104.3%;ascent-override:104%;descent-override:24%;line-gap-override:0%;unicode-range:U+20-24F,U+2010-203A,U+20AC;}
+@font-face{font-family:'Texte A';src:local('Arial'),local('ArialMT'),local('Liberation Sans');size-adjust:100.2%;ascent-override:100%;descent-override:30%;line-gap-override:0%;unicode-range:U+20-24F,U+2010-203A,U+20AC;}
+@font-face{font-family:'Texte B';src:local('Roboto'),local('Roboto-Regular');size-adjust:101.1%;ascent-override:99%;descent-override:30%;line-gap-override:0%;unicode-range:U+20-24F,U+2010-203A,U+20AC;}
 </style>
 <script type="application/ld+json">
 {
@@ -1970,7 +1971,7 @@ html body .nst-noel-hero:hover{background:var(--v6-ink);color:#fff;}
 }
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
-<script defer src="/consentement.js?v=4"></script>
+<script defer src="/consentement.js?v=5"></script>
 </head>
 <body>
 <a class="nst-skip" href="#main" data-i18n="skip_main">Aller au contenu</a>
@@ -9507,7 +9508,7 @@ window.processPayment = async function () {
   };
   const lang = () => (typeof currentLang !== 'undefined' && TXT[currentLang]) ? currentLang : 'fr';
   // Album d'exemple « Léa & Hugo » (couple fictif, photos Unsplash) : vraies doubles pages du magazine, les mêmes que /exemple-album
-  const PG = n => `/img/exemple/album/page-${String(n).padStart(2, '0')}.jpg`, MINI = n => `/img/exemple/album/mini/page-${String(n).padStart(2, '0')}.jpg`;
+  const PG = n => `/img/exemple/album/page-${String(n).padStart(2, '0')}.webp`, MINI = n => `/img/exemple/album/mini/page-${String(n).padStart(2, '0')}.webp`;
   const SPREADS = [[3, 4], [5, 6], [9, 10], [13, 14], [17, 18], [21, 22]];
 
   // 1) Galerie de vraies doubles pages (remplace les photos de stock) : un sommaire de magazine, chaque rubrique montre sa double page
@@ -10635,12 +10636,12 @@ function sampleCover(i, title, names) {
   const cap = document.createElement('div'); cap.className = 'nst-demo-cap';
   cap.innerHTML = `<span id="nstDemoName"></span><div class="nst-demo-dots">${SAMPLE_PHOTO.map((x, i) => `<button type="button"${i ? '' : ' class="on"'}></button>`).join('')}</div>`;
   host.appendChild(cap);
-  let book = null, cur = 0, timer, nm = '';                 // nm : prénoms tapés sous le livre (vide : Léa & Hugo)
+  let book = null, cur = 0, timer, nm = '', tout = false;   // nm : prénoms tapés sous le livre (vide : Léa & Hugo) ; tout : les couvertures 2 et 3 (3 polices, 2 photos) attendent la page chargée
   const THEME = i => (i === 1 ? 'seventies' : 'magazine'), label = i => t((nm ? 'cover_you' : 'cover_ex') + (i === 1 ? '70' : ''));   // la 2e couverture montre le style Années 70
-  const show = i => { cur = (i + SAMPLE_PHOTO.length) % SAMPLE_PHOTO.length; book.showTheme(cur); cap.querySelectorAll('button').forEach((b, k) => b.classList.toggle('on', k === cur)); const n = $('nstDemoName'); if (n) n.textContent = label(cur); };
+  const show = i => { if (i && !tout) { tout = true; cur = i; return build(); } cur = (i + SAMPLE_PHOTO.length) % SAMPLE_PHOTO.length; book.showTheme(cur); cap.querySelectorAll('button').forEach((b, k) => b.classList.toggle('on', k === cur)); const n = $('nstDemoName'); if (n) n.textContent = label(cur); };
   const auto = () => { clearInterval(timer); if (!RM) timer = setInterval(() => show(cur + 1), 4000); };
   const build = () => {                                     // reconstruit aussi au changement de langue (libellés de la couverture)
-    const b = NA.book3d({ photos: SAMPLE_PHOTO, theme: 'magazine', spine: `${nm || 'Léa & Hugo'} · ${new Date().getFullYear()}`, size, depth: Math.round(size * 0.055), fronts: SAMPLE_PHOTO.map((x, i) => ({ cover: sampleCover(i, null, nm), theme: THEME(i) })) });
+    const b = NA.book3d({ photos: SAMPLE_PHOTO, theme: 'magazine', spine: `${nm || 'Léa & Hugo'} · ${new Date().getFullYear()}`, size, depth: Math.round(size * 0.055), fronts: SAMPLE_PHOTO.slice(0, tout ? 3 : 1).map((x, i) => ({ cover: sampleCover(i, null, nm), theme: THEME(i) })) });
     b.classList.add('b3d-hero');
     b.addEventListener('click', () => { show(cur + 1); auto(); });
     if (book) book.replaceWith(b); else host.insertBefore(b, cap);
@@ -10679,7 +10680,8 @@ function sampleCover(i, title, names) {
   // retour sur le site : les prénoms repris du questionnaire (7 jours) reviennent sur la couverture
   window.addEventListener('load', () => setTimeout(() => {
     const p = [$('name1'), $('name2')].map(f => ((f && f.value) || '').trim()).filter(Boolean);
-    if (p.length && !inp.value) { inp.value = p.join(' & '); nm = inp.value; build(); name(); }
+    if (p.length && !inp.value) { inp.value = p.join(' & '); nm = inp.value; }
+    tout = true; build(); name();
   }, 600));
   words(); name(); auto();
   NA.heroName = () => { build(); name(); words(); };
@@ -10707,7 +10709,8 @@ prixLivres();
     host.innerHTML = '';
     host.appendChild(NA.book3d({ cover: sampleCover(1), photos: SAMPLE_PHOTO, theme: 'seventies', spine: 'Léa & Hugo', size, depth: Math.round(size * 0.05) }));
   };
-  build();
+  host.style.minHeight = Math.max(host.clientHeight, Math.round(Math.min(330, Math.max(220, (host.clientWidth || 400) * 0.72)))) + 'px';   // sa place est gardée : ses polices et sa photo (95 Ko) attendent la page chargée
+  if (document.readyState === 'complete') build(); else window.addEventListener('load', build);
   const prev = NA.heroName; NA.heroName = () => { if (prev) prev(); build(); };   // libellés imprimés dans la langue choisie
 })();
 // « Créer mon album années 70 » : choisit le style (aperçu en direct et album déjà composé compris), puis ouvre la création
