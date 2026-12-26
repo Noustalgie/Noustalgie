@@ -80,15 +80,19 @@
   }
 
   /* ── « Copier » : messages en liste (.g-msg) et textes ou poèmes (.g-txt) ── */
-  var toast, tt;
+  var toast, tt, carte = function () { return window.Atelier && window.Atelier.texte; };
   function dit(texte) {
     if (!toast) {
       toast = d.createElement('div'); toast.className = 'g-toast'; toast.setAttribute('role', 'status'); d.body.appendChild(toast);
-      toast.addEventListener('click', function (e) { if (e.target.closest('a')) { var x = prenoms(); x.dedication = toast.t; brouillon(x); etape('0g-dedicace-guide'); } });
+      toast.addEventListener('click', function (e) {
+        if (!e.target.closest('a')) return;
+        if (carte()) { e.preventDefault(); toast.classList.remove('on'); return window.Atelier.texte(toast.t); }   // page des cartes : le texte va sur la carte
+        var x = prenoms(); x.dedication = toast.t; brouillon(x); etape('0g-dedicace-guide');
+      });
     }
     toast.t = texte; var c = d.getElementById('nstConsent');
     toast.style.bottom = (c ? c.offsetHeight + 24 : 18) + 'px';
-    toast.innerHTML = '<span>Copié</span><a href="/#app">L’imprimer dans notre album</a>';
+    toast.innerHTML = '<span>Copié</span>' + (carte() ? '<a href="#">Le mettre sur ma carte</a>' : '<a href="/#app">L’imprimer dans notre album</a>');
     toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove('on'); }, 7000);
   }
   function copie(t) {
@@ -117,6 +121,7 @@
       el.appendChild(b);
     });
   }
+  window.nstGuide = { etape: etape, brouillon: brouillon, parts: parts };   // pour atelier.js et jeux.js
   if (art) { bloc(); boutons(); }
   d.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href="/#app"]'); if (!a) return;

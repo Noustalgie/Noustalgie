@@ -171,7 +171,7 @@
       ]
     },
     {
-      "source": "/(guides.css|guides.js|consentement.js)",
+      "source": "/(guides.css|guides.js|atelier.js|jeux.js|consentement.js)",
       "headers": [
         {
           "key": "Cache-Control",

@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="/guides.css?v=20261226"/>
+<link rel="stylesheet" href="/guides.css?v=20261227"/>
 <style>
 /* Page d'arrivée des publicités : une seule action, « Créer notre album » */
 .lp{max-width:1120px;margin:0 auto;padding:0 20px;}
@@ -190,7 +190,7 @@ html body::before{content:"";position:fixed;left:0;right:0;top:0;height:100vh;he
   // Date limite de Noël jusqu'au 10 décembre ; rien jusqu'au 25 (comme sur l'accueil) ; jusqu'au 31 janvier, la Saint-Valentin
   var n = document.getElementById('lpNoel'), now = new Date();
   if (n && (now > new Date(2027, 0, 31, 23, 59) || (now > new Date(2026, 11, 10, 23, 59) && now <= new Date(2026, 11, 25, 23, 59)))) n.remove();
-  else if (n && now > new Date(2026, 11, 25, 23, 59)) n.textContent = 'Pour la Saint-Valentin, commandez avant fin janvier\u00a0: le livre arrivera à temps.';
+  else if (n && now > new Date(2026, 11, 25, 23, 59)) n.textContent = 'Pour la Saint-Valentin, commandez avant fin janvier.';
   // Bouton collé en bas sur téléphone, une fois le premier bouton sorti de l'écran
   var s = document.getElementById('lpSticky'), h = document.querySelector('.lp-hero .g-btn');
   if (s && h && 'IntersectionObserver' in window) new IntersectionObserver(function (e) { s.classList.toggle('on', !e[0].isIntersecting && e[0].boundingClientRect.top < 0); }).observe(h);
