@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="/guides.css?v=20261222"/>
+<link rel="stylesheet" href="/guides.css?v=20261226"/>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Noustalgie", "item": "https://noustalgie.fr/"}, {"@type": "ListItem", "position": 2, "name": "Anniversaire de rencontre", "item": "https://noustalgie.fr/anniversaire-de-rencontre"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment calculer depuis combien de jours on est ensemble ?", "acceptedAnswer": {"@type": "Answer", "text": "Comptez les jours entre votre date de rencontre et aujourd'hui, ou entrez cette date dans le calculateur de cette page : il donne aussi les semaines, les mois et la date de vos prochains caps."}}, {"@type": "Question", "name": "Quand tombe notre 1 000e jour ensemble ?", "acceptedAnswer": {"@type": "Answer", "text": "Environ 2 ans et 9 mois après votre rencontre. Le calculateur de cette page vous donne la date exacte et le jour de la semaine."}}, {"@type": "Question", "name": "Faut-il fêter la date de la rencontre ou celle de la mise en couple ?", "acceptedAnswer": {"@type": "Answer", "text": "Celle qui compte pour vous deux. Beaucoup de couples choisissent le premier rendez-vous ; rien n'empêche de fêter les deux."}}, {"@type": "Question", "name": "Quel cadeau pour un anniversaire de rencontre ?", "acceptedAnswer": {"@type": "Answer", "text": "Un cadeau qui revient au début de votre histoire : refaire le premier rendez-vous, une lettre, ou un album qui raconte votre rencontre avec le plan du lieu où tout a commencé."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Anniversaire de rencontre : comptez vos jours ensemble", "description": "Depuis combien de jours êtes-vous ensemble ? Calculez-le avec votre date de rencontre, découvrez vos prochains caps (1 000 jours…) et comment les fêter.", "image": ["https://noustalgie.fr/img/exemple/album-double-page.jpg", "https://noustalgie.fr/img/exemple/og-noustalgie.jpg"], "datePublished": "2026-10-30", "dateModified": "2026-10-30", "inLanguage": "fr-FR", "mainEntityOfPage": "https://noustalgie.fr/anniversaire-de-rencontre", "author": {"@type": "Organization", "@id": "https://noustalgie.fr/#organization", "name": "Noustalgie", "url": "https://noustalgie.fr/"}, "publisher": {"@type": "Organization", "@id": "https://noustalgie.fr/#organization", "name": "Noustalgie", "logo": {"@type": "ImageObject", "url": "https://noustalgie.fr/logo.png"}}}</script>
@@ -106,7 +106,7 @@
 <p>Quatorze photos suffisent pour un album de 24 pages, et vous voyez l'aperçu complet gratuitement avant de commander. D'autres idées sont sur nos pages <a href="/cadeau-anniversaire-couple">cadeau d'anniversaire de couple</a> et, pour la première année, <a href="/cadeau-1-an-de-couple">cadeau pour 1 an de couple</a>.</p>
 
 <h2>Dédicaces pour un anniversaire de rencontre</h2>
-<ul>
+<ul class="g-msg">
 <li>« 1 000 jours depuis le premier. Je recommencerais chacun d'eux. »</li>
 <li>« Il y a un an, je ne savais pas encore que tu deviendrais mon endroit préféré. »</li>
 <li>« Le jour de notre rencontre, il ne s'est rien passé d'extraordinaire. Sauf toi. »</li>
@@ -182,6 +182,7 @@ function calc(){
 el.addEventListener('change',calc);el.addEventListener('input',calc);calc();
 })();
 </script>
+<script defer src="/guides.js?v=1"></script>
 <script defer src="/consentement.js?v=5"></script>
 </body>
 </html>
