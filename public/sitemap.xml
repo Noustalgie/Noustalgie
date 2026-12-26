@@ -750,4 +750,16 @@
       <image:loc>https://noustalgie.fr/img/cartes/carte-saint-valentin-affiche.jpg</image:loc>
     </image:image>
   </url>
+  <url>
+    <loc>https://noustalgie.fr/citation-amour</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://noustalgie.fr/compatibilite-signe-astrologique</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

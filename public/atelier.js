@@ -402,5 +402,45 @@
       if (r.getBoundingClientRect().top > innerHeight * .6) r.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   }
-  d.querySelectorAll('[data-atelier]').forEach(function (e) { ({ carte: carte, couverture: couverture, prenoms: prenoms })[e.getAttribute('data-atelier')](e); });
+  /* ── Outil 4 : les signes astrologiques. Les 78 textes sont dans la page (<details id="belier-taureau">) : l'outil les lit, il ne les répète pas ── */
+  // Entrée du Soleil dans un signe, à un quart d'heure près : sa longitude (formules de Meeus) atteint un multiple de 30°
+  function longitude(t) {
+    var T = (t / 864e5 + 2440587.5 - 2451545) / 36525, r = Math.PI / 180, m = (357.52911 + 35999.05029 * T) * r;
+    var l = (280.46646 + 36000.76983 * T + .0003032 * T * T + (1.914602 - .004817 * T) * Math.sin(m) + .019993 * Math.sin(2 * m) + .000289 * Math.sin(3 * m) - .00569 - .00478 * Math.sin((125.04 - 1934.136 * T) * r)) % 360; return (l + 360) % 360;
+  }
+  function signes(hote) {
+    var f = hote.querySelector('form'), r = hote.querySelector('.g-res'), S = { outil: 'signes', modele: 'couverture', o: { cadre: { z: 1 }, mast: 'Nous' } }, L = [].slice.call(f.a.options, 1), dessine, ph, maj = function (s) { return s.charAt(0).toUpperCase() + s.slice(1); };
+    function voir() {
+      var i = f.a.selectedIndex - 1, j = f.b.selectedIndex - 1, k = d.getElementById(L[Math.min(i, j)].value + '-' + L[Math.max(i, j)].value), t = k.querySelectorAll('p'), a = L[i].dataset, b = L[j].dataset;
+      S.o.n1 = a.n; S.o.n2 = b.n; S.o.score = +k.dataset.n; S.o.texte = maj(k.dataset.l);
+      S.o.titres = [['Leur photo', maj(t[1].querySelector('span').textContent)], ['Leurs « je t’aime »', '« ' + a.dit + ' »' + (i === j ? '' : ' « ' + b.dit + ' »')], ['Le verdict', 'Les astres proposent, le couple dispose']];
+      r.innerHTML = '<div class="g-res-t"><p class="n">' + S.o.score + ' %</p><p class="h">' + a.n + ' et ' + b.n + ', ' + k.dataset.l + '</p><p>' + t[0].innerHTML + '</p><p class="d">' + t[1].innerHTML + '</p></div>'
+        + '<div class="g-at-v"><canvas role="img" aria-label="' + a.n + ' et ' + b.n + ', ' + S.o.score + ' %, en couverture de magazine"></canvas></div>'
+        + '<div class="g-res-b"><button type="button" class="g-btn">Partager le résultat <span aria-hidden="true">→</span></button></div>';
+      dessine = apercu(r.querySelector('canvas'), S); dessine(); r.querySelector('.g-res-b').appendChild(ph = ph || champPhoto(S, function () { dessine(); }, 'Mettre notre photo'));
+      if (!S.o.photo) image('/img/exemple/couverture-640.webp').then(function (m) { if (!S.photo) { S.o.photo = m; dessine(); } }, function () {});
+      r.querySelector('.g-btn').addEventListener('click', function () { finir(S, { bouton: this, titre: 'Votre duo en couverture', fichier: 'compatibilite-signes.jpg' }); });
+      G.etape('0g-outil-signes');
+    }
+    f.addEventListener('submit', function (e) {
+      e.preventDefault(); var vide = !f.a.value ? f.a : !f.b.value ? f.b : null; if (vide) { vide.focus(); return; }
+      voir(); if (r.getBoundingClientRect().top > innerHeight * .6) r.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    f.addEventListener('change', function () { if (r.firstChild) voir(); });
+    // Un lien vers un duo l'ouvre
+    var ouvrir = function () { var e = d.getElementById(location.hash.slice(1)); if (e && e.tagName === 'DETAILS') { e.open = true; e.scrollIntoView({ block: 'center' }); } };
+    window.addEventListener('hashchange', ouvrir); ouvrir();
+    // Né entre deux signes : le jour et l'heure du changement, cette année-là. Le jour civil de Paris tient dans [minuit UTC − 2 h, minuit UTC + 24 h]
+    var n = d.querySelector('[data-naissance]'), z = d.querySelector('[data-signe]');
+    n.addEventListener('change', function () {
+      var t = Date.parse(n.value), u = t - 72e5, v = t + 864e5, signe = function (k) { return L[Math.floor(longitude(k) / 30)].dataset.n; }, x, y, m, jour;
+      if (!(t > -22e11 && t < Date.now())) { z.textContent = ''; return; }
+      x = signe(u); y = signe(v); if (x !== y) while (v - u > 6e4) { m = (u + v) / 2; if (signe(m) === x) u = m; else v = m; }
+      v = new Date(Math.round(v / 9e5) * 9e5); jour = v.toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' });   // AAAA-MM-JJ
+      z.innerHTML = x === y || jour !== n.value ? '<strong>' + (jour > n.value ? x : y) + '</strong>, toute la journée : le Soleil n’a pas changé de signe ce jour-là.'
+        : 'Ce jour-là, le Soleil a changé de signe vers <strong>' + v.toLocaleTimeString('fr-FR', { timeZone: 'Europe/Paris', hour: 'numeric', minute: '2-digit' }).replace(':', '\u00a0h\u00a0') + '</strong> (heure de Paris). Naissance avant cette heure : <strong>' + x + '</strong>. Après : <strong>' + y + '</strong>.';
+      G.etape('0g-outil-signes-date');
+    });
+  }
+  d.querySelectorAll('[data-atelier]').forEach(function (e) { ({ carte: carte, couverture: couverture, prenoms: prenoms, signes: signes })[e.getAttribute('data-atelier')](e); });
 })();

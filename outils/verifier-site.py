@@ -119,7 +119,7 @@ async def navigateur():
         note('Guides : « Copier », prénoms en couverture puis repris', bool(copie) and '«' not in copie and cv == 'Chloé & Maxime' and noms == ['Chloé', 'Maxime'] and not erreurs,
              f'{copie[:40]!r} {cv!r} {noms} {erreurs}')
 
-        # Outils et jeux gratuits (atelier.js, jeux.js) : une carte composée, une partie de quiz jusqu'au score
+        # Outils et jeux gratuits (atelier.js, jeux.js) : une carte composée, une partie de quiz jusqu'au score, deux signes comparés
         await pg.goto(f'http://127.0.0.1:{port}/carte-saint-valentin/', wait_until='load')
         await pg.fill('.g-at input[type=text]', 'Chloé & Maxime')
         await pg.click('.g-at-c > .g-btn')
@@ -130,7 +130,12 @@ async def navigateur():
         for _ in range(10):
             await pg.click('.g-jeu [data-f=oui]')
         score = await pg.inner_text('.g-jeu .n')
-        note('Outils gratuits : carte composée, quiz joué', largeur >= 1500 and score.split() == ['5', 'à', '5'] and not erreurs, f'{largeur} px, score {score!r} {erreurs}')
+        await pg.goto(f'http://127.0.0.1:{port}/compatibilite-signe-astrologique/', wait_until='load')
+        await pg.select_option('.g-duo [name=a]', 'scorpion')
+        await pg.select_option('.g-duo [name=b]', 'cancer')
+        await pg.click('.g-duo .g-btn')
+        duo = await pg.inner_text('.g-res .h')
+        note('Outils gratuits : carte composée, quiz joué, signes comparés', largeur >= 1500 and score.split() == ['5', 'à', '5'] and duo == 'Scorpion et Cancer, les évidents' and not erreurs, f'{largeur} px, score {score!r}, duo {duo!r} {erreurs}')
         await ctx.close()
         await nav.close()
     srv.shutdown()

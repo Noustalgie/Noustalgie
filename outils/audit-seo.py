@@ -46,6 +46,7 @@ MOTS_CLES = {
     "poème d'amour": 4400, "poème d'amour pour elle": 3600, "déclaration d'amour": 2400, 'joyeux anniversaire mon amour': 1300, 'bonjour mon amour': 0,
     'compatibilité amoureuse prénom': 5400, 'jeu couple': 5400, 'action ou vérité couple': 2900, 'carte saint valentin': 2900, 'quiz couple': 0,
     'cadeau saint valentin': 27100, 'couverture magazine personnalisée': 0,
+    'citation amour': 14800, 'compatibilité signe astrologique': 12100, 'signes astrologiques amour': 22200,
 }
 GENERIQUES = {'cliquez ici', 'ici', 'en savoir plus', 'lire la suite', 'voir plus', 'plus', 'cliquez', 'lien', 'suite', 'read more', 'click here'}
 
