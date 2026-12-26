@@ -122,7 +122,7 @@
   </url>
   <url>
     <loc>https://noustalgie.fr/magazine-personnalise</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
       <image:image>
@@ -701,5 +701,53 @@
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://noustalgie.fr/compatibilite-amoureuse-prenom</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://noustalgie.fr/quiz-couple</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://noustalgie.fr/action-ou-verite-couple</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://noustalgie.fr/carte-saint-valentin</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://noustalgie.fr/img/cartes/carte-saint-valentin-coeur.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://noustalgie.fr/img/cartes/carte-saint-valentin-billet.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://noustalgie.fr/img/cartes/carte-saint-valentin-mot.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://noustalgie.fr/img/cartes/carte-saint-valentin-photo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://noustalgie.fr/img/cartes/carte-saint-valentin-couverture.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://noustalgie.fr/img/cartes/carte-saint-valentin-calendrier.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://noustalgie.fr/img/cartes/carte-saint-valentin-annees70.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://noustalgie.fr/img/cartes/carte-saint-valentin-affiche.jpg</image:loc>
+    </image:image>
   </url>
 </urlset>

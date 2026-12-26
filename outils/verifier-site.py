@@ -118,6 +118,19 @@ async def navigateur():
         noms = await pg.evaluate("[name1.value, name2.value]")
         note('Guides : « Copier », prénoms en couverture puis repris', bool(copie) and '«' not in copie and cv == 'Chloé & Maxime' and noms == ['Chloé', 'Maxime'] and not erreurs,
              f'{copie[:40]!r} {cv!r} {noms} {erreurs}')
+
+        # Outils et jeux gratuits (atelier.js, jeux.js) : une carte composée, une partie de quiz jusqu'au score
+        await pg.goto(f'http://127.0.0.1:{port}/carte-saint-valentin/', wait_until='load')
+        await pg.fill('.g-at input[type=text]', 'Chloé & Maxime')
+        await pg.click('.g-at-c > .g-btn')
+        image = await pg.wait_for_selector('.g-fin img', timeout=15000)
+        largeur = await image.evaluate('i => i.decode().then(() => i.naturalWidth)')
+        await pg.goto(f'http://127.0.0.1:{port}/quiz-couple/', wait_until='load')
+        await pg.click('.g-jeu .ok')
+        for _ in range(10):
+            await pg.click('.g-jeu [data-f=oui]')
+        score = await pg.inner_text('.g-jeu .n')
+        note('Outils gratuits : carte composée, quiz joué', largeur >= 1500 and score.split() == ['5', 'à', '5'] and not erreurs, f'{largeur} px, score {score!r} {erreurs}')
         await ctx.close()
         await nav.close()
     srv.shutdown()
