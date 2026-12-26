@@ -219,3 +219,70 @@ h1 em,h2 em{font-weight:400;}
   .g-table.g-liste tr{display:table-row;padding:0;border:0;}
   .g-table.g-liste td{display:table-cell;padding:10px 14px 10px 0;border-bottom:1px solid var(--line);}
 }
+
+/* « Et vous deux, en couverture ? » (guides.js) : prénoms et photo du visiteur sur la couverture du magazine */
+.g-nous{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);grid-template-areas:"t c" "b c";gap:18px 48px;align-content:center;width:min(880px,calc(100vw - 72px));margin:60px 0 12px;padding:40px;border-radius:20px;background:var(--soft);}
+.g-nous-t{grid-area:t;align-self:end;}
+.g-nous-b{grid-area:b;align-self:start;}
+.g-cv{grid-area:c;position:relative;align-self:center;width:100%;aspect-ratio:1;overflow:hidden;border-radius:2px 4px 4px 2px;background:#5b6048;box-shadow:0 34px 54px -30px rgba(40,30,20,.62),0 2px 7px rgba(40,30,20,.14);}
+.g-cv::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.22) 0,rgba(0,0,0,.05) 2.2%,rgba(255,255,255,.18) 3.4%,rgba(0,0,0,0) 6%),linear-gradient(115deg,rgba(255,255,255,.14),rgba(255,255,255,0) 45%);}
+.g-body .g-nous .h{margin:0 0 8px;color:var(--ink);font:400 clamp(27px,3vw,36px)/1.12 var(--disp);letter-spacing:-.018em;text-wrap:balance;}
+.g-body .g-nous-t p{margin:0 0 18px;}
+.g-nous input[type=text]{width:100%;height:54px;padding:0 18px;border:1px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font:500 17px/1 var(--ui);}
+.g-nous input[type=text]::placeholder{color:var(--mut2);opacity:1;}
+.g-nous input[type=text]:focus{outline:none;box-shadow:0 0 0 1px var(--ink);}
+.g-ph{position:relative;display:inline-flex;align-items:center;min-height:44px;margin:0 12px 6px 0;padding:0 18px;border:1px solid var(--line2);border-radius:999px;background:#fff;font:500 14.5px/1 var(--ui);color:var(--ink);cursor:pointer;transition:border-color .25s var(--ease);}
+.g-ph:hover{border-color:var(--ink);}
+.g-ph input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;}
+.g-ph:focus-within{outline:2px solid var(--ink);outline-offset:3px;}
+.g-ph-m{display:inline-block;font:400 13.5px/1.45 var(--ui);color:var(--mut);}
+.g-nous .g-btn{margin-top:16px;}
+.g-body .g-nous .g-note{margin:12px 0 0;color:var(--mut);}
+/* page de l'album (794 × 794) réduite à la taille de la couverture : mêmes cotes que la mise en page « mcover » */
+.g-cv-p{position:absolute;left:0;top:0;width:794px;height:794px;transform-origin:0 0;color:#fff;font-family:var(--ui);text-shadow:0 1px 14px rgba(0,0,0,.34);}
+.g-cv-p>*{position:absolute;}
+.g-cv-p img{left:0;top:0;width:794px;height:794px;max-width:none;object-fit:cover;object-position:50% 34%;}
+.g-cv-p .v{inset:0;background:linear-gradient(to bottom,rgba(10,8,6,.40),rgba(10,8,6,0) 30%,rgba(10,8,6,0) 48%,rgba(10,8,6,.30) 64%,rgba(10,8,6,.72));}
+.g-cv-p .k{inset:26px;border:1px solid rgba(255,255,255,.42);}
+.g-cv-p .m{left:54px;top:22px;font:italic 400 204px/.9 'Bodoni Moda','Playfair Display',Didot,Georgia,serif;font-variation-settings:'opsz' 96;letter-spacing:-.01em;white-space:nowrap;}
+.g-cv-p .r{left:64px;top:220px;width:34px;height:1px;background:rgba(255,255,255,.8);}
+.g-cv-p .n{left:110px;top:215px;font:600 9.5px/1 var(--ui);letter-spacing:.28em;text-transform:uppercase;white-space:nowrap;}
+.g-cv-p .t{left:64px;right:64px;top:494px;text-align:center;font:italic 400 26px/1.2 'Instrument Serif','Playfair Display',Georgia,serif;}
+.g-cv-p .p{left:40px;right:40px;text-align:center;font:400 100px/1.3 'Pinyon Script','Playfair Display',cursive;white-space:nowrap;text-shadow:0 2px 22px rgba(0,0,0,.35);}
+.g-cv-p .c{top:648px;width:206px;}
+.g-cv-p .c i{display:flex;align-items:center;gap:10px;font:italic 400 19px/1 'Bodoni Moda','Playfair Display',Didot,Georgia,serif;}
+.g-cv-p .c u{flex:1;height:1px;background:rgba(255,255,255,.55);}
+.g-cv-p .c b{display:block;margin-top:9px;font:600 9.5px/1.45 var(--ui);letter-spacing:.18em;text-transform:uppercase;}
+.g-cv-p .c em{display:block;margin-top:3px;font:italic 400 14px/1.3 'Instrument Serif','Playfair Display',Georgia,serif;}
+
+/* Messages, textes et poèmes à copier : liste en lignes, bouton « Copier » (guides.js) */
+.g-body ul.g-msg{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--line);}
+.g-body .g-msg li{position:relative;margin:0;padding:15px 48px 15px 0;border-bottom:1px solid var(--line);color:var(--ink);}
+.g-body .g-txt{position:relative;padding-bottom:60px;color:var(--ink);}
+.g-cp{position:absolute;top:8px;right:-6px;display:inline-flex;align-items:center;justify-content:center;gap:8px;width:42px;height:42px;padding:0;border:0;border-radius:999px;background:none;color:var(--mut2);font:500 14px/1 var(--ui);cursor:pointer;transition:color .2s var(--ease),background-color .2s var(--ease);}
+.g-cp:hover,.g-cp.ok{color:var(--ink);background:var(--soft);}
+.g-txt .g-cp{top:auto;right:auto;bottom:10px;left:12px;width:auto;padding:0 14px 0 10px;color:var(--mut);}
+.g-txt .g-cp:hover,.g-txt .g-cp.ok{background:#fff;color:var(--ink);}
+.g-toast{position:fixed;left:50%;bottom:18px;z-index:60;display:flex;align-items:center;gap:6px 14px;width:max-content;max-width:calc(100vw - 32px);padding:12px 14px 12px 20px;border-radius:999px;background:var(--ink);color:#fff;font:500 14.5px/1.35 var(--ui);box-shadow:0 18px 40px -18px rgba(28,26,24,.6);transform:translate(-50%,24px);opacity:0;visibility:hidden;transition:transform .35s var(--ease),opacity .25s var(--ease),visibility .35s;}
+.g-toast.on{transform:translate(-50%,0);opacity:1;visibility:visible;}
+.g-toast a{padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.14);text-decoration:none;}
+.g-toast a:hover{background:rgba(255,255,255,.24);}
+
+/* Pages de textes : le premier message arrive tout de suite. Sommaire en pastilles ; sur téléphone, le haut de page se réduit au titre */
+.g-som{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;}
+.g-som a{display:inline-flex;align-items:center;min-height:40px;padding:0 15px;border:1px solid var(--line2);border-radius:999px;font:500 14.5px/1 var(--ui);white-space:nowrap;text-decoration:none;transition:border-color .25s var(--ease);}
+.g-som a:hover{border-color:var(--ink);}
+.g-body h2[id]{scroll-margin-top:18px;}
+@media (max-width:760px){
+  .g-nous{display:flex;flex-direction:column;align-items:stretch;gap:18px;width:auto;margin:48px -8px 8px;padding:28px 20px 26px;}
+  .g-nous-t,.g-nous-b{align-self:stretch;}
+  .g-cv{width:min(300px,100%);align-self:center;}
+  .g-nous .g-btn{width:100%;justify-content:space-between;}
+  .g-som{flex-wrap:nowrap;margin:0 -20px;padding:0 20px 2px;overflow-x:auto;scrollbar-width:none;}
+  .g-som::-webkit-scrollbar{display:none;}
+  .g-hero-t{padding-bottom:0;}
+  .g-hero-t .g-lead{margin-bottom:20px;}
+  .g-hero-t .g-btn,.g-hero-t .g-note,.g-hero-t .g-book,.g-hero-t .g-noel{display:none!important;}
+  .g-hero-t + .g-body h2:first-child{margin-top:34px;}
+}
+.g-book picture{display:contents;}

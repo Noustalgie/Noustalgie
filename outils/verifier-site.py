@@ -6,7 +6,7 @@
 Contrôles : syntaxe (scripts, JSON-LD, CSS, fichiers api/), chargement sans erreur JavaScript sur ordinateur
 et mobile, pas de défilement horizontal sur mobile, sections et menu présents, textes français identiques
 après un aller-retour de langue, formulaire de paiement (nom de famille, téléphone, données envoyées),
-aucun tiret cadratin visible.
+aucun tiret cadratin visible, bloc « en couverture » et bouton « Copier » des guides (guides.js).
 """
 import asyncio, glob, json, os, subprocess, sys
 
@@ -100,6 +100,25 @@ async def navigateur():
         debord = await pg.evaluate('document.documentElement.scrollWidth - window.innerWidth')
         note('Mobile : pas de défilement horizontal', debord <= 0, f'{debord} px de trop')
         await pg.close()
+
+        # Guides (guides.js) : bouton « Copier », prénoms tapés sur la couverture, repris par le questionnaire de l'accueil
+        ctx = await nav.new_context(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True, permissions=['clipboard-read', 'clipboard-write'])
+        pg = await ctx.new_page()
+        erreurs = []
+        pg.on('pageerror', lambda e: erreurs.append(str(e)))
+        await pg.route('**/*', rendu.routage)
+        await pg.goto(f'http://127.0.0.1:{port}/mots-doux/', wait_until='load')
+        await pg.locator('.g-cp').first.click()
+        await pg.wait_for_timeout(300)
+        copie = await pg.evaluate('navigator.clipboard.readText()')
+        await pg.fill('.g-nous input[type=text]', 'chloé et maxime')
+        cv = await pg.inner_text('.g-cv-p .p')
+        await pg.click('.g-nous .g-btn')
+        await pg.wait_for_function("document.getElementById('name1') && document.getElementById('name1').value", timeout=15000)
+        noms = await pg.evaluate("[name1.value, name2.value]")
+        note('Guides : « Copier », prénoms en couverture puis repris', bool(copie) and '«' not in copie and cv == 'Chloé & Maxime' and noms == ['Chloé', 'Maxime'] and not erreurs,
+             f'{copie[:40]!r} {cv!r} {noms} {erreurs}')
+        await ctx.close()
         await nav.close()
     srv.shutdown()
 
