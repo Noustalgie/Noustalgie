@@ -1,5 +1,6 @@
 /* jeux.js : les jeux à deux des pages guides, sur un seul téléphone que l'on se passe.
-   [data-jeu="duo"] : dix questions, les deux réponses comparées · "quiz" : qui connaît le mieux l'autre · "action" : action ou vérité.
+   [data-jeu="duo"] : dix questions, les deux réponses comparées · "quiz" : qui connaît le mieux l'autre · "action" : action ou vérité ·
+   "tirage" : une ligne au hasard dans les listes de la page · "liste" : cases à cocher, gardées sur l'appareil (localStorage.nst_liste).
    Questions et cartes sont lues dans la page elle-même (tableau ou listes visibles) : rien n'est écrit deux fois.
    Rien n'est envoyé ni enregistré, à part les prénoms du questionnaire de l'album (guides.js). ?v= à changer avec le fichier. */
 (function () {
@@ -97,6 +98,45 @@
           { fait: function () { qui = 1 - qui; choix(); }, joker: function () { J[qui]--; vues--; carte(type); } });
       };
       accueil('Vos prénoms, et c’est parti', 'Trois niveaux au choix, trois jokers chacun.', '', function () { niveau = Object.keys(NIV)[0]; J = [3, 3]; qui = 0; choix(); });
+    }
+
+    // Filtres en pastilles, puis une ligne au hasard : elle ne revient qu'une fois la liste épuisée
+    var pastilles = function (F, f) { return '<div class="s m" role="group" aria-label="Choisir une liste">' + Object.keys(F).map(function (k) { return '<button type="button" data-f="liste" data-k="' + k + '" aria-pressed="' + (k === f) + '">' + F[k] + '</button>'; }).join('') + '</div>'; };
+
+    /* ── Un surnom au hasard ── */
+    if (nom === 'tirage') {
+      var F1 = JSON.parse(hote.getAttribute('data-listes')), f1 = Object.keys(F1)[0], sac = {};
+      var tirer = function () {
+        if (!sac[f1] || !sac[f1].length) sac[f1] = melange([].map.call(d.querySelectorAll('[data-liste="' + f1 + '"] li'), net));
+        var m = sac[f1].pop();
+        ecran(pastilles(F1, f1) + '<p class="q g">' + m + '</p><div class="b">' + bouton('encore', 'Un autre', 'ok') + (navigator.clipboard ? bouton('copier', 'Copier') : '') + '</div>', {
+          encore: function () { G.etape('0g-jeu-tirage'); tirer(); }, liste: function (b) { f1 = b.getAttribute('data-k'); tirer(); },
+          copier: function (b) { navigator.clipboard.writeText(m).then(function () { b.textContent = 'Copié'; }); G.etape('0g-jeu-tirage-copie'); }
+        });
+      };
+      tirer();
+    }
+
+    /* ── Cent choses à faire : on tire une idée, on coche, et chaque case peut donner une photo d'album ── */
+    if (nom === 'liste') {
+      var F2 = JSON.parse(hote.getAttribute('data-listes')), f2 = Object.keys(F2)[0], C = [].slice.call(d.querySelectorAll('[data-liste] input[type=checkbox]')), ici, vus = [];
+      try { var garde = JSON.parse(localStorage.getItem('nst_liste') || '[]'); C.forEach(function (c, i) { c.checked = garde.indexOf(i + 1) > -1; }); } catch (e) {}
+      var idee = function (autre) {
+        var L2 = C.filter(function (c) { return !c.checked && (f2 === 'tout' || c.closest('[data-liste]').getAttribute('data-liste') === f2); }), z = L2.filter(function (c) { return vus.indexOf(c) < 0; });
+        if (autre || L2.indexOf(ici) < 0) { if (!z.length) { vus = []; z = L2; } ici = z[Math.floor(Math.random() * z.length)]; vus.push(ici); }
+        var n = C.filter(function (c) { return c.checked; }).length;
+        ecran(pastilles(F2, f2) + '<p class="e">' + (ici ? 'N° ' + (C.indexOf(ici) + 1) + (n ? ' · ' : ' sur ' + C.length) : '') + (n ? n + ' case' + (n > 1 ? 's' : '') + ' cochée' + (n > 1 ? 's' : '') + ' sur ' + C.length : '') + '</p><p class="q">' + (ici ? net(ici.nextElementSibling).replace(/^\d+ /, '') : 'Tout est coché ici. Quelle histoire.') + '</p><div class="b">' + (ici ? bouton('encore', 'Une autre idée', 'ok') + bouton('fait', 'C’est fait, je coche') : '') + '</div>'
+          + (n >= 14 ? album(n + ' cases, donc ' + n + ' photos : il en faut quatorze pour un album.') : ''), {
+          encore: function () { G.etape('0g-jeu-liste'); idee(1); }, fait: function () { ici.checked = true; noter(); }, liste: function (b) { f2 = b.getAttribute('data-k'); idee(1); }
+        });
+      };
+      var noter = function () {
+        var g = []; C.forEach(function (c, i) { if (c.checked) g.push(i + 1); });
+        try { localStorage.setItem('nst_liste', JSON.stringify(g)); } catch (e) {} G.etape('0g-jeu-liste-coche'); if (g.length === 14) G.etape('0g-jeu-liste-fini');
+        hote.vu = 0; idee();
+      };
+      d.addEventListener('change', function (e) { if (C.indexOf(e.target) > -1) noter(); });
+      idee(1);
     }
   });
 })();

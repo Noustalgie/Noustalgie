@@ -47,6 +47,8 @@ MOTS_CLES = {
     'compatibilité amoureuse prénom': 5400, 'jeu couple': 5400, 'action ou vérité couple': 2900, 'carte saint valentin': 2900, 'quiz couple': 0,
     'cadeau saint valentin': 27100, 'couverture magazine personnalisée': 0,
     'citation amour': 14800, 'compatibilité signe astrologique': 12100, 'signes astrologiques amour': 22200,
+    'texte félicitation mariage': 5400, 'message pour mariage': 5400, 'joyeux anniversaire de mariage': 2900, 'activité en couple': 3600, 'choses à faire en couple': 0,
+    'surnom amoureux': 0,
 }
 GENERIQUES = {'cliquez ici', 'ici', 'en savoir plus', 'lire la suite', 'voir plus', 'plus', 'cliquez', 'lien', 'suite', 'read more', 'click here'}
 

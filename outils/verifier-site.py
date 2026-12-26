@@ -119,7 +119,7 @@ async def navigateur():
         note('Guides : « Copier », prénoms en couverture puis repris', bool(copie) and '«' not in copie and cv == 'Chloé & Maxime' and noms == ['Chloé', 'Maxime'] and not erreurs,
              f'{copie[:40]!r} {cv!r} {noms} {erreurs}')
 
-        # Outils et jeux gratuits (atelier.js, jeux.js) : une carte composée, une partie de quiz jusqu'au score, deux signes comparés
+        # Outils et jeux gratuits (atelier.js, jeux.js) : une carte composée, une partie de quiz jusqu'au score, deux signes comparés, un surnom tiré, une case gardée
         await pg.goto(f'http://127.0.0.1:{port}/carte-saint-valentin/', wait_until='load')
         await pg.fill('.g-at input[type=text]', 'Chloé & Maxime')
         await pg.click('.g-at-c > .g-btn')
@@ -135,7 +135,15 @@ async def navigateur():
         await pg.select_option('.g-duo [name=b]', 'cancer')
         await pg.click('.g-duo .g-btn')
         duo = await pg.inner_text('.g-res .h')
-        note('Outils gratuits : carte composée, quiz joué, signes comparés', largeur >= 1500 and score.split() == ['5', 'à', '5'] and duo == 'Scorpion et Cancer, les évidents' and not erreurs, f'{largeur} px, score {score!r}, duo {duo!r} {erreurs}')
+        await pg.goto(f'http://127.0.0.1:{port}/surnom-amoureux/', wait_until='load')
+        await pg.click('.g-jeu [data-k=animal]')
+        tirage = await pg.evaluate("[...document.querySelectorAll('[data-liste=animal] li')].some(l => l.textContent === document.querySelector('.g-jeu .q').textContent)")
+        await pg.goto(f'http://127.0.0.1:{port}/choses-a-faire-en-couple/', wait_until='load')
+        await pg.click('.g-jeu [data-f=fait]')
+        await pg.reload(wait_until='load')
+        cases = await pg.evaluate("document.querySelectorAll('.g-coche input:checked').length")
+        note('Outils gratuits : carte, quiz, signes, surnom au hasard, liste gardée', largeur >= 1500 and score.split() == ['5', 'à', '5'] and duo == 'Scorpion et Cancer, les évidents' and tirage and cases == 1 and not erreurs,
+             f'{largeur} px, score {score!r}, duo {duo!r}, tirage {tirage}, cases {cases} {erreurs}')
         await ctx.close()
         await nav.close()
     srv.shutdown()
