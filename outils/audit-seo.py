@@ -27,7 +27,8 @@ SITE = 'https://noustalgie.fr'
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
 INVISIBLE = {'script', 'style', 'noscript', 'template', 'svg', 'head', 'title'}
 
-# Mots-clés suivis dans Semrush (France, mobile), volumes mensuels relevés le 14/10/2026
+# Mots-clés suivis dans Semrush (France, mobile), volumes mensuels relevés le 14/10/2026 ;
+# Saint-Valentin, magazine et textes d'amour : Keyword Planner de Google Ads, moyenne sur 12 mois relevée le 26/12/2026
 MOTS_CLES = {
     'idée cadeau couple': 2900, 'cadeau couple personnalisé': 1600, 'album photo couple': 590, 'livre personnalisé couple': 210,
     'livre couple': 480, 'idée cadeau couple noël': 1300, 'cadeau noël couple': 260, 'cadeau 1 an de couple': 320,
@@ -35,11 +36,14 @@ MOTS_CLES = {
     'album photo mariage': 2900, 'livre photo mariage': 1300, 'cadeau pour son copain': 1900, 'cadeau pour sa copine': 1600,
     'album photo voyage': 0, 'texte album photo': 0, 'mots doux': 0,
     'cadeau noël copine': 0, 'cadeau noël copain': 0, 'message noël amoureux': 0, "calendrier de l'avent couple": 0,
-    'idée cadeau saint valentin': 0, 'message saint valentin': 0, 'première saint valentin': 0, 'cadeau noël dernière minute': 0, 'cadeau noël parents': 0,
+    'idée cadeau saint valentin': 8100, 'message saint valentin': 1300, 'première saint valentin': 0, 'cadeau noël dernière minute': 0, 'cadeau noël parents': 0,
     'cadeau 6 mois de couple': 0, 'cadeau 2 ans de couple': 0, 'cadeau 5 ans de couple': 0, 'cadeau pacs': 0, 'cadeau fiançailles': 0,
     'carte cadeau album photo': 0,
     "noces d'or": 0, "noces d'argent": 0, 'noces de bois': 0, 'noces de cristal': 0, 'noces de porcelaine': 0, 'noces de perle': 0,
     "noces d'étain": 0, 'noces de rubis': 0, "noces d'émeraude": 0, 'noces de diamant': 0,
+    'cadeau saint valentin homme': 22200, 'cadeau saint valentin femme': 5400, 'poème saint valentin': 1600, 'texte saint valentin': 880,
+    'magazine personnalisé': 4400, "message d'amour": 4400, 'bonne nuit mon amour': 5400, "texte d'amour pour lui": 4400, "texte d'amour pour elle": 0,
+    "poème d'amour": 4400, "poème d'amour pour elle": 3600, "déclaration d'amour": 2400, 'joyeux anniversaire mon amour': 1300, 'bonjour mon amour': 0,
 }
 GENERIQUES = {'cliquez ici', 'ici', 'en savoir plus', 'lire la suite', 'voir plus', 'plus', 'cliquez', 'lien', 'suite', 'read more', 'click here'}
 

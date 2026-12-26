@@ -1783,6 +1783,9 @@ html body .nst-noel-hero:hover{background:var(--v6-ink);color:#fff;}
 @font-face{font-family:'Titre C';font-style:italic;src:local('Liberation Serif Italic');size-adjust:104.3%;ascent-override:104%;descent-override:24%;line-gap-override:0%;unicode-range:U+20-24F,U+2010-203A,U+20AC;}
 @font-face{font-family:'Texte A';src:local('Arial'),local('ArialMT'),local('Liberation Sans');size-adjust:100.2%;ascent-override:100%;descent-override:30%;line-gap-override:0%;unicode-range:U+20-24F,U+2010-203A,U+20AC;}
 @font-face{font-family:'Texte B';src:local('Roboto'),local('Roboto-Regular');size-adjust:101.1%;ascent-override:99%;descent-override:30%;line-gap-override:0%;unicode-range:U+20-24F,U+2010-203A,U+20AC;}
+/* Pied de page : les guides en quatre colonnes par thème, deux sur téléphone */
+.footer-guides{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-bottom:2.5rem;}
+@media (max-width:760px){.footer-guides{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px;}}
 </style>
 <script type="application/ld+json">
 {
@@ -2503,58 +2506,80 @@ html body .nst-noel-hero:hover{background:var(--v6-ink);color:#fff;}
           <button class="footer-link" onclick="startApp()" data-i18n="create_album">Composer mon album</button>
         </div>
       </div>
+    </div>
+    <div class="footer-guides">
+      <div>
+        <div class="footer-col-t">Saint-Valentin</div>
+        <div class="footer-links">
+          <a class="footer-link" href="/idee-cadeau-saint-valentin">Idée cadeau Saint-Valentin</a>
+          <a class="footer-link" href="/cadeau-saint-valentin-homme">Cadeau Saint-Valentin homme</a>
+          <a class="footer-link" href="/cadeau-saint-valentin-femme">Cadeau Saint-Valentin femme</a>
+          <a class="footer-link" href="/cadeau-saint-valentin-personnalise">Cadeau Saint-Valentin personnalisé</a>
+          <a class="footer-link" href="/cadeau-saint-valentin-original">Cadeau Saint-Valentin original</a>
+          <a class="footer-link" href="/cadeau-saint-valentin-pas-cher">Cadeau Saint-Valentin pas cher</a>
+          <a class="footer-link" href="/cadeau-saint-valentin-derniere-minute">Cadeau de dernière minute</a>
+          <a class="footer-link" href="/message-saint-valentin">Messages de Saint-Valentin</a>
+          <a class="footer-link" href="/poeme-saint-valentin">Poèmes de Saint-Valentin</a>
+          <a class="footer-link" href="/lettre-saint-valentin">Lettre de Saint-Valentin</a>
+          <a class="footer-link" href="/album-photo-saint-valentin">Album photo Saint-Valentin</a>
+          <a class="footer-link" href="/que-faire-saint-valentin">Que faire pour la Saint-Valentin</a>
+          <a class="footer-link" href="/saint-valentin-2027">Saint-Valentin 2027</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-t">Messages et jeux</div>
+        <div class="footer-links">
+          <a class="footer-link" href="/message-d-amour">Messages d'amour</a>
+          <a class="footer-link" href="/texte-d-amour-pour-lui">Texte d'amour pour lui</a>
+          <a class="footer-link" href="/texte-d-amour-pour-elle">Texte d'amour pour elle</a>
+          <a class="footer-link" href="/poeme-d-amour">Poèmes d'amour</a>
+          <a class="footer-link" href="/declaration-d-amour">Déclaration d'amour</a>
+          <a class="footer-link" href="/bonne-nuit-mon-amour">Bonne nuit mon amour</a>
+          <a class="footer-link" href="/bonjour-mon-amour">Bonjour mon amour</a>
+          <a class="footer-link" href="/joyeux-anniversaire-mon-amour">Joyeux anniversaire mon amour</a>
+          <a class="footer-link" href="/message-bonne-annee-amour">Bonne année mon amour</a>
+          <a class="footer-link" href="/lettre-d-amour">Lettre d'amour</a>
+          <a class="footer-link" href="/mots-doux">Mots doux</a>
+          <a class="footer-link" href="/questions-couple">Questions de couple</a>
+        </div>
+      </div>
       <div>
         <div class="footer-col-t">Idées cadeaux</div>
         <div class="footer-links">
           <a class="footer-link" href="/idee-cadeau-couple">Idée cadeau couple</a>
           <a class="footer-link" href="/cadeau-couple-personnalise">Cadeau couple personnalisé</a>
-          <a class="footer-link" href="/magazine-personnalise">Magazine personnalisé</a>
-          <a class="footer-link" href="/album-photo-couple">Album photo couple</a>
           <a class="footer-link" href="/carte-cadeau">Carte cadeau</a>
-          <a class="footer-link" href="/idee-cadeau-noel-couple">Cadeau de Noël pour un couple</a>
-          <a class="footer-link" href="/cadeau-noel-copine">Cadeau de Noël pour sa copine</a>
-          <a class="footer-link" href="/cadeau-noel-copain">Cadeau de Noël pour son copain</a>
-          <a class="footer-link" href="/message-noel-amoureux">Messages de Noël d'amour</a>
-          <a class="footer-link" href="/calendrier-avent-couple">Calendrier de l'Avent couple</a>
-          <a class="footer-link" href="/cadeau-noel-derniere-minute">Cadeau de Noël de dernière minute</a>
-          <a class="footer-link" href="/cadeau-noel-parents">Cadeau de Noël pour ses parents</a>
-          <a class="footer-link" href="/idee-cadeau-saint-valentin">Idée cadeau Saint-Valentin</a>
-          <a class="footer-link" href="/message-saint-valentin">Messages de Saint-Valentin</a>
+          <a class="footer-link" href="/cadeau-pour-son-copain">Cadeau pour son copain</a>
+          <a class="footer-link" href="/cadeau-pour-sa-copine">Cadeau pour sa copine</a>
           <a class="footer-link" href="/cadeau-anniversaire-couple">Anniversaire de couple</a>
-          <a class="footer-link" href="/livre-personnalise-couple">Livre personnalisé couple</a>
+          <a class="footer-link" href="/cadeau-6-mois-de-couple">Cadeau 6 mois de couple</a>
+          <a class="footer-link" href="/cadeau-1-an-de-couple">Cadeau 1 an de couple</a>
+          <a class="footer-link" href="/anniversaire-de-rencontre">Anniversaire de rencontre</a>
+          <a class="footer-link" href="/cadeau-fiancailles">Cadeau de fiançailles</a>
+          <a class="footer-link" href="/cadeau-pacs">Cadeau de Pacs</a>
           <a class="footer-link" href="/cadeau-anniversaire-de-mariage">Anniversaire de mariage</a>
           <a class="footer-link" href="/noces-de-mariage">Noces de mariage</a>
           <a class="footer-link" href="/noces-de-coton">Noces de coton</a>
-          <a class="footer-link" href="/noces-d-or">Noces d'or</a>
           <a class="footer-link" href="/noces-d-argent">Noces d'argent</a>
-          <a class="footer-link" href="/anniversaire-de-rencontre">Anniversaire de rencontre</a>
-          <a class="footer-link" href="/cadeau-6-mois-de-couple">Cadeau 6 mois de couple</a>
-          <a class="footer-link" href="/cadeau-fiancailles">Cadeau de fiançailles</a>
-          <a class="footer-link" href="/cadeau-pacs">Cadeau de Pacs</a>
-          <a class="footer-link" href="/questions-couple">Questions de couple</a>
-          <a class="footer-link" href="/lettre-d-amour">Lettre d'amour</a>
-          <a class="footer-link" href="/mots-doux">Mots doux</a>
-          <a class="footer-link" href="/texte-album-photo">Textes pour album photo</a>
-          <a class="footer-link" href="/album-photo-anniversaire">Album photo anniversaire</a>
-          <a class="footer-link" href="/comment-faire-un-album-photo">Comment faire un album photo</a>
-          <a class="footer-link" href="/exemple-album">Exemple d'album</a>
+          <a class="footer-link" href="/noces-d-or">Noces d'or</a>
+          <a class="footer-link" href="/idee-cadeau-noel-couple">Cadeau de Noël pour un couple</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-t">Albums photo</div>
+        <div class="footer-links">
+          <a class="footer-link" href="/album-photo-couple">Album photo couple</a>
+          <a class="footer-link" href="/magazine-personnalise">Magazine personnalisé</a>
+          <a class="footer-link" href="/livre-personnalise-couple">Livre personnalisé couple</a>
           <a class="footer-link" href="/album-photo-personnalise">Album photo personnalisé</a>
-          <a class="footer-link" href="/album-photo-noel">Album photo de Noël</a>
-          <a class="footer-link" href="/album-photo-saint-valentin">Album photo Saint-Valentin</a>
-          <a class="footer-link" href="/cadeau-noel-personnalise">Cadeau de Noël personnalisé</a>
-          <a class="footer-link" href="/cadeau-noel-femme">Cadeau de Noël pour sa femme</a>
-          <a class="footer-link" href="/cadeau-noel-homme">Cadeau de Noël pour son homme</a>
-          <a class="footer-link" href="/cadeau-noel-original">Cadeau de Noël original</a>
-          <a class="footer-link" href="/cadeau-saint-valentin-original">Cadeau Saint-Valentin original</a>
-          <a class="footer-link" href="/cadeau-saint-valentin-pas-cher">Cadeau Saint-Valentin pas cher</a>
-          <a class="footer-link" href="/que-faire-saint-valentin">Que faire pour la Saint-Valentin</a>
-          <a class="footer-link" href="/poeme-saint-valentin">Poèmes de Saint-Valentin</a>
-          <a class="footer-link" href="/lettre-saint-valentin">Lettre de Saint-Valentin</a>
-          <a class="footer-link" href="/cadeau-saint-valentin-derniere-minute">Cadeau Saint-Valentin de dernière minute</a>
-          <a class="footer-link" href="/saint-valentin-2027">Saint-Valentin 2027</a>
-          <a class="footer-link" href="/message-bonne-annee-amour">Bonne année mon amour : 75 messages</a>
+          <a class="footer-link" href="/album-photo-anniversaire">Album photo anniversaire</a>
+          <a class="footer-link" href="/album-photo-voyage">Album photo voyage</a>
+          <a class="footer-link" href="/album-photo-mariage">Album photo mariage</a>
           <a class="footer-link" href="/album-photo-a4">Album photo A4</a>
           <a class="footer-link" href="/album-photo-grand-format">Album photo grand format</a>
+          <a class="footer-link" href="/texte-album-photo">Textes pour album photo</a>
+          <a class="footer-link" href="/comment-faire-un-album-photo">Comment faire un album photo</a>
+          <a class="footer-link" href="/exemple-album">Exemple d'album</a>
           <a class="footer-link" href="/guides">Tous nos guides</a>
         </div>
       </div>
